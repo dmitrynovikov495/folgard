@@ -193,9 +193,6 @@ p{margin:0 0 10px}
 .plane{animation:plane 4.6s linear both}
 @keyframes plane{from{transform:translateX(480px)}to{transform:translateX(-300px)}}
 .chip{animation:blink .45s infinite}
-.drone{animation:drone 1.6s ease-in-out infinite alternate}
-@keyframes drone{from{transform:translate(0,0)}to{transform:translate(-22px,10px)}}
-.droneout{animation:fleeR .8s ease-in 3s both}
 
 /* знаки доверия */
 .trust{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:22px 0 6px}
@@ -418,6 +415,30 @@ body.vk .btnp.vkonly,body.web .btnp.webonly,body.vk .btn2.vkonly,body.web .btn2.
 .src2 .y{font-family:var(--jura);font-weight:700;font-size:20px;color:#ffc35c;flex:none;width:52px}
 .src2 b{display:block;font-size:15px;font-weight:600;color:var(--ivory)}
 .src2 span{display:block;font-size:14px;line-height:1.4;color:var(--sand);margin-top:2px}
+
+#splash{background:#05080b}
+#splash .scan2{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px)}
+.sp-scene{animation:spScene 5s linear both}
+@keyframes spScene{0%,50%{opacity:1}64%,70%{opacity:.3}80%,100%{opacity:.12}}
+.sp-light{animation:spLight 5s linear both}
+@keyframes spLight{0%,52%{opacity:1}60%,100%{opacity:0}}
+.sp-f1{animation:spF1 5s linear both}
+@keyframes spF1{0%,26%{opacity:1}32%,100%{opacity:0}}
+.sp-arc{animation:spArc 1s ease-out infinite}
+@keyframes spArc{0%{opacity:.9}100%{opacity:.1}}
+.sp-f2{opacity:0;animation:spF2 5s linear both}
+@keyframes spF2{0%,28%{opacity:0}32%,48%{opacity:1}54%,100%{opacity:0}}
+.sp-sweep{transform-box:view-box;transform-origin:150px 420px;animation:spSweep 1s linear 1.5s both}
+@keyframes spSweep{from{transform:rotate(-95deg)}to{transform:rotate(95deg)}}
+.sp-lab{opacity:0;animation:spLab .2s linear both}
+@keyframes spLab{from{opacity:0}to{opacity:1}}
+.sp-f3{opacity:0;animation:spF3 5s linear both}
+@keyframes spF3{0%,49%{opacity:0}52%,68%{opacity:1}74%,100%{opacity:0}}
+.sp-dome{transform-box:view-box;animation:spDome .9s ease-out 2.5s both}
+@keyframes spDome{from{transform:translateY(220px)}to{transform:translateY(0)}}
+.sp-f4{opacity:0;animation:spF4 5s linear both}
+@keyframes spF4{0%,70%{opacity:0}80%,100%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.sp-scene{animation:none;opacity:.12}.sp-f1,.sp-f2,.sp-f3,.sp-light{animation:none;opacity:0}.sp-arc,.sp-sweep,.sp-dome,.sp-lab{animation:none}.sp-f4{animation:none;opacity:1}}
 </style>
 </head>
 <body>
@@ -743,7 +764,7 @@ body.vk .btnp.vkonly,body.web .btnp.webonly,body.vk .btn2.vkonly,body.web .btn2.
   <div class="hdr"><button class="br navback" aria-label="Назад" onclick="history.back()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div><div class="hdr-t">О приложении</div><div class="hdr-s">Лаборатория ФОЛЬГАРД</div></div></div>
   <div style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="80 10 140 180" width="96" height="123" aria-hidden="true"><g><path d="M150 20l58 22v52c0 42-26 68-58 82-32-14-58-40-58-82V42z" fill="#121a16" stroke="#b8a874" stroke-width="3"/><path d="M150 32l48 18v44c0 35-21 57-48 69-27-12-48-34-48-69V50z" fill="none" stroke="#3d4a3c" stroke-width="1.5"/><text x="150" y="122" text-anchor="middle" font-family="Jura, sans-serif" font-weight="700" font-size="58" fill="#bfffcf" style="filter:drop-shadow(0 0 6px #4dff7a)">5G</text><path d="M112 66L188 136" stroke="#ff5a4a" stroke-width="8" stroke-linecap="round"/></g></svg>
    <div style="font-family:var(--jura);font-weight:700;font-size:28px;letter-spacing:6px;color:var(--ivory)">ФОЛЬГАРД</div>
-   <div style="font-size:14px;color:var(--khaki)">версия 2.4</div>
+   <div style="font-size:14px;color:var(--khaki)">версия 2.5</div>
   </div>
   <div class="br" style="padding:16px;font-size:15px;line-height:1.5;color:var(--ivory)">ФОЛЬГАРД — развлекательное приложение. Головной убор из металлического листа не защищает от радиоизлучения и не нужен для безопасности.</div>
   <div style="font-size:14px;line-height:1.45;color:var(--khaki)">Если вас всерьёз беспокоит излучение или ощущение слежки — поговорите с близкими или с врачом. Фотографии остаются только на этом телефоне. Данные о магнитных бурях — открытые данные NOAA (США).</div>
@@ -766,17 +787,7 @@ body.vk .btnp.vkonly,body.web .btnp.webonly,body.vk .btn2.vkonly,body.web .btn2.
 <!-- общие рисунки -->
 <svg width="0" height="0" style="position:absolute">
   <defs>
-    <g id="emblem">
-      <circle cx="256" cy="256" r="240" fill="#151e26" stroke="#c9ced6" stroke-width="10"/>
-      <circle cx="256" cy="256" r="214" fill="none" stroke="#c9ced6" stroke-width="3"/>
-      <path d="M146 300 Q146 172 256 104 Q366 172 366 300 Z" fill="#c9ced6" stroke="#0e1419" stroke-width="8" stroke-linejoin="round"/>
-      <polyline points="196,236 226,214 250,248 282,204 316,236" fill="none" stroke="#8d96a4" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
-      <polyline points="182,276 214,262 246,284 288,256 330,274" fill="none" stroke="#8d96a4" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
-      <path d="M256 104 V64" stroke="#c9ced6" stroke-width="14" stroke-linecap="round"/>
-      <rect x="128" y="292" width="256" height="34" rx="17" fill="#c9ced6" stroke="#0e1419" stroke-width="8"/>
-      <rect x="242" y="320" width="28" height="74" rx="12" fill="#c9ced6" stroke="#0e1419" stroke-width="8"/>
-      <g transform="translate(374,374)"><circle r="70" fill="#151e26" stroke="#e5484d" stroke-width="14"/><text y="18" text-anchor="middle" font-family="Arial" font-weight="900" font-size="52" fill="#e6e9ee">5G</text><line x1="-49" y1="-49" x2="49" y2="49" stroke="#e5484d" stroke-width="14"/></g>
-    </g>
+    <g id="emblem"><g transform="translate(256 256) scale(2.6) translate(-150 -100)"><g><path d="M150 20l58 22v52c0 42-26 68-58 82-32-14-58-40-58-82V42z" fill="#121a16" stroke="#b8a874" stroke-width="3"/><path d="M150 32l48 18v44c0 35-21 57-48 69-27-12-48-34-48-69V50z" fill="none" stroke="#3d4a3c" stroke-width="1.5"/><text x="150" y="122" text-anchor="middle" font-family="Jura, sans-serif" font-weight="700" font-size="58" fill="#bfffcf" style="filter:drop-shadow(0 0 6px #4dff7a)">5G</text><path d="M112 66L188 136" stroke="#ff5a4a" stroke-width="8" stroke-linecap="round"/></g></g></g>
     <g id="face">
       <ellipse cx="42" cy="50" rx="15" ry="17" fill="#e2b48c"/>
       <path d="M27 51 Q27 76 42 81 Q57 76 57 51 Q50 61 42 61 Q34 61 27 51 Z" fill="#b07a3e"/>
@@ -3495,79 +3506,18 @@ function renderTrust(){
 // ---------- контрольная сумма сертификата (одинаковая в приложении и на сайте) ----------
 
 // ---------- заставка ----------
-function rep(x, y, dir, delay){
-  var w = dir>0 ? "L" : "R";
-  return '<g transform="translate('+x+','+y+')"><g class="walk'+w+'" style="animation-delay:'+delay+'s"><g class="flee'+w+'"><g transform="scale('+(1.35*dir)+',1.35)"><g class="bob">'+
-    '<g class="tail"><path d="M-8 -30 Q-28 -24 -32 -4" stroke="#3f9b3a" stroke-width="6" fill="none" stroke-linecap="round"/></g>'+
-    '<g class="leg a"><rect x="-7" y="-28" width="6" height="28" rx="2" fill="#0c1116"/></g>'+
-    '<g class="leg b"><rect x="1" y="-28" width="6" height="28" rx="2" fill="#0c1116"/></g>'+
-    '<rect x="-11" y="-58" width="22" height="32" rx="5" fill="#2b3642"/>'+
-    '<path d="M0 -57 L-3 -44 L0 -37 L3 -44 Z" fill="#e5484d"/>'+
-    '<g class="arm"><rect x="6" y="-54" width="5" height="22" rx="2" fill="#2b3642"/><circle cx="8.5" cy="-31" r="3" fill="#4caf50"/></g>'+
-    '<ellipse cx="2" cy="-68" rx="11" ry="9" fill="#4caf50"/>'+
-    '<path d="M9 -72 Q21 -69 20 -63 Q13 -61 7 -62 Z" fill="#4caf50"/>'+
-    '<ellipse cx="5" cy="-71" rx="3.2" ry="2.4" fill="#ffd23f"/><rect x="4.6" y="-73.2" width="1" height="4.4" fill="#111"/>'+
-    '<path d="M-9 -75 l3 -6 l2 6 l3 -6 l2 6 l3 -6 l2 6" fill="#2e7d32"/>'+
-    '<path class="tongue" d="M20 -64 l7 1 l3 -2 M27 -63 l3 2" stroke="#e5484d" stroke-width="1.5" fill="none"/>'+
-    '</g></g></g></g></g>';
-}
-function tower(x){
-  var arcs=''; for(var i=1;i<=3;i++){ arcs+='<path class="arc" style="animation-delay:'+(i*0.25)+'s" d="M'+(-18*i)+' '+(-4*i)+' A '+(24*i)+' '+(24*i)+' 0 0 1 '+(18*i)+' '+(-4*i)+'" stroke="#e5484d" stroke-width="3" fill="none"/>'; }
-  return '<g transform="translate('+x+',380)">'+
-    '<path d="M-22 140 L0 0 L22 140 M-16 100 H16 M-11 66 H11 M-6 33 H6 M-16 100 L11 66 M16 100 L-11 66 M-11 66 L6 33 M11 66 L-6 33" stroke="#6f7c88" stroke-width="3" fill="none"/>'+
-    '<rect x="-15" y="8" width="30" height="18" rx="3" fill="#1c2832" stroke="#6f7c88" stroke-width="2"/><text x="0" y="22" text-anchor="middle" font-size="13" font-weight="900" fill="#eef3f6" font-family="Arial">5G</text>'+
-    '<g class="arcs">'+arcs+'</g>'+
-    '<g class="xout"><circle cx="0" cy="17" r="24" fill="#0e1419" fill-opacity=".6" stroke="#33d1c4" stroke-width="5"/><line x1="-17" y1="0" x2="17" y2="34" stroke="#33d1c4" stroke-width="5"/></g></g>';
-}
-function bogatyr(){
-  return '<g transform="translate(180,520)"><g class="rise">'+
-    '<circle class="dome" cx="0" cy="-90" r="118" fill="rgba(51,209,196,.10)" stroke="#33d1c4" stroke-width="3"/>'+
-    '<path d="M-78 130 Q-80 30 0 22 Q80 30 78 130 Z" fill="#8f2f2f"/><path d="M-40 30 Q0 50 40 30" stroke="#e9b949" stroke-width="4" fill="none"/><path d="M0 44 V130" stroke="#e9b949" stroke-width="3"/>'+
-    '<ellipse cx="0" cy="-60" rx="34" ry="40" fill="#e2b48c"/>'+
-    '<path d="M-35 -52 Q-36 24 0 40 Q36 24 35 -52 Q20 -30 0 -30 Q-20 -30 -35 -52 Z" fill="#b07a3e"/>'+
-    '<path d="M-20 -30 Q-9 -42 0 -35 Q9 -42 20 -30 Q9 -33 0 -28 Q-9 -33 -20 -30 Z" fill="#8a5a2b"/>'+
-    '<path d="M-23 -70 L-8 -66 M8 -66 L23 -70" stroke="#6b4423" stroke-width="5" stroke-linecap="round"/>'+
-    '<circle cx="-14" cy="-58" r="3.5" fill="#3b2a1e"/><circle cx="14" cy="-58" r="3.5" fill="#3b2a1e"/>'+
-    '<path d="M-41 -82 Q-41 -132 0 -162 Q41 -132 41 -82 Z" fill="#c9ced6" stroke="#5b667a" stroke-width="3"/>'+
-    '<polyline points="-24,-112 -10,-102 4,-122 18,-106 28,-114" stroke="#8d96a4" stroke-width="2.5" fill="none"/>'+
-    '<path d="M0 -162 V-180" stroke="#c9ced6" stroke-width="5" stroke-linecap="round"/><circle cx="0" cy="-183" r="5" fill="#e5484d"/>'+
-    '<rect x="-45" y="-90" width="90" height="13" rx="6.5" fill="#b4bbc6" stroke="#5b667a" stroke-width="3"/>'+
-    '<rect x="-3.5" y="-79" width="7" height="24" rx="3" fill="#b4bbc6" stroke="#5b667a" stroke-width="2"/>'+
-    '</g></g>';
-}
+var SPLASH_SVG = "<svg class=\"scene\" viewBox=\"0 45 300 605\" preserveAspectRatio=\"xMidYMid slice\" role=\"img\" aria-label=\"Заставка ФОЛЬГАРД: защита и контроль\"><defs><linearGradient id=\"spSky\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#05080b\"/><stop offset=\".6\" stop-color=\"#0e1a1c\"/><stop offset=\"1\" stop-color=\"#1a2a24\"/></linearGradient></defs><rect x=\"-200\" y=\"0\" width=\"700\" height=\"700\" fill=\"url(#spSky)\"/><circle cx=\"165\" cy=\"77\" r=\"0.8\" fill=\"#dfe8e0\" opacity=\"0.9\"/><circle cx=\"24\" cy=\"37\" r=\"1.1\" fill=\"#dfe8e0\" opacity=\"0.4\"/><circle cx=\"187\" cy=\"298\" r=\"0.6\" fill=\"#dfe8e0\" opacity=\"0.9\"/><circle cx=\"109\" cy=\"19\" r=\"0.6\" fill=\"#dfe8e0\" opacity=\"0.6\"/><circle cx=\"214\" cy=\"35\" r=\"0.6\" fill=\"#dfe8e0\" opacity=\"0.4\"/><circle cx=\"282\" cy=\"217\" r=\"0.6\" fill=\"#dfe8e0\" opacity=\"0.9\"/><circle cx=\"63\" cy=\"114\" r=\"1.1\" fill=\"#dfe8e0\" opacity=\"0.9\"/><circle cx=\"298\" cy=\"31\" r=\"1.1\" fill=\"#dfe8e0\" opacity=\"0.9\"/><circle cx=\"203\" cy=\"25\" r=\"0.6\" fill=\"#dfe8e0\" opacity=\"0.4\"/><circle cx=\"285\" cy=\"68\" r=\"0.8\" fill=\"#dfe8e0\" opacity=\"0.6\"/><circle cx=\"73\" cy=\"276\" r=\"0.6\" fill=\"#dfe8e0\" opacity=\"0.9\"/><circle cx=\"157\" cy=\"286\" r=\"1.1\" fill=\"#dfe8e0\" opacity=\"0.4\"/><circle cx=\"52\" cy=\"297\" r=\"1.1\" fill=\"#dfe8e0\" opacity=\"0.9\"/><circle cx=\"96\" cy=\"190\" r=\"0.6\" fill=\"#dfe8e0\" opacity=\"0.9\"/><circle cx=\"32\" cy=\"288\" r=\"0.6\" fill=\"#dfe8e0\" opacity=\"0.9\"/><circle cx=\"105\" cy=\"254\" r=\"1.1\" fill=\"#dfe8e0\" opacity=\"0.9\"/><circle cx=\"218\" cy=\"160\" r=\"0.8\" fill=\"#dfe8e0\" opacity=\"0.9\"/><circle cx=\"232\" cy=\"185\" r=\"0.8\" fill=\"#dfe8e0\" opacity=\"0.4\"/><circle cx=\"92\" cy=\"124\" r=\"0.6\" fill=\"#dfe8e0\" opacity=\"0.9\"/><circle cx=\"153\" cy=\"268\" r=\"0.8\" fill=\"#dfe8e0\" opacity=\"0.6\"/><circle cx=\"229\" cy=\"147\" r=\"1.1\" fill=\"#dfe8e0\" opacity=\"0.4\"/><circle cx=\"60\" cy=\"262\" r=\"0.8\" fill=\"#dfe8e0\" opacity=\"0.4\"/><circle cx=\"175\" cy=\"77\" r=\"0.8\" fill=\"#dfe8e0\" opacity=\"0.6\"/><circle cx=\"20\" cy=\"39\" r=\"1.1\" fill=\"#dfe8e0\" opacity=\"0.9\"/><circle cx=\"160\" cy=\"174\" r=\"1.1\" fill=\"#dfe8e0\" opacity=\"0.6\"/><circle cx=\"254\" cy=\"296\" r=\"0.8\" fill=\"#dfe8e0\" opacity=\"0.4\"/><circle cx=\"47\" cy=\"138\" r=\"0.8\" fill=\"#dfe8e0\" opacity=\"0.9\"/><circle cx=\"33\" cy=\"31\" r=\"1.1\" fill=\"#dfe8e0\" opacity=\"0.9\"/><circle cx=\"158\" cy=\"295\" r=\"1.1\" fill=\"#dfe8e0\" opacity=\"0.6\"/><circle cx=\"145\" cy=\"197\" r=\"1.1\" fill=\"#dfe8e0\" opacity=\"0.6\"/><circle cx=\"11\" cy=\"236\" r=\"0.8\" fill=\"#dfe8e0\" opacity=\"0.4\"/><circle cx=\"59\" cy=\"252\" r=\"0.6\" fill=\"#dfe8e0\" opacity=\"0.4\"/><circle cx=\"147\" cy=\"66\" r=\"1.1\" fill=\"#dfe8e0\" opacity=\"0.4\"/><circle cx=\"203\" cy=\"200\" r=\"0.8\" fill=\"#dfe8e0\" opacity=\"0.4\"/><circle cx=\"85\" cy=\"229\" r=\"0.8\" fill=\"#dfe8e0\" opacity=\"0.9\"/><circle cx=\"142\" cy=\"70\" r=\"0.8\" fill=\"#dfe8e0\" opacity=\"0.9\"/><circle cx=\"142\" cy=\"212\" r=\"0.8\" fill=\"#dfe8e0\" opacity=\"0.9\"/><circle cx=\"194\" cy=\"118\" r=\"0.6\" fill=\"#dfe8e0\" opacity=\"0.4\"/><circle cx=\"90\" cy=\"77\" r=\"0.6\" fill=\"#dfe8e0\" opacity=\"0.9\"/><circle cx=\"119\" cy=\"6\" r=\"0.8\" fill=\"#dfe8e0\" opacity=\"0.9\"/><circle cx=\"93\" cy=\"134\" r=\"0.8\" fill=\"#dfe8e0\" opacity=\"0.4\"/><circle cx=\"74\" cy=\"214\" r=\"1.1\" fill=\"#dfe8e0\" opacity=\"0.6\"/><circle cx=\"289\" cy=\"163\" r=\"0.6\" fill=\"#dfe8e0\" opacity=\"0.9\"/><circle cx=\"263\" cy=\"316\" r=\"1.1\" fill=\"#dfe8e0\" opacity=\"0.9\"/><circle cx=\"27\" cy=\"233\" r=\"1.1\" fill=\"#dfe8e0\" opacity=\"0.9\"/><circle cx=\"200\" cy=\"203\" r=\"0.8\" fill=\"#dfe8e0\" opacity=\"0.6\"/><circle cx=\"53\" cy=\"246\" r=\"1.1\" fill=\"#dfe8e0\" opacity=\"0.6\"/><circle cx=\"31\" cy=\"97\" r=\"0.6\" fill=\"#dfe8e0\" opacity=\"0.4\"/><circle cx=\"225\" cy=\"83\" r=\"0.6\" fill=\"#dfe8e0\" opacity=\"0.6\"/><circle cx=\"26\" cy=\"52\" r=\"0.6\" fill=\"#dfe8e0\" opacity=\"0.9\"/><circle cx=\"77\" cy=\"274\" r=\"0.6\" fill=\"#dfe8e0\" opacity=\"0.6\"/><circle cx=\"13\" cy=\"36\" r=\"0.6\" fill=\"#dfe8e0\" opacity=\"0.9\"/><circle cx=\"192\" cy=\"76\" r=\"1.1\" fill=\"#dfe8e0\" opacity=\"0.6\"/><circle cx=\"177\" cy=\"308\" r=\"0.8\" fill=\"#dfe8e0\" opacity=\"0.6\"/><circle cx=\"62\" cy=\"59\" r=\"0.8\" fill=\"#dfe8e0\" opacity=\"0.6\"/><circle cx=\"245\" cy=\"247\" r=\"0.8\" fill=\"#dfe8e0\" opacity=\"0.4\"/><circle cx=\"73\" cy=\"52\" r=\"1.1\" fill=\"#dfe8e0\" opacity=\"0.6\"/><circle cx=\"135\" cy=\"245\" r=\"1.1\" fill=\"#dfe8e0\" opacity=\"0.4\"/><circle cx=\"264\" cy=\"11\" r=\"0.6\" fill=\"#dfe8e0\" opacity=\"0.9\"/><circle cx=\"185\" cy=\"75\" r=\"1.1\" fill=\"#dfe8e0\" opacity=\"0.9\"/><circle cx=\"13\" cy=\"270\" r=\"0.8\" fill=\"#dfe8e0\" opacity=\"0.9\"/><circle cx=\"46\" cy=\"133\" r=\"1.1\" fill=\"#dfe8e0\" opacity=\"0.6\"/><circle cx=\"85\" cy=\"182\" r=\"0.6\" fill=\"#dfe8e0\" opacity=\"0.9\"/><circle cx=\"277\" cy=\"257\" r=\"0.8\" fill=\"#dfe8e0\" opacity=\"0.9\"/><circle cx=\"114\" cy=\"313\" r=\"0.6\" fill=\"#dfe8e0\" opacity=\"0.4\"/><circle cx=\"205\" cy=\"116\" r=\"0.6\" fill=\"#dfe8e0\" opacity=\"0.9\"/><circle cx=\"252\" cy=\"182\" r=\"1.1\" fill=\"#dfe8e0\" opacity=\"0.4\"/><circle cx=\"14\" cy=\"143\" r=\"0.8\" fill=\"#dfe8e0\" opacity=\"0.6\"/><circle cx=\"99\" cy=\"309\" r=\"0.8\" fill=\"#dfe8e0\" opacity=\"0.6\"/><circle cx=\"178\" cy=\"186\" r=\"0.6\" fill=\"#dfe8e0\" opacity=\"0.4\"/><g class=\"sp-scene\"><g transform=\"translate(232 70) rotate(-20)\"><rect x=\"-6\" y=\"-5\" width=\"12\" height=\"10\" fill=\"#9aa1a9\"/><rect x=\"-30\" y=\"-4\" width=\"22\" height=\"8\" fill=\"#2a5d9a\" stroke=\"#9aa1a9\" stroke-width=\".6\"/><rect x=\"8\" y=\"-4\" width=\"22\" height=\"8\" fill=\"#2a5d9a\" stroke=\"#9aa1a9\" stroke-width=\".6\"/></g><rect x=\"0\" y=\"470\" width=\"40\" height=\"90\" fill=\"#101614\"/><rect x=\"38\" y=\"500\" width=\"30\" height=\"60\" fill=\"#101614\"/><rect x=\"66\" y=\"440\" width=\"44\" height=\"120\" fill=\"#101614\"/><rect x=\"108\" y=\"490\" width=\"26\" height=\"70\" fill=\"#101614\"/><rect x=\"132\" y=\"410\" width=\"50\" height=\"150\" fill=\"#101614\"/><rect x=\"180\" y=\"480\" width=\"34\" height=\"80\" fill=\"#101614\"/><rect x=\"212\" y=\"450\" width=\"40\" height=\"110\" fill=\"#101614\"/><rect x=\"250\" y=\"490\" width=\"50\" height=\"70\" fill=\"#101614\"/><rect x=\"56\" y=\"469\" width=\"3\" height=\"4\" fill=\"#ffc35c\" opacity=\".55\"/><rect x=\"244\" y=\"465\" width=\"3\" height=\"4\" fill=\"#ffc35c\" opacity=\".55\"/><rect x=\"176\" y=\"466\" width=\"3\" height=\"4\" fill=\"#ffc35c\" opacity=\".55\"/><rect x=\"251\" y=\"519\" width=\"3\" height=\"4\" fill=\"#ffc35c\" opacity=\".55\"/><rect x=\"4\" y=\"501\" width=\"3\" height=\"4\" fill=\"#ffc35c\" opacity=\".55\"/><rect x=\"180\" y=\"542\" width=\"3\" height=\"4\" fill=\"#ffc35c\" opacity=\".55\"/><rect x=\"47\" y=\"546\" width=\"3\" height=\"4\" fill=\"#ffc35c\" opacity=\".55\"/><rect x=\"65\" y=\"489\" width=\"3\" height=\"4\" fill=\"#ffc35c\" opacity=\".55\"/><rect x=\"106\" y=\"501\" width=\"3\" height=\"4\" fill=\"#ffc35c\" opacity=\".55\"/><rect x=\"95\" y=\"495\" width=\"3\" height=\"4\" fill=\"#ffc35c\" opacity=\".55\"/><rect x=\"174\" y=\"451\" width=\"3\" height=\"4\" fill=\"#ffc35c\" opacity=\".55\"/><rect x=\"206\" y=\"499\" width=\"3\" height=\"4\" fill=\"#ffc35c\" opacity=\".55\"/><rect x=\"209\" y=\"535\" width=\"3\" height=\"4\" fill=\"#ffc35c\" opacity=\".55\"/><rect x=\"47\" y=\"532\" width=\"3\" height=\"4\" fill=\"#ffc35c\" opacity=\".55\"/><rect x=\"85\" y=\"461\" width=\"3\" height=\"4\" fill=\"#ffc35c\" opacity=\".55\"/><rect x=\"69\" y=\"443\" width=\"3\" height=\"4\" fill=\"#ffc35c\" opacity=\".55\"/><rect x=\"81\" y=\"515\" width=\"3\" height=\"4\" fill=\"#ffc35c\" opacity=\".55\"/><rect x=\"242\" y=\"543\" width=\"3\" height=\"4\" fill=\"#ffc35c\" opacity=\".55\"/><rect x=\"78\" y=\"518\" width=\"3\" height=\"4\" fill=\"#ffc35c\" opacity=\".55\"/><rect x=\"246\" y=\"524\" width=\"3\" height=\"4\" fill=\"#ffc35c\" opacity=\".55\"/><rect x=\"183\" y=\"459\" width=\"3\" height=\"4\" fill=\"#ffc35c\" opacity=\".55\"/><rect x=\"284\" y=\"510\" width=\"3\" height=\"4\" fill=\"#ffc35c\" opacity=\".55\"/><rect x=\"71\" y=\"442\" width=\"3\" height=\"4\" fill=\"#ffc35c\" opacity=\".55\"/><rect x=\"11\" y=\"542\" width=\"3\" height=\"4\" fill=\"#ffc35c\" opacity=\".55\"/><rect x=\"56\" y=\"507\" width=\"3\" height=\"4\" fill=\"#ffc35c\" opacity=\".55\"/><rect x=\"75\" y=\"495\" width=\"3\" height=\"4\" fill=\"#ffc35c\" opacity=\".55\"/><g stroke=\"#1c2420\" stroke-width=\"2\" fill=\"none\"><path d=\"M28 560L46 260L64 560M33 485.0H59M37 410.0H55M32 485.0L55 410.0M60 485.0L37 410.0\"/></g><rect x=\"37\" y=\"272\" width=\"6\" height=\"22\" fill=\"#2a332e\"/><rect x=\"49\" y=\"272\" width=\"6\" height=\"22\" fill=\"#2a332e\"/><circle class=\"sp-light\" cx=\"46\" cy=\"260\" r=\"3\" fill=\"#ff5a4a\"/><g stroke=\"#1c2420\" stroke-width=\"2\" fill=\"none\"><path d=\"M240 560L258 310L276 560M245 497.5H271M249 435.0H267M244 497.5L267 435.0M272 497.5L249 435.0\"/></g><rect x=\"249\" y=\"322\" width=\"6\" height=\"22\" fill=\"#2a332e\"/><rect x=\"261\" y=\"322\" width=\"6\" height=\"22\" fill=\"#2a332e\"/><circle class=\"sp-light\" cx=\"258\" cy=\"310\" r=\"3\" fill=\"#ff5a4a\"/><ellipse cx=\"-10\" cy=\"600\" rx=\"12\" ry=\"15\" fill=\"#070a09\"/><path d=\"M-36 650c2-22 12-30 26-30s24 8 26 30z\" fill=\"#070a09\"/><ellipse cx=\"24\" cy=\"612\" rx=\"12\" ry=\"15\" fill=\"#070a09\"/><path d=\"M-2 650c2-22 12-30 26-30s24 8 26 30z\" fill=\"#070a09\"/><ellipse cx=\"58\" cy=\"600\" rx=\"12\" ry=\"15\" fill=\"#070a09\"/><path d=\"M32 650c2-22 12-30 26-30s24 8 26 30z\" fill=\"#070a09\"/><ellipse cx=\"92\" cy=\"612\" rx=\"12\" ry=\"15\" fill=\"#070a09\"/><path d=\"M66 650c2-22 12-30 26-30s24 8 26 30z\" fill=\"#070a09\"/><ellipse cx=\"126\" cy=\"600\" rx=\"12\" ry=\"15\" fill=\"#070a09\"/><path d=\"M100 650c2-22 12-30 26-30s24 8 26 30z\" fill=\"#070a09\"/><ellipse cx=\"160\" cy=\"612\" rx=\"12\" ry=\"15\" fill=\"#070a09\"/><path d=\"M134 650c2-22 12-30 26-30s24 8 26 30z\" fill=\"#070a09\"/><ellipse cx=\"194\" cy=\"600\" rx=\"12\" ry=\"15\" fill=\"#070a09\"/><path d=\"M168 650c2-22 12-30 26-30s24 8 26 30z\" fill=\"#070a09\"/><ellipse cx=\"228\" cy=\"612\" rx=\"12\" ry=\"15\" fill=\"#070a09\"/><path d=\"M202 650c2-22 12-30 26-30s24 8 26 30z\" fill=\"#070a09\"/><ellipse cx=\"262\" cy=\"600\" rx=\"12\" ry=\"15\" fill=\"#070a09\"/><path d=\"M236 650c2-22 12-30 26-30s24 8 26 30z\" fill=\"#070a09\"/><ellipse cx=\"296\" cy=\"612\" rx=\"12\" ry=\"15\" fill=\"#070a09\"/><path d=\"M270 650c2-22 12-30 26-30s24 8 26 30z\" fill=\"#070a09\"/><g fill=\"#ffb43a\"><ellipse cx=\"96\" cy=\"609\" rx=\"2.6\" ry=\"1.6\"/><ellipse cx=\"104\" cy=\"609\" rx=\"2.6\" ry=\"1.6\"/><ellipse cx=\"226\" cy=\"597\" rx=\"2.6\" ry=\"1.6\"/><ellipse cx=\"234\" cy=\"597\" rx=\"2.6\" ry=\"1.6\"/></g><g fill=\"#000\"><rect x=\"95.6\" y=\"607.6\" width=\".8\" height=\"2.8\"/><rect x=\"103.6\" y=\"607.6\" width=\".8\" height=\"2.8\"/><rect x=\"225.6\" y=\"595.6\" width=\".8\" height=\"2.8\"/><rect x=\"233.6\" y=\"595.6\" width=\".8\" height=\"2.8\"/></g></g><g class=\"sp-f1\"><path class=\"sp-arc\" style=\"animation-delay:0.00s\" d=\"M32 260a14 14 0 0 1 28 0\" fill=\"none\" stroke=\"#ff5a4a\" stroke-width=\"1.5\"/><path class=\"sp-arc\" style=\"animation-delay:0.18s\" d=\"M20 260a26 26 0 0 1 52 0\" fill=\"none\" stroke=\"#ff5a4a\" stroke-width=\"1.5\"/><path class=\"sp-arc\" style=\"animation-delay:0.36s\" d=\"M8 260a38 38 0 0 1 76 0\" fill=\"none\" stroke=\"#ff5a4a\" stroke-width=\"1.5\"/><path class=\"sp-arc\" style=\"animation-delay:0.54s\" d=\"M-4 260a50 50 0 0 1 100 0\" fill=\"none\" stroke=\"#ff5a4a\" stroke-width=\"1.5\"/><path class=\"sp-arc\" style=\"animation-delay:0.00s\" d=\"M244 310a14 14 0 0 1 28 0\" fill=\"none\" stroke=\"#ff5a4a\" stroke-width=\"1.5\"/><path class=\"sp-arc\" style=\"animation-delay:0.18s\" d=\"M232 310a26 26 0 0 1 52 0\" fill=\"none\" stroke=\"#ff5a4a\" stroke-width=\"1.5\"/><path class=\"sp-arc\" style=\"animation-delay:0.36s\" d=\"M220 310a38 38 0 0 1 76 0\" fill=\"none\" stroke=\"#ff5a4a\" stroke-width=\"1.5\"/><path class=\"sp-arc\" style=\"animation-delay:0.54s\" d=\"M208 310a50 50 0 0 1 100 0\" fill=\"none\" stroke=\"#ff5a4a\" stroke-width=\"1.5\"/><text x=\"150\" y=\"128\" text-anchor=\"middle\" font-family=\"IBM Plex Mono\" font-size=\"14\" fill=\"#ff8a78\">СИГНАЛ 5G · 3,5 ГГц</text></g><g class=\"sp-f2\"><circle cx=\"150\" cy=\"420\" r=\"210\" fill=\"none\" stroke=\"#6dff95\" stroke-width=\"1\" opacity=\".5\"/><path class=\"sp-sweep\" d=\"M150 420L150 210A210 210 0 0 1 298 272Z\" fill=\"#6dff95\" opacity=\".18\"/><g class=\"sp-lab\" style=\"animation-delay:1.60s\"><rect x=\"14\" y=\"226\" width=\"64\" height=\"22\" fill=\"#0b0f0d\" stroke=\"#ff5a4a\"/><text x=\"46.0\" y=\"242\" text-anchor=\"middle\" font-family=\"IBM Plex Mono\" font-size=\"14\" fill=\"#ffb3a6\">5G</text></g><g class=\"sp-lab\" style=\"animation-delay:1.80s\"><rect x=\"196\" y=\"276\" width=\"64\" height=\"22\" fill=\"#0b0f0d\" stroke=\"#ff5a4a\"/><text x=\"228.0\" y=\"292\" text-anchor=\"middle\" font-family=\"IBM Plex Mono\" font-size=\"14\" fill=\"#ffb3a6\">5G</text></g><g class=\"sp-lab\" style=\"animation-delay:2.00s\"><rect x=\"180\" y=\"90\" width=\"96\" height=\"22\" fill=\"#0b0f0d\" stroke=\"#ff5a4a\"/><text x=\"228.0\" y=\"106\" text-anchor=\"middle\" font-family=\"IBM Plex Mono\" font-size=\"14\" fill=\"#ffb3a6\">СПУТНИК</text></g><g class=\"sp-lab\" style=\"animation-delay:2.20s\"><rect x=\"60\" y=\"568\" width=\"130\" height=\"22\" fill=\"#0b0f0d\" stroke=\"#ff5a4a\"/><text x=\"125.0\" y=\"584\" text-anchor=\"middle\" font-family=\"IBM Plex Mono\" font-size=\"14\" fill=\"#ffb3a6\">Р-СИГНАТУРА</text></g></g><g class=\"sp-f3\"><g class=\"sp-dome\"><path d=\"M-40 650a190 190 0 0 1 380 0\" fill=\"rgba(109,255,149,.14)\" stroke=\"#9effb8\" stroke-width=\"3\"/><path d=\"M10 650a140 140 0 0 1 280 0\" fill=\"none\" stroke=\"#6dff95\" stroke-width=\"1.5\" opacity=\".6\"/></g><text x=\"150\" y=\"300\" text-anchor=\"middle\" font-family=\"Jura\" font-weight=\"700\" font-size=\"24\" fill=\"#bfffcf\">ЭКРАНИРОВАНИЕ…</text><text id=\"spThreat\" x=\"150\" y=\"328\" text-anchor=\"middle\" font-family=\"IBM Plex Mono\" font-size=\"14\" fill=\"#8ff0a8\">угрозы: 4</text></g><g class=\"sp-f4\"><g transform=\"translate(0 120)\"><g><path d=\"M150 20l58 22v52c0 42-26 68-58 82-32-14-58-40-58-82V42z\" fill=\"#121a16\" stroke=\"#b8a874\" stroke-width=\"3\"/><path d=\"M150 32l48 18v44c0 35-21 57-48 69-27-12-48-34-48-69V50z\" fill=\"none\" stroke=\"#3d4a3c\" stroke-width=\"1.5\"/><text x=\"150\" y=\"122\" text-anchor=\"middle\" font-family=\"Jura, sans-serif\" font-weight=\"700\" font-size=\"58\" fill=\"#bfffcf\" style=\"filter:drop-shadow(0 0 6px #4dff7a)\">5G</text><path d=\"M112 66L188 136\" stroke=\"#ff5a4a\" stroke-width=\"8\" stroke-linecap=\"round\"/></g></g><text x=\"150\" y=\"360\" text-anchor=\"middle\" font-family=\"Jura\" font-weight=\"700\" font-size=\"34\" letter-spacing=\"6\" fill=\"#e8e0bc\">ФОЛЬГАРД</text><text x=\"150\" y=\"398\" text-anchor=\"middle\" font-family=\"Jura\" font-weight=\"700\" font-size=\"22\" letter-spacing=\"3\" fill=\"#8ff0a8\">ЗАЩИТА И КОНТРОЛЬ</text><text font-family=\"IBM Plex Mono\" font-size=\"14\" fill=\"#c9c19c\" text-anchor=\"middle\"><tspan x=\"150\" y=\"440\">Экранирует голову от 5G</tspan><tspan x=\"150\" y=\"460\">и считывания мыслей.</tspan><tspan x=\"150\" y=\"480\">Показывает, кто рядом.</tspan></text></g></svg>";
 function buildSplash(){
-  var s=document.getElementById("splash"); if(!s) return;
-  var svg='<svg class="scene" viewBox="0 0 360 640" preserveAspectRatio="xMidYMax slice">'+
-    '<g fill="#cfd8df">'+[[40,60],[120,30],[210,80],[300,40],[330,140],[70,190],[260,210],[150,250]].map(function(p){return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="1.2"/>';}).join('')+'</g>'+
-    // спутник
-    '<g class="sat"><g transform="translate(0,96)"><rect x="-26" y="-6" width="18" height="12" fill="#2f5d9e" stroke="#9fb3c8"/><rect x="8" y="-6" width="18" height="12" fill="#2f5d9e" stroke="#9fb3c8"/><rect x="-8" y="-8" width="16" height="16" rx="2" fill="#c9ced6"/>'+
-      '<path class="beam" d="M0 8 L-30 150 L30 150 Z" fill="rgba(229,72,77,.18)"/></g></g>'+
-    // самолёт со следом
-    '<g class="plane"><g transform="translate(0,170)"><rect x="18" y="-1.5" width="260" height="3" fill="rgba(255,255,255,.25)"/><path d="M0 0 L22 -4 L22 4 Z M10 0 L16 -12 L20 -12 L18 0 Z M10 0 L16 12 L20 12 L18 0 Z" fill="#cfd8df"/></g></g>'+
-    // чип
-    '<g transform="translate(286,250)" class="chip"><rect x="-14" y="-14" width="28" height="28" rx="3" fill="#1c2832" stroke="#e5484d" stroke-width="2"/>'+
-      '<path d="M-8 -14 V-20 M0 -14 V-20 M8 -14 V-20 M-8 14 V20 M0 14 V20 M8 14 V20 M-14 -8 H-20 M-14 0 H-20 M-14 8 H-20 M14 -8 H20 M14 0 H20 M14 8 H20" stroke="#e5484d" stroke-width="2"/>'+
-      '<text y="4" text-anchor="middle" font-size="9" font-weight="900" fill="#e5484d" font-family="Arial">ЧИП</text></g>'+
-    // дрон
-    '<g transform="translate(80,270)"><g class="droneout"><g class="drone"><rect x="-12" y="-3" width="24" height="6" rx="3" fill="#6f7c88"/><path d="M-20 -6 H-6 M6 -6 H20" stroke="#cfd8df" stroke-width="2"/><circle cx="0" cy="4" r="2.5" fill="#e5484d" class="beam"/></g></g></g>'+
-    tower(58)+tower(302)+
-    '<line x1="0" y1="520" x2="360" y2="520" stroke="#2a3a47" stroke-width="2"/>'+
-    rep(96,520,1,0)+rep(140,520,1,.25)+rep(232,520,-1,.1)+
-    bogatyr()+
-    '</svg>';
-  s.innerHTML = svg +
-    '<div class="skip">Пропустить ›</div>'+
-    '<div class="stitle"><svg width="76" height="76" viewBox="0 0 512 512"><use href="#emblem"/></svg><div class="logo" style="font-size:34px">ФОЛЬГАРД</div><div class="logobar"></div>'+
-    '<div style="font-weight:800;letter-spacing:4px;font-size:15px;color:#e6e9ee">ЗАЩИТА И КОНТРОЛЬ</div>'+
-    '<div style="font-size:13px;color:#93a4b1;margin:8px 28px 0;line-height:1.4">Экранирует голову от 5G и удалённого считывания мыслей.<br>Показывает, кто находится рядом с вами.</div></div>'+
-    '<div class="sbottom"><div id="sthreat">Сканирование эфира…</div><div class="bar"><i id="sbar"></i></div></div>';
-  var names=["вышка 5G","вышка 5G","спутник","чип","дрон","рептилоид","рептилоид","рептилоид","инверсионный след"], n=0;
-  var iv=setInterval(function(){
-    if(n<names.length){ n++; var t=document.getElementById("sthreat"); if(t) t.textContent="Обнаружено угроз: "+n+" · "+names[n-1]; }
-  }, 280);
-  setTimeout(function(){ clearInterval(iv); var t=document.getElementById("sthreat"); if(t){ t.style.color="var(--green)"; t.textContent="Угрозы нейтрализованы · загрузка модулей экранирования"; } }, 3100);
-  setTimeout(function(){ var b=document.getElementById("sbar"); if(b) b.style.width="100%"; }, 50);
-  setTimeout(endSplash, 5200);
+  // Заставка по доске «В · Заставка — раскадровка 4 кадра», 5 с. Нажатие — пропустить.
+  var s=document.getElementById("splash");
+  if(!s){ s=document.createElement("div"); s.id="splash"; s.onclick=endSplash; document.body.appendChild(s); }
+  s.classList.remove("out");
+  s.innerHTML = SPLASH_SVG + '<div class="scan2"></div>';
+  var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var n=4, t0=Date.now();
+  var iv=setInterval(function(){ var e=document.getElementById("spThreat"); if(!e){ clearInterval(iv); return; }
+    var el=(Date.now()-t0)/1000; if(el>=2.6 && n>0){ n=Math.max(0, 4-Math.floor((el-2.6)/0.2)); e.textContent="угрозы: "+n; } if(n===0) clearInterval(iv); }, 100);
+  setTimeout(endSplash, still ? 2500 : 5200);
 }
 function endSplash(){ var s=document.getElementById("splash"); if(!s||s.classList.contains("out")) return; s.classList.add("out"); setTimeout(function(){ if(s.parentNode) s.parentNode.removeChild(s); },500); }
 
@@ -3712,11 +3662,6 @@ if(IS_VK && window.vkBridge){ vkBridge.send("VKWebAppInit").catch(function(){});
 
 // ---------- сертификат картинкой (для историй и сохранения) ----------
 function loadImg(src){ return new Promise(function(ok){ var i=new Image(); i.onload=function(){ ok(i); }; i.onerror=function(){ ok(null); }; i.src=src; }); }
-function emblemSrc(){
-  var g=document.getElementById("emblem"); if(!g) return "";
-  var defs=document.getElementById("ifoil")?document.getElementById("ifoil").outerHTML:"";
-  return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs>'+defs+'</defs>'+g.outerHTML.replace('id="emblem"','')+'</svg>');
-}
 // Картинка 1080×1920 по доске «Сертификат для истории ВК». Селфи — настоящее, без шапки (решение 4.6).
 function certImage(){
   var W=1080, H=1920, c=document.createElement("canvas"); c.width=W; c.height=H; var x=c.getContext("2d");

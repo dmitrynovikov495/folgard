@@ -323,8 +323,48 @@ h1{color:var(--ivory)}
 .kpbars i.now{background:#ffc35c;box-shadow:0 0 8px #ffb43a}
 .footlinks{display:flex;justify-content:center;gap:18px;font-size:14px;color:var(--khaki)}
 .footlinks a{color:var(--khaki);text-decoration:underline}
-@media (prefers-reduced-motion:reduce){.lamp,.fadek,.noise,.jit{animation:none}}
 
+
+
+.hdr{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.hdr-t{font-family:var(--jura);font-weight:700;font-size:22px;letter-spacing:1px;color:var(--ivory)}
+.hdr-s{font-size:14px;color:var(--khaki)}
+.h30{font-family:var(--jura);font-weight:700;font-size:30px;line-height:1.15;color:var(--ivory)}
+.p15{font-size:15px;line-height:1.45;color:var(--sand)}
+.fork{display:flex;flex-direction:column;gap:10px;width:100%;padding:18px;border:0;text-align:left;cursor:pointer;font-family:var(--mono)}
+.fork.sel{box-shadow:0 0 0 2px #6dff95,0 0 22px rgba(80,255,130,.25)}
+.fork-r{display:flex;align-items:center;gap:14px}
+.fork-t{display:flex;align-items:center;gap:8px;font-family:var(--jura);font-weight:700;font-size:24px;color:var(--ivory)}
+.fork-d{display:block;font-size:15px;color:var(--sand);margin-top:4px}
+.fork-f{display:flex;justify-content:space-between;align-items:baseline;border-top:1px dashed var(--line);padding-top:10px}
+.pro{font-size:14px;padding:2px 6px;border:1px solid #ffc35c;color:#ffc35c;letter-spacing:1px}
+.mstep{display:flex;gap:14px;padding:14px}
+.mnum{flex:none;width:40px;height:40px;border:2px solid #6dff95;display:flex;align-items:center;justify-content:center;font-family:var(--jura);font-weight:700;font-size:20px;color:var(--phos2)}
+.mt{font-family:var(--jura);font-weight:700;font-size:18px;color:var(--ivory)}
+.md{font-size:14px;line-height:1.4;color:var(--sand);margin-top:4px}
+.vf{position:relative;width:100%;aspect-ratio:356/470;border:1px solid var(--line);background:radial-gradient(ellipse at 50% 45%,#2a3a30,#101612 75%);overflow:hidden}
+.vf>svg,.vf>video{position:absolute;inset:0;width:100%;height:100%;display:block}
+.vf>video{object-fit:cover;transform:scaleX(-1)}
+.vf-hint{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:10px 12px;background:rgba(11,15,13,.82);display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--phos)}
+.vf-err{position:absolute;inset:0;z-index:3;background:rgba(11,15,13,.94);display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;font-size:15px;line-height:1.45;color:var(--sand)}
+.msw{display:flex;align-items:center;justify-content:space-between;padding:8px}
+.msw button{width:48px;height:48px;border:0;background:none;color:var(--ivory);font-size:24px;cursor:pointer}
+.shutter{width:84px;height:84px;border-radius:50%;border:3px solid #b8a874;background:radial-gradient(circle,#d4ffe0 0 30%,rgba(80,255,130,.25) 31% 60%,transparent 61%);box-shadow:0 0 22px rgba(80,255,130,.35);cursor:pointer;margin:0 auto;display:block}
+.shutter:disabled{opacity:.4}
+.chk{display:flex;gap:14px;align-items:flex-start;padding:14px;cursor:pointer}
+.chk input{width:28px;height:28px;margin:0;flex:none;accent-color:#6dff95}
+.chk b{display:block;font-family:var(--jura);font-weight:700;font-size:18px;color:var(--ivory)}
+.chk span span{display:block;font-size:14px;line-height:1.4;color:var(--sand);margin-top:4px}
+.prow{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.prow>span:first-child{color:var(--ivory)}
+.prow>span:last-child{font-weight:600;color:var(--phos);text-align:right}
+#succTimer .d{display:block;font-family:var(--mono);font-size:16px;font-weight:400;color:var(--sand);text-shadow:none}
+.awp{animation:awp 2.4s ease-in-out infinite;flex:none}
+@keyframes awp{0%,100%{transform:scale(1);filter:drop-shadow(0 0 0 rgba(255,195,92,0))}50%{transform:scale(1.07);filter:drop-shadow(0 0 10px rgba(255,195,92,.7))}}
+.btnp.vkonly,.btnp.webonly{display:none}
+body.vk .btnp.vkonly,body.web .btnp.webonly{display:flex}
+@media (prefers-reduced-motion:reduce){.awp{animation:none}}
+@media (prefers-reduced-motion:reduce){.lamp,.fadek,.noise,.jit{animation:none}}
 </style>
 </head>
 <body>
@@ -369,7 +409,7 @@ h1{color:var(--ivory)}
    </div>
   </div>
   <div id="storm"></div>
-  <button class="btnp" style="min-height:74px" onclick="go('verify')"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13" r="4"/></svg>ФОТОФИКСАЦИЯ И АКТИВАЦИЯ</button>
+  <button class="btnp" style="min-height:74px" onclick="go('fork')"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13" r="4"/></svg>ФОТОФИКСАЦИЯ И АКТИВАЦИЯ</button>
   <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
    <button class="br tile" onclick="go('radar')"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#8ff0a8" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 12l6-6"/></svg>Рептилоидный радар</button>
    <button class="br tile" onclick="go('qr')"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#8ff0a8" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v7h-6"/></svg>QR-код защиты</button>
@@ -389,37 +429,30 @@ h1{color:var(--ivory)}
 </section>
 
 <!-- ============ ИНСТРУКЦИЯ ============ -->
+<section class="screen" id="fork">
+ <div class="nb" style="gap:16px;min-height:calc(100vh - 56px)">
+  <div class="hdr"><button class="br navback" aria-label="Назад" onclick="go('home')"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div style="font-size:14px;color:var(--khaki)">ШАГ 1 ИЗ 3 · ФОТОФИКСАЦИЯ</div></div>
+  <div class="h30">Защитный экран надет на вас?</div>
+  <div class="p15">От ответа зависит режим защиты. Снимки обрабатываются на устройстве и никуда не передаются.</div>
+  <button class="br fork sel" onclick="chooseMode('virtual')">
+   <span class="fork-r"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true" style="flex:none"><path d="M6 46a26 26 0 0 1 52 0" fill="rgba(109,255,149,.1)" stroke="#6dff95" stroke-dasharray="4 3"/><ellipse cx="32" cy="46" rx="11" ry="13" fill="#2c4a35"/><path d="M32 15v6M20 40C20 31 25 26 32 22C39 26 44 31 44 40ZM18 39h28" fill="none" stroke="#c8ccd0" stroke-dasharray="3 2"/></svg><span><span class="fork-t" style="color:var(--phos2)">Нет, экрана нет</span><span class="fork-d">Виртуальный экран и торсионное поле «Купол»</span></span></span>
+   <span class="fork-f"><span style="font-size:15px;color:var(--ivory)">Защита</span><span class="gl" style="font-family:var(--jura);font-weight:700;font-size:30px;color:#bfffcf">100%</span></span>
+  </button>
+  <button class="br fork" onclick="chooseMode('real')">
+   <span class="fork-r"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true" style="flex:none"><ellipse cx="32" cy="42" rx="14" ry="17" fill="#2c4a35"/><path d="M32 3v9" stroke="#eef1f3" stroke-width="2.5" stroke-linecap="round"/><path d="M16 34C16 22 23 15 32 10C41 15 48 22 48 34Z" fill="#c8ccd0" stroke="#eef1f3"/><rect x="14" y="32" width="36" height="5" rx="1" fill="#dfe3e8" stroke="#eef1f3"/><path d="M22 30l5-8M31 15l2 12M40 20l3 9" stroke="#8a929a"/></svg><span><span class="fork-t">Да, экран на мне <span class="pro">ПРО</span></span><span class="fork-d">Селфи в настоящем экране</span></span></span>
+   <span class="fork-f"><span style="font-size:15px;color:var(--ivory)">Защита</span><span style="font-family:var(--jura);font-weight:700;font-size:30px;color:#ffc35c">100% <span style="font-size:20px">+30%</span></span></span>
+  </button>
+  <a onclick="go('guide')" style="margin-top:auto;display:block;text-align:center;font-size:15px;line-height:1.4;color:var(--sand);padding:14px;text-decoration:underline;cursor:pointer">Руководство по производству экрана, одобренное НИИ космической документации →</a>
+ </div>
+</section>
+
 <section class="screen" id="guide">
-  <button class="back" onclick="history.back()">‹ Назад</button>
-  <h1>Изготовление персонального экрана</h1>
-  <p class="muted">Соблюдайте порядок операций. Отклонения от инструкции снижают коэффициент экранирования.</p>
-
-  <div class="card step">
-    <svg viewBox="0 0 84 84"><rect x="10" y="26" width="64" height="32" rx="3" fill="#c7cedb"/><rect x="10" y="26" width="14" height="32" fill="#8e9aaf"/><text x="49" y="47" text-anchor="middle" font-size="9" font-weight="700" fill="#16212a" font-family="monospace">Al 14мкм</text></svg>
-    <div><div class="num">01 / МАТЕРИАЛ</div><b>Алюминиевая фольга</b><p class="muted">Подходит пищевая. Рекомендуемая толщина — от 14 мкм («для запекания»).</p></div>
-  </div>
-
-  <div class="card step">
-    <svg viewBox="0 0 84 84"><rect x="8" y="30" width="68" height="20" fill="#dfe4ee"/><path d="M8 40 H76" stroke="#33d1c4" stroke-width="2" stroke-dasharray="4 3"/><text x="42" y="68" text-anchor="middle" font-size="10" font-weight="700" fill="#7ff0e6" font-family="monospace">50 см × 2</text></svg>
-    <div><div class="num">02 / ЗАГОТОВКА</div><b>Отрез 50 см, два слоя</b><p class="muted">Сложите вдвое блестящей стороной наружу. Двухслойная конструкция повышает отражающую способность.</p></div>
-  </div>
-
-  <div class="card step">
-    <svg viewBox="0 0 84 84"><use href="#face"/><path d="M25 43 Q25 20 42 10 Q59 20 59 43 Z" fill="#dfe4ee" stroke="#fff" stroke-width="1.2"/><path d="M42 10 V4" stroke="#dfe4ee" stroke-width="2.5" stroke-linecap="round"/><polyline points="32,30 37,26 42,32 47,25 52,30" fill="none" stroke="#9aa3b0" stroke-width="1.2"/><rect x="23" y="40" width="38" height="6" rx="3" fill="#c7cedb"/><rect x="40.5" y="44" width="3" height="11" rx="1.5" fill="#c7cedb"/></svg>
-    <div><div class="num">03 / ФОРМОВКА</div><b>Обжать по голове</b><p class="muted">Форма — купол или конус. Экран должен плотно прилегать к теменной и височным зонам.</p></div>
-  </div>
-
-  <div class="card step">
-    <svg viewBox="0 0 84 84"><use href="#face"/><path d="M25 43 Q25 20 42 10 Q59 20 59 43 Z" fill="#dfe4ee" stroke="#fff" stroke-width="1.2"/><path d="M42 10 V4" stroke="#dfe4ee" stroke-width="2.5" stroke-linecap="round"/><polyline points="32,30 37,26 42,32 47,25 52,30" fill="none" stroke="#9aa3b0" stroke-width="1.2"/><rect x="23" y="40" width="38" height="6" rx="3" fill="#c7cedb"/><rect x="40.5" y="44" width="3" height="11" rx="1.5" fill="#c7cedb"/><path d="M23 44 Q20 54 24 60 L29 58 Q27 52 29 45 Z M61 44 Q64 54 60 60 L55 58 Q57 52 55 45 Z" fill="#c7cedb" stroke="#fff" stroke-width="1"/><circle cx="25" cy="54" r="5" fill="none" stroke="#e5484d" stroke-width="2"/><circle cx="59" cy="54" r="5" fill="none" stroke="#e5484d" stroke-width="2"/></svg>
-    <div><div class="num">04 / ГЕРМЕТИЗАЦИЯ</div><b>Закрыть височные зоны</b><p class="muted">Загните кромку внутрь на уровне ушей. Это основной канал бокового проникновения сигнала.</p></div>
-  </div>
-
-  <div class="card step">
-    <svg viewBox="0 0 84 84"><use href="#face"/><path d="M25 43 Q25 20 42 10 Q59 20 59 43 Z" fill="#dfe4ee" stroke="#fff" stroke-width="1.2"/><path d="M42 10 V4" stroke="#dfe4ee" stroke-width="2.5" stroke-linecap="round"/><polyline points="32,30 37,26 42,32 47,25 52,30" fill="none" stroke="#9aa3b0" stroke-width="1.2"/><rect x="23" y="40" width="38" height="6" rx="3" fill="#c7cedb"/><rect x="40.5" y="44" width="3" height="11" rx="1.5" fill="#c7cedb"/><path d="M66 16 q4 4 0 8 M70 12 q8 8 0 16" stroke="#7ff0e6" stroke-width="2" fill="none"/></svg>
-    <div><div class="num">05 / КОНТРОЛЬ</div><b>Проверка целостности</b><p class="muted">Слегка постучите по экрану. Равномерный шорох по всей поверхности означает отсутствие разрывов.</p></div>
-  </div>
-
-  <button class="btn center" onclick="go('verify')">Экран изготовлен — к фотофиксации</button>
+ <div class="nb" style="min-height:calc(100vh - 56px)">
+  <div class="hdr"><button class="br navback" aria-label="Назад" onclick="history.back()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div><div class="hdr-t">Руководство</div><div class="hdr-s">по производству экрана</div></div></div>
+  <div class="br" style="padding:12px 14px;font-size:14px;line-height:1.45;color:var(--sand)">Одобрено НИИ космической документации. Заключение № 47/26. Время изготовления — 5 минут.</div>
+  <div class="br mstep"><div class="mnum">1</div><div><div class="mt">Лист лёгкого сплава</div><div class="md">Бытовой, кухонный. Блестящей стороной наружу</div></div></div><div class="br mstep"><div class="mnum">2</div><div><div class="mt">Отрез 50 см, два слоя</div><div class="md">Один слой пропускает до 30% сигнала</div></div></div><div class="br mstep"><div class="mnum">3</div><div><div class="mt">Обжать по голове</div><div class="md">Плотно, без зазоров. Форма — по рецептам экранов</div></div></div><div class="br mstep"><div class="mnum">4</div><div><div class="mt">Закрыть височные зоны</div><div class="md">Виски — основной канал считывания</div></div></div><div class="br mstep"><div class="mnum">5</div><div><div class="mt">Проверка целостности</div><div class="md">Осмотреть на просвет. Дыры заклеить</div></div></div>
+  <button class="btnp" style="margin-top:auto;font-size:19px" onclick="chooseMode('real')">Экран изготовлен — к фотофиксации</button>
+ </div>
 </section>
 
 <!-- ============ QR-КОД ЗАЩИТЫ ============ -->
@@ -531,84 +564,67 @@ h1{color:var(--ivory)}
 
 <!-- ============ ФОТОФИКСАЦИЯ ============ -->
 <section class="screen" id="verify">
-  <button class="back" onclick="stopCam();history.back()">‹ Назад</button>
-  <div id="vChoice">
-    <h1>Экран из фольги надет на вас?</h1>
-    <p class="muted">Физический экран усиливает защиту на 30%. Без него приложение нанесёт виртуальный экран и включит торсионное поле «Купол» — этого тоже достаточно.</p>
-    <button class="btn center" onclick="chooseMode('real')">Да, экран на мне<span class="sub">Селфи в экране · защита 100%</span></button>
-    <button class="btn dark center" onclick="chooseMode('virtual')">Нет, экрана нет<span class="sub">Виртуальный экран + торсионное поле · защита 70%</span></button>
+ <div class="nb">
+  <div class="hdr"><button class="br navback" aria-label="Назад" onclick="history.back()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div><div class="hdr-t">Фотофиксация</div><div class="hdr-s" id="vSub">виртуальный экран · основной режим</div></div></div>
+  <div class="vf scan" id="camBox">
+   <svg viewBox="0 0 356 470" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M70 470c6-70 50-104 108-104s102 34 108 104z" fill="#24322a"/></svg>
+   <video id="video" autoplay playsinline muted></video>
+   <svg viewBox="0 0 356 470" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Видоискатель с овалом для лица" id="vfOver"></svg>
+   <div class="vf-hint"><span>Лицо в овал</span><span>Без улыбки</span><span>Прямо в камеру</span></div>
+   <div class="vf-err" id="camErr" style="display:none"></div>
   </div>
-  <div id="vCam" style="display:none">
-  <div class="progress-steps"><i id="ps1"></i><i id="ps2"></i></div>
-  <h1 id="vTitle">Фотофиксация экрана</h1>
-  <p class="muted" id="vText">Если у вас есть экран из фольги — положите его на стол и поместите в рамку. Нет экрана — не страшно: виртуального экрана достаточно.</p>
-  <div class="cam" id="camBox">
-    <video id="video" autoplay playsinline muted></video>
-    <div id="camMask" class="frame"></div>
-    <div class="hguide g2" id="hguide"><svg viewBox="0 0 200 140" aria-hidden="true"><g fill="none" stroke="#7ff0e6" stroke-width="3.5" stroke-dasharray="9 7" stroke-linejoin="round"><path d="M14 128 Q8 18 100 10 Q192 18 186 128 Q150 98 100 96 Q50 98 14 128 Z"/></g></svg></div>
-    <div class="camcount" id="camCount"></div>
-    <div class="camhint" id="camHint">Экран должен целиком попадать в рамку</div>
-    <div class="camerr" id="camErr" style="display:none"></div>
+  <div class="br msw" id="modelSw">
+   <button aria-label="Предыдущая модель" onclick="stepHat(-1)">‹</button>
+   <div style="text-align:center"><div class="mt" id="hatName">Шишак богатырский</div><div style="font-size:14px;color:var(--khaki)" id="hatMeta">К = 0,97 · модель 1 из 33</div></div>
+   <button aria-label="Следующая модель" onclick="stepHat(1)">›</button>
   </div>
-  <button class="btn dark center" id="virtBtn" style="display:none" onclick="useVirtual()">У меня нет шапки — использовать виртуальный экран</button>
-  <button class="btn dark center" id="hatBtn" style="display:none" onclick="pickHat()">Другая модель экрана</button>
-  <button class="btn center" id="shotBtn" onclick="takeShot()">Сделать снимок</button>
-  <button class="btn center" id="retryBtn" style="display:none" onclick="setStage(vStage)">Запросить доступ к камере снова</button>
-  <button class="btn dark center" id="photoBtn" style="display:none" onclick="document.getElementById('photoIn').click()">Сделать снимок камерой телефона</button>
+  <button class="shutter" id="shotBtn" aria-label="Сделать снимок" onclick="takeShot()"></button>
+  <button class="br btn2" id="retryBtn" style="display:none" onclick="startVerify()">Запросить доступ к камере снова</button>
+  <button class="br btn2" id="photoBtn" style="display:none" onclick="document.getElementById('photoIn').click()">Сделать снимок камерой телефона</button>
   <input type="file" id="photoIn" accept="image/*" style="display:none" onchange="photoPicked(this)">
-  <button class="btn dark center" id="skipBtn" style="display:none" onclick="skipVerify()">Продолжить без фотофиксации</button>
-  </div>
-  <p class="small" style="text-align:center">Снимки обрабатываются на устройстве и никуда не передаются.</p>
+  <button class="br btn2" id="skipBtn" style="display:none" onclick="skipVerify()">Продолжить без фотофиксации</button>
+  <div style="text-align:center;font-size:14px;color:var(--khaki)">Снимок обрабатывается на устройстве и никуда не передаётся</div>
+ </div>
 </section>
 
 <!-- ============ АКТИВАЦИЯ ============ -->
 <section class="screen" id="activate">
-  <button class="back" onclick="history.back()">‹ Назад</button>
-  <h1>Активация защиты</h1>
-  <p class="muted" id="actText">Подтвердите готовность.</p>
-  <div id="actChecks"></div>
-  <button class="bigbtn" id="bigbtn" disabled onclick="runActivation()">Активировать защиту</button>
-  <p class="small" id="noVerify" style="text-align:center;display:none">Фотофиксация не пройдена. Рекомендуем пройти её перед активацией.</p>
+ <div class="nb" style="min-height:calc(100vh - 56px)">
+  <div class="hdr"><button class="br navback" aria-label="Назад" onclick="history.back()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div><div class="hdr-t">Активация защиты</div><div class="hdr-s">шаг 3 из 3 · подтверждения</div></div></div>
+  <div class="br" style="display:flex;align-items:center;gap:14px"><div style="padding:10px;flex:none;width:64px" id="actPhoto"></div><div style="font-size:14px;line-height:1.4"><div class="gl" style="font-weight:600;font-size:15px" id="actState">Фотофиксация пройдена</div><div style="color:var(--sand)" id="actDesc"></div></div></div>
+  <div class="lbl">ПЕРЕД ВКЛЮЧЕНИЕМ ПОДТВЕРДИТЕ</div>
+  <label class="br chk"><input type="checkbox" class="pre"><span><b>Голова в зоне действия прибора</b><span>Телефон держу на расстоянии вытянутой руки, экраном к себе</span></span></label><label class="br chk"><input type="checkbox" class="pre"><span><b>Рядом нет работающей микроволновки</b><span>Источники помех в радиусе 2 м выключены</span></span></label><label class="br chk"><input type="checkbox" class="pre"><span><b>Мысли упорядочены</b><span>Перед экранированием не думаю о паролях и кодах из СМС</span></span></label>
+  <button class="btnp" id="bigbtn" disabled onclick="runActivation()" style="min-height:84px;margin-top:auto;line-height:1.25">Активировать торсионное поле «Купол»</button>
+ </div>
 </section>
 
 <!-- ============ УСПЕХ ============ -->
 <section class="screen" id="success">
-  <div class="card ok">
-    <div class="st"><span class="dot g"></span>Защита активна</div>
-    <div class="timer" id="succTimer">23:59:59</div>
-    <div class="small" style="text-align:center">до окончания сеанса экранирования</div>
+ <div class="nb">
+  <div class="hdr"><button class="br navback" aria-label="Назад" onclick="go('home')"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div><div class="hdr-t">Протокол активации</div><div class="hdr-s" id="protoNo">№ —</div></div></div>
+  <div class="br scan" style="padding:16px;text-align:center">
+   <div class="lbl" id="succLbl">ЗАЩИТА АКТИВНА · ДО ОКОНЧАНИЯ</div>
+   <div class="gl" id="succTimer" style="font-family:var(--jura);font-weight:700;font-size:56px;line-height:1.1;color:#bfffcf;margin-top:6px">23:59:59</div>
   </div>
-  <button class="btn center vkonly" onclick="storyCert()">Опубликовать селфи в историю ВК</button>
-  <button class="btn center webonly" onclick="saveCert()">Сохранить селфи-сертификат</button>
-  <button class="btn center foreign" disabled>👎 Зарубежные соцсети<span class="sub">Не одобрено сервисом</span></button>
-  <p class="small qrmsg" style="text-align:center"></p>
-  <div class="card">
-    <div class="num" style="margin-bottom:8px" id="protoNo">ПРОТОКОЛ АКТИВАЦИИ</div>
-    <div class="proto">
-      <div class="ph" id="protoFace"></div>
-      <div class="hat" id="protoHat"></div>
-      <div style="flex:1;font-size:13px" class="mono" id="protoData"></div>
-    </div>
+  <div class="br" style="display:flex;gap:14px;padding:14px;align-items:center">
+   <div style="flex:none;width:96px" id="protoFace"></div>
+   <div style="flex:1">
+    <div class="prow"><span>5G (3,5 ГГц)</span><span class="gl">экранирован</span></div>
+    <div class="prow"><span>Р-сигнатуры</span><span class="gl">0</span></div>
+    <div class="prow"><span>Купол</span><span class="gl">50 м</span></div>
+    <div class="prow" style="border:0;align-items:baseline"><span>Уровень</span><span class="gl" id="succLevel" style="font-family:var(--jura);font-weight:700;font-size:24px;color:#bfffcf">100%</span></div>
+   </div>
   </div>
-  <div class="card">
-    <div class="kv"><span>Сигнал 5G (3,5 ГГц)</span><b style="color:var(--green)">ЭКРАНИРОВАН</b></div>
-    <div class="kv"><span>Считывание когнитивной активности</span><b style="color:var(--green)">НЕ ЗАФИКСИРОВАНО</b></div>
-    <div class="kv"><span>Р-сигнатуры (нечеловеческие)</span><b style="color:var(--green)">0 ОБНАРУЖЕНО</b></div>
-    <div class="kv"><span>Торсионное поле «Купол»</span><b style="color:var(--green)">АКТИВНО</b></div>
-    <div class="kv"><span>Уровень защиты</span><b id="succLevel">—</b></div>
+  <div class="br" style="display:flex;align-items:center;gap:14px;padding:12px 14px;box-shadow:0 0 0 1px #ffc35c"><svg class="awp" viewBox="0 0 200 220" width="48" height="53" role="img" aria-label="Знак «За отражение 5G»"><defs><linearGradient id="a3gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".45" stop-color="#e0b340"/><stop offset="1" stop-color="#8a6410"/></linearGradient><linearGradient id="a3silver" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#c8ccd0"/><stop offset="1" stop-color="#5f656d"/></linearGradient><linearGradient id="a3bronze" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd8ad"/><stop offset=".45" stop-color="#c07a3a"/><stop offset="1" stop-color="#5e3415"/></linearGradient><linearGradient id="a3alu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#d9dde2"/><stop offset="1" stop-color="#8a929a"/></linearGradient><linearGradient id="a3sheen" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".25"/><stop offset=".5" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient></defs><path d="M100 20L168 42V112C168 162 138 196 100 214C62 196 32 162 32 112V42Z" fill="url(#a3gold)" stroke="rgba(0,0,0,.45)" stroke-width="1.5"/><path d="M100 34L156 52V112C156 154 131 182 100 198C69 182 44 154 44 112V52Z" fill="#8f2a22"/><text x="100" y="110" text-anchor="middle" font-family="Jura, Arial Narrow, sans-serif" font-weight="700" font-size="44" fill="#f3e6b8">5G</text><path d="M58 78L142 140" stroke="#f3e6b8" stroke-width="7" stroke-linecap="round"/><path d="M86 170a14 8.4 0 0 0 28 0" fill="none" stroke="#f3e6b8" stroke-width="2.5" opacity="1"/><path d="M74 170a26 15.6 0 0 0 52 0" fill="none" stroke="#f3e6b8" stroke-width="2.5" opacity="0.7"/><path d="M62 170a38 22.8 0 0 0 76 0" fill="none" stroke="#f3e6b8" stroke-width="2.5" opacity="0.45"/></svg><div><div style="font-size:14px;color:#ffc35c;letter-spacing:1px">НОВАЯ НАГРАДА</div><div style="font-family:var(--jura);font-weight:700;font-size:17px;color:var(--ivory)">Знак «За отражение 5G»</div></div></div>
+  <button class="btnp vkonly" style="font-size:19px" onclick="storyCert()">Опубликовать селфи в историю ВКонтакте</button>
+  <button class="btnp webonly" style="font-size:19px" onclick="saveCert()">Сохранить селфи-сертификат</button>
+  <p class="small qrmsg" style="text-align:center;margin:0"></p>
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+   <button class="br btn2" style="font-size:16px" onclick="go('qr')">Сертификат</button>
+   <button class="br btn2" style="font-size:16px" onclick="go('share')">Защитить близких</button>
   </div>
-  <div class="card">
-    <p>Экранирование активировано. Внешнее воздействие на голову снижено до фоновых значений. Попытки удалённого считывания мыслей, в том числе с использованием нечеловеческих технологий, в текущем сеансе блокируются.</p>
-    <p class="muted">Не снимайте экран до окончания сеанса. При снятии защита прерывается.</p>
-  </div>
-  <div class="card alert">
-    <div class="st"><span class="dot r"></span>Сеанс ограничен 24 часами</div>
-    <p style="margin-top:8px" class="muted">Активность внешних источников не прекращается ночью. Для непрерывной защиты подключите расширенный режим.</p>
-  </div>
-  <button class="btn amber center" onclick="go('premium')">Расширенная защита</button>
-  <button class="btn dark center" onclick="go('qr')">Получить QR-код защиты</button>
-  <button class="btn dark center" onclick="go('share')">Защитить близких</button>
-  <button class="btn dark center" onclick="go('home')">На главную</button>
+  <button class="br btn2" onclick="go('home')">На главную</button>
+ </div>
 </section>
 
 <!-- ============ РАСШИРЕННАЯ ЗАЩИТА ============ -->
@@ -733,7 +749,7 @@ h1{color:var(--ivory)}
     <p>QR-код защиты ведёт на сайт проверки, который тоже является шуткой.</p>
     <p>Геомагнитный индекс — открытые данные Центра прогнозирования космической погоды NOAA (США). Рекомендации к нему — шутка.</p>
     <p class="small"><a href="https://dmitrynovikov495.github.io/folgard/privacy.html" style="color:var(--cyan)">Политика конфиденциальности</a> · <a href="https://dmitrynovikov495.github.io/folgard/terms.html" style="color:var(--cyan)">Пользовательское соглашение</a></p>
-    <p class="small">Версия 2.0</p>
+    <p class="small">Версия 2.1</p>
   </div>
   <button class="btn dark center" onclick="resetAll()">Сбросить данные приложения</button>
 </section>
@@ -3113,7 +3129,7 @@ function show(id){
   if(el.id==="pay") fillPay();
   if(el.id==="premium") fillPremium();
   if(el.id==="verify") startVerify();
-  if(el.id==="activate"){ fillActivate(); document.getElementById("noVerify").style.display = store("fg_face") ? "none" : "block"; }
+  if(el.id==="activate") fillActivate();
   if(el.id==="success") fillProto();
   if(el.id==="qr") fillQr();
   if(el.id==="radar") startRadar();
@@ -3167,7 +3183,10 @@ function tick(){
     }
     var pp=document.getElementById("premPrice"); if(pp) pp.textContent = isFree() ? "бесплатно" : "от 100 ₽";
   }
-  ["succTimer","paidTimer"].forEach(function(id){ var e=document.getElementById(id); if(e) e.innerHTML=fmt(left); });
+  var pe=document.getElementById("paidTimer"); if(pe) pe.innerHTML=fmt(left);
+  var se=document.getElementById("succTimer"), sl=document.getElementById("succLbl");
+  if(se){ if(left>0) se.innerHTML=fmt(left); else se.textContent="--:--:--"; se.style.color = left>0 ? "#bfffcf" : "#ff9a88";
+    sl.textContent = left>0 ? "ЗАЩИТА АКТИВНА · ДО ОКОНЧАНИЯ" : "СРОК ЗАЩИТЫ ИСТЁК"; }
 }
 function fmtPlain(ms){
   var s=Math.floor(ms/1000); if(s>=86400) s=86399;
@@ -3192,36 +3211,33 @@ function runSteps(title, steps, done){
 // ---------- камера ----------
 var stream=null, vStage=1;
 function stopCam(){ if(stream){ stream.getTracks().forEach(function(t){ t.stop(); }); stream=null; } }
-function setStage(n){
-  // 1 — селфи в настоящем экране (без наложения), 2 — селфи с виртуальным экраном (случайная модель)
-  vStage=n;
-  document.getElementById("vChoice").style.display="none"; document.getElementById("vCam").style.display="block";
-  document.getElementById("ps1").className="on"; document.getElementById("ps2").className="on";
-  var box=document.getElementById("camBox"), mask=document.getElementById("camMask"), g=document.getElementById("hguide");
-  mask.className="oval"; box.classList.add("mirror"); g.className="hguide g2";
-  if(n===1){
-    document.getElementById("vTitle").textContent="Селфи в экране";
-    document.getElementById("vText").textContent="Совместите свой экран с пунктирным контуром, лицо — в овале. Сохраняйте серьёзное выражение лица: улыбка искажает контур.";
-    document.getElementById("camHint").textContent="Экран — по контуру · лицо — в овале · без улыбки";
-    g.innerHTML=HG_DASH; document.getElementById("hatBtn").style.display="none";
-  } else {
-    document.getElementById("vTitle").textContent="Нанесение виртуального экрана";
-    document.getElementById("vText").textContent="Приложение подберёт модель экрана и нанесёт её на голову. Лицо — в овале. Сохраняйте серьёзное выражение лица.";
-    pickHat(); document.getElementById("hatBtn").style.display="block";
-  }
+function vfOverlay(count){
+  // Овал для лица и модель экрана в координатах макета 356×470.
+  var o='<ellipse cx="178" cy="250" rx="92" ry="118" fill="none" stroke="#6dff95" stroke-width="3" stroke-dasharray="10 7" style="filter:drop-shadow(0 0 6px #4dff7a)"/>';
+  if(vStage===2 && HAT_I>=0) o+=hatPlace(HATS[HAT_I].s);
+  if(vStage===1) o+='<g transform="translate(47.2,-17.4) scale(1.308)"><path d="M14 128 Q8 18 100 10 Q192 18 186 128 Q150 98 100 96 Q50 98 14 128 Z" fill="none" stroke="#e8e0bc" stroke-width="2.6" stroke-dasharray="8 6" stroke-linejoin="round"/></g>';
+  if(count) o+='<text x="178" y="282" text-anchor="middle" font-family="Jura" font-weight="700" font-size="96" fill="#d4ffe0" opacity=".9" style="filter:drop-shadow(0 0 10px #4dff7a)">'+count+'</text>';
+  document.getElementById("vfOver").innerHTML=o;
+}
+function hatPlace(inner){ return '<svg x="47.2" y="-17.4" width="261.6" height="209.3" viewBox="0 0 200 160" overflow="visible">'+inner+'</svg>'; }
+function startVerify(){
+  // vStage: 1 — настоящий экран (режим ПРО), 2 — виртуальный экран (основной режим)
+  vStage = store("fg_mode")==="real" ? 1 : 2;
+  document.getElementById("vSub").textContent = vStage===1 ? "настоящий экран · режим ПРО" : "виртуальный экран · основной режим";
+  document.getElementById("modelSw").style.display = vStage===2 ? "flex" : "none";
+  if(vStage===2 && HAT_I<0) HAT_I=Math.floor(Math.random()*HATS.length);
+  showHat(); vfOverlay("");
   document.getElementById("shotBtn").disabled=false;
   openCam("user");
 }
-function chooseMode(m){
-  store("fg_mode", m);
-  if(m==="real"){ setStage(1); }
-  else { runSteps("Подготовка виртуального экрана", [["Физический экран","не требуется"],["Генерация экрана","выполнена"],["Торсионное поле «Купол»","готово к запуску"]], function(){ setStage(2); }); }
+function chooseMode(m){ store("fg_mode", m); go("verify"); }
+function showHat(){
+  if(HAT_I<0) return;
+  var h=HATS[HAT_I];
+  document.getElementById("hatName").textContent=h.n;
+  document.getElementById("hatMeta").textContent="К = "+h.k+" · модель "+(HAT_I+1)+" из "+HATS.length;
 }
-function startVerify(){
-  stopCam(); vStage=0;
-  document.getElementById("vChoice").style.display="block"; document.getElementById("vCam").style.display="none";
-}
-
+function stepHat(d){ HAT_I=(HAT_I+d+HATS.length)%HATS.length; showHat(); vfOverlay(""); }
 function openCam(facing){
   stopCam();
   var err=document.getElementById("camErr"), v=document.getElementById("video");
@@ -3234,25 +3250,17 @@ function openCam(facing){
 }
 function camFail(msg){
   var err=document.getElementById("camErr"); err.textContent=msg; err.style.display="flex";
-  document.getElementById("shotBtn").disabled=true; document.getElementById("skipBtn").style.display="block";
-  document.getElementById("retryBtn").style.display="block";
-  if(!IS_WV) document.getElementById("photoBtn").style.display="block";
+  document.getElementById("shotBtn").disabled=true; document.getElementById("skipBtn").style.display="flex";
+  document.getElementById("retryBtn").style.display="flex";
+  if(!IS_WV) document.getElementById("photoBtn").style.display="flex";
 }
 var HELMET_IMG = new Image();
 HELMET_IMG.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 140"><defs><linearGradient id="f" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#8e9aaf"/><stop offset=".3" stop-color="#fbfcff"/><stop offset=".55" stop-color="#9aa4b8"/><stop offset=".8" stop-color="#eef1f7"/><stop offset="1" stop-color="#7d889c"/></linearGradient></defs><path d="M30 118 Q30 52 100 14 Q170 52 170 118 Z" fill="url(#f)" stroke="#5b667a" stroke-width="3"/><path d="M100 14 V2" stroke="#c9ced6" stroke-width="6" stroke-linecap="round"/><circle cx="100" cy="3" r="4" fill="#e5484d"/><polyline points="56,80 76,64 94,84 114,58 136,78" fill="none" stroke="#7d889c" stroke-width="2.5"/><polyline points="48,104 72,96 98,108 124,94 150,104" fill="none" stroke="#7d889c" stroke-width="2"/><rect x="22" y="110" width="156" height="16" rx="8" fill="url(#f)" stroke="#5b667a" stroke-width="3"/><rect x="94" y="124" width="12" height="16" rx="5" fill="url(#f)" stroke="#5b667a" stroke-width="2"/></svg>');
 
 // ---------- случайная модель экрана на селфи ----------
-var HATS = [{"n": "Фольговый купол облегающий", "s": "<defs><linearGradient id=\"fc\" x1=\"0\" x2=\"1\" y1=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#8e9aaf\"/><stop offset=\".3\" stop-color=\"#f7f9fc\"/><stop offset=\".55\" stop-color=\"#9aa4b8\"/><stop offset=\".8\" stop-color=\"#eef1f7\"/><stop offset=\"1\" stop-color=\"#7d889c\"/></linearGradient></defs><path d=\"M14 128 Q8 18 100 10 Q192 18 186 128 Q150 98 100 96 Q50 98 14 128 Z\" fill=\"url(#fc)\" stroke=\"#5b667a\" stroke-width=\"3\" stroke-linejoin=\"round\"/><polyline points=\"40,70 62,52 82,74 104,46 128,70 150,54 166,74\" fill=\"none\" stroke=\"#7d889c\" stroke-width=\"2.5\"/><polyline points=\"30,98 56,86 80,96 104,80 130,94 156,84 174,100\" fill=\"none\" stroke=\"#7d889c\" stroke-width=\"2\"/><path d=\"M16 124 Q50 98 100 96 Q150 98 184 124\" fill=\"none\" stroke=\"#b4bbc6\" stroke-width=\"9\" stroke-linecap=\"round\"/>"}, {"n": "Шишак богатырский", "s": "<path d=\"M30 118 Q30 52 100 14 Q170 52 170 118 Z\" fill=\"#c9ced6\" stroke=\"#5b667a\" stroke-width=\"3\"/><path d=\"M100 14 V2\" stroke=\"#c9ced6\" stroke-width=\"6\" stroke-linecap=\"round\"/><circle cx=\"100\" cy=\"3\" r=\"4\" fill=\"#e5484d\"/><polyline points=\"56,80 76,64 94,84 114,58 136,78\" fill=\"none\" stroke=\"#7d889c\" stroke-width=\"2.5\"/><rect x=\"22\" y=\"110\" width=\"156\" height=\"16\" rx=\"8\" fill=\"#b4bbc6\" stroke=\"#5b667a\" stroke-width=\"3\"/><rect x=\"94\" y=\"124\" width=\"12\" height=\"16\" rx=\"5\" fill=\"#b4bbc6\" stroke=\"#5b667a\" stroke-width=\"2\"/>"}, {"n": "Шлем Навуходоносора", "s": "<path d=\"M44 124 L52 30 Q100 18 148 30 L156 124 Z\" fill=\"#d9a62e\" stroke=\"#7a5510\" stroke-width=\"3\"/><rect x=\"48\" y=\"24\" width=\"104\" height=\"10\" rx=\"3\" fill=\"#f4d27a\" stroke=\"#7a5510\" stroke-width=\"2\"/><rect x=\"46\" y=\"96\" width=\"108\" height=\"14\" fill=\"#2f5d9e\"/><g fill=\"#f4d27a\" stroke=\"#7a5510\" stroke-width=\"1.5\"><circle cx=\"72\" cy=\"62\" r=\"7\"/><circle cx=\"100\" cy=\"58\" r=\"7\"/><circle cx=\"128\" cy=\"62\" r=\"7\"/></g><path d=\"M52 78 Q24 62 34 32\" stroke=\"#f4d27a\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M148 78 Q176 62 166 32\" stroke=\"#f4d27a\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/>"}, {"n": "Красная шапочка", "s": "<path d=\"M22 138 Q14 38 100 20 Q186 38 178 138 Q166 104 100 100 Q34 104 22 138 Z\" fill=\"#c62828\" stroke=\"#7f1010\" stroke-width=\"3\"/><path d=\"M40 112 Q100 86 160 112\" stroke=\"#8e1717\" stroke-width=\"3\" fill=\"none\"/>"}, {"n": "Барретина каталонская", "s": "<path d=\"M30 122 Q32 70 92 54 Q150 40 178 70 Q192 86 174 98 Q162 76 140 80 Q168 96 170 122 Z\" fill=\"#c4161c\" stroke=\"#7a0a0e\" stroke-width=\"3\"/><rect x=\"28\" y=\"110\" width=\"144\" height=\"16\" rx=\"7\" fill=\"#8c0f14\"/>"}, {"n": "Ковбойская шляпа", "s": "<path d=\"M60 106 Q56 50 80 44 Q100 58 120 44 Q144 50 140 106 Z\" fill=\"#8b5a2b\" stroke=\"#4a2d12\" stroke-width=\"3\"/><rect x=\"60\" y=\"92\" width=\"80\" height=\"10\" fill=\"#3b2412\"/><path d=\"M4 100 Q22 124 100 122 Q178 124 196 100 Q180 112 100 110 Q20 112 4 100 Z\" fill=\"#8b5a2b\" stroke=\"#4a2d12\" stroke-width=\"3\"/>"}, {"n": "Цилиндр", "s": "<rect x=\"58\" y=\"10\" width=\"84\" height=\"100\" rx=\"4\" fill=\"#1b1b1f\" stroke=\"#000\" stroke-width=\"2\"/><rect x=\"58\" y=\"88\" width=\"84\" height=\"14\" fill=\"#7a1d1d\"/><ellipse cx=\"100\" cy=\"114\" rx=\"80\" ry=\"10\" fill=\"#1b1b1f\" stroke=\"#000\" stroke-width=\"2\"/>"}, {"n": "Котелок", "s": "<path d=\"M46 112 Q46 48 100 44 Q154 48 154 112 Z\" fill=\"#2a2a2e\" stroke=\"#0e0e10\" stroke-width=\"2\"/><rect x=\"46\" y=\"98\" width=\"108\" height=\"11\" fill=\"#111\"/><ellipse cx=\"100\" cy=\"116\" rx=\"72\" ry=\"9\" fill=\"#2a2a2e\" stroke=\"#0e0e10\" stroke-width=\"2\"/>"}, {"n": "Ушанка", "s": "<path d=\"M38 112 Q38 50 100 44 Q162 50 162 112 Z\" fill=\"#6b4a32\" stroke=\"#3e2a1c\" stroke-width=\"2\"/><rect x=\"30\" y=\"96\" width=\"140\" height=\"24\" rx=\"12\" fill=\"#b08968\" stroke=\"#7a5b42\" stroke-width=\"2\"/><rect x=\"20\" y=\"106\" width=\"26\" height=\"34\" rx=\"11\" fill=\"#b08968\" stroke=\"#7a5b42\" stroke-width=\"2\"/><rect x=\"154\" y=\"106\" width=\"26\" height=\"34\" rx=\"11\" fill=\"#b08968\" stroke=\"#7a5b42\" stroke-width=\"2\"/>"}, {"n": "Кокошник", "s": "<path d=\"M24 124 Q100 -10 176 124 Q100 106 24 124 Z\" fill=\"#b71c1c\" stroke=\"#e9b949\" stroke-width=\"4\"/><g fill=\"#fff\"><circle cx=\"52\" cy=\"92\" r=\"4\"/><circle cx=\"70\" cy=\"68\" r=\"4\"/><circle cx=\"100\" cy=\"56\" r=\"4\"/><circle cx=\"130\" cy=\"68\" r=\"4\"/><circle cx=\"148\" cy=\"92\" r=\"4\"/></g><circle cx=\"100\" cy=\"86\" r=\"10\" fill=\"#e9b949\"/>"}, {"n": "Шутовской колпак", "s": "<path d=\"M40 116 Q30 60 6 40 Q50 50 70 80 Q80 30 100 8 Q120 30 130 80 Q150 50 194 40 Q170 60 160 116 Z\" fill=\"#7b1fa2\" stroke=\"#3d0d52\" stroke-width=\"3\"/><rect x=\"36\" y=\"106\" width=\"128\" height=\"16\" rx=\"7\" fill=\"#f2c94c\"/><g fill=\"#f2c94c\" stroke=\"#a7811c\" stroke-width=\"2\"><circle cx=\"8\" cy=\"40\" r=\"7\"/><circle cx=\"100\" cy=\"8\" r=\"7\"/><circle cx=\"192\" cy=\"40\" r=\"7\"/></g>"}, {"n": "Колпак звездочёта", "s": "<path d=\"M42 116 L106 2 Q112 34 158 116 Z\" fill=\"#283593\" stroke=\"#141a52\" stroke-width=\"2\"/><g fill=\"#ffd54f\"><circle cx=\"96\" cy=\"50\" r=\"4\"/><circle cx=\"80\" cy=\"88\" r=\"5\"/><circle cx=\"124\" cy=\"80\" r=\"4\"/><circle cx=\"108\" cy=\"28\" r=\"3\"/></g><ellipse cx=\"100\" cy=\"118\" rx=\"82\" ry=\"10\" fill=\"#1a237e\"/>"}, {"n": "Корона", "s": "<path d=\"M40 120 L40 58 L64 86 L82 44 L100 80 L118 44 L136 86 L160 58 L160 120 Z\" fill=\"#f2c230\" stroke=\"#9a7308\" stroke-width=\"3\"/><g stroke=\"#9a7308\" stroke-width=\"1.5\"><circle cx=\"64\" cy=\"106\" r=\"6\" fill=\"#e53935\"/><circle cx=\"100\" cy=\"106\" r=\"7\" fill=\"#1e88e5\"/><circle cx=\"136\" cy=\"106\" r=\"6\" fill=\"#43a047\"/></g>"}, {"n": "Сомбреро", "s": "<path d=\"M66 106 Q70 36 100 30 Q130 36 134 106 Z\" fill=\"#e0b36a\" stroke=\"#9c7130\" stroke-width=\"2\"/><polyline points=\"68,96 78,88 88,96 98,88 108,96 118,88 128,96\" fill=\"none\" stroke=\"#c62828\" stroke-width=\"3\"/><ellipse cx=\"100\" cy=\"112\" rx=\"98\" ry=\"16\" fill=\"#e0b36a\" stroke=\"#9c7130\" stroke-width=\"2\"/><ellipse cx=\"100\" cy=\"112\" rx=\"86\" ry=\"11\" fill=\"none\" stroke=\"#2e7d32\" stroke-width=\"3\"/>"}, {"n": "Феска", "s": "<path d=\"M58 118 L66 50 Q100 42 134 50 L142 118 Z\" fill=\"#b71c1c\" stroke=\"#7a1010\" stroke-width=\"2\"/><ellipse cx=\"100\" cy=\"50\" rx=\"34\" ry=\"6\" fill=\"#8e1414\"/><path d=\"M100 48 Q132 52 140 84\" stroke=\"#111\" stroke-width=\"4\" fill=\"none\"/><circle cx=\"140\" cy=\"88\" r=\"5\" fill=\"#111\"/>"}, {"n": "Берет", "s": "<path d=\"M28 108 Q18 58 100 50 Q192 48 178 100 Q150 86 100 94 Q60 100 28 108 Z\" fill=\"#1d1d24\" stroke=\"#000\" stroke-width=\"2\"/><path d=\"M40 112 Q100 96 166 108 L166 118 Q100 106 40 122 Z\" fill=\"#111\"/><rect x=\"98\" y=\"42\" width=\"4\" height=\"10\" fill=\"#111\"/>"}, {"n": "Пиратская треуголка", "s": "<path d=\"M8 92 Q60 70 100 28 Q140 70 192 92 Q160 122 100 118 Q40 122 8 92 Z\" fill=\"#1f1f24\" stroke=\"#c9a227\" stroke-width=\"4\"/><circle cx=\"100\" cy=\"76\" r=\"12\" fill=\"#f5f5f5\"/><circle cx=\"95\" cy=\"74\" r=\"3\" fill=\"#111\"/><circle cx=\"105\" cy=\"74\" r=\"3\" fill=\"#111\"/><path d=\"M84 94 L116 104 M116 94 L84 104\" stroke=\"#f5f5f5\" stroke-width=\"4\" stroke-linecap=\"round\"/>"}, {"n": "Рогатый шлем викинга", "s": "<path d=\"M46 118 Q46 52 100 48 Q154 52 154 118 Z\" fill=\"#8d96a4\" stroke=\"#4f5a6e\" stroke-width=\"3\"/><rect x=\"44\" y=\"104\" width=\"112\" height=\"14\" fill=\"#6d7684\"/><path d=\"M48 96 Q12 80 18 28 Q34 66 60 84 Z\" fill=\"#efe6d2\" stroke=\"#9c8e6e\" stroke-width=\"2\"/><path d=\"M152 96 Q188 80 182 28 Q166 66 140 84 Z\" fill=\"#efe6d2\" stroke=\"#9c8e6e\" stroke-width=\"2\"/>"}, {"n": "Шлем центуриона", "s": "<path d=\"M46 118 Q46 56 100 52 Q154 56 154 118 Z\" fill=\"#b08d57\" stroke=\"#6e5530\" stroke-width=\"3\"/><path d=\"M58 58 Q100 -8 142 58 Q100 36 58 58 Z\" fill=\"#c62828\" stroke=\"#7f1010\" stroke-width=\"2\"/><rect x=\"44\" y=\"106\" width=\"112\" height=\"12\" fill=\"#8a6c3f\"/>"}, {"n": "Строительная каска", "s": "<path d=\"M40 112 Q40 48 100 44 Q160 48 160 112 Z\" fill=\"#f5c400\" stroke=\"#a88400\" stroke-width=\"3\"/><rect x=\"94\" y=\"44\" width=\"12\" height=\"64\" rx=\"5\" fill=\"#e0b200\"/><path d=\"M26 110 H174 Q178 122 166 124 H34 Q22 122 26 110 Z\" fill=\"#f5c400\" stroke=\"#a88400\" stroke-width=\"3\"/>"}, {"n": "Поварской колпак", "s": "<g fill=\"#ffffff\" stroke=\"#c7ccd6\" stroke-width=\"3\"><circle cx=\"68\" cy=\"50\" r=\"30\"/><circle cx=\"132\" cy=\"50\" r=\"30\"/><circle cx=\"100\" cy=\"36\" r=\"34\"/></g><rect x=\"54\" y=\"52\" width=\"92\" height=\"66\" fill=\"#ffffff\"/><rect x=\"50\" y=\"98\" width=\"100\" height=\"22\" rx=\"4\" fill=\"#ffffff\" stroke=\"#c7ccd6\" stroke-width=\"3\"/>"}, {"n": "Бейсболка", "s": "<path d=\"M46 112 Q46 56 100 52 Q154 56 154 112 Z\" fill=\"#1565c0\" stroke=\"#0d3c80\" stroke-width=\"2\"/><path d=\"M100 52 V110\" stroke=\"#0d3c80\" stroke-width=\"2\"/><circle cx=\"100\" cy=\"52\" r=\"5\" fill=\"#0d47a1\"/><path d=\"M118 104 Q170 98 198 118 Q160 126 118 118 Z\" fill=\"#0d47a1\"/>"}, {"n": "Панама", "s": "<path d=\"M50 110 Q56 58 100 54 Q144 58 150 110 Z\" fill=\"#f1ead6\" stroke=\"#b4a77e\" stroke-width=\"2\"/><path d=\"M18 112 Q100 90 182 112 Q100 130 18 112 Z\" fill=\"#e6dcc0\" stroke=\"#b4a77e\" stroke-width=\"2\"/>"}, {"n": "Тюбетейка", "s": "<path d=\"M46 116 L52 82 Q100 70 148 82 L154 116 Z\" fill=\"#1b5e20\" stroke=\"#0c3510\" stroke-width=\"2\"/><path d=\"M52 82 Q100 56 148 82 Z\" fill=\"#2e7d32\"/><polyline points=\"54,104 66,92 78,104 90,92 102,104 114,92 126,104 138,92 150,104\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.5\"/>"}, {"n": "Папаха", "s": "<path d=\"M38 120 Q32 38 100 32 Q168 38 162 120 Z\" fill=\"#3e2c23\"/><g fill=\"#5a4234\"><circle cx=\"52\" cy=\"48\" r=\"6\"/><circle cx=\"52\" cy=\"64\" r=\"6\"/><circle cx=\"52\" cy=\"80\" r=\"6\"/><circle cx=\"52\" cy=\"96\" r=\"6\"/><circle cx=\"52\" cy=\"112\" r=\"6\"/><circle cx=\"68\" cy=\"48\" r=\"6\"/><circle cx=\"68\" cy=\"64\" r=\"6\"/><circle cx=\"68\" cy=\"80\" r=\"6\"/><circle cx=\"68\" cy=\"96\" r=\"6\"/><circle cx=\"68\" cy=\"112\" r=\"6\"/><circle cx=\"84\" cy=\"48\" r=\"6\"/><circle cx=\"84\" cy=\"64\" r=\"6\"/><circle cx=\"84\" cy=\"80\" r=\"6\"/><circle cx=\"84\" cy=\"96\" r=\"6\"/><circle cx=\"84\" cy=\"112\" r=\"6\"/><circle cx=\"100\" cy=\"48\" r=\"6\"/><circle cx=\"100\" cy=\"64\" r=\"6\"/><circle cx=\"100\" cy=\"80\" r=\"6\"/><circle cx=\"100\" cy=\"96\" r=\"6\"/><circle cx=\"100\" cy=\"112\" r=\"6\"/><circle cx=\"116\" cy=\"48\" r=\"6\"/><circle cx=\"116\" cy=\"64\" r=\"6\"/><circle cx=\"116\" cy=\"80\" r=\"6\"/><circle cx=\"116\" cy=\"96\" r=\"6\"/><circle cx=\"116\" cy=\"112\" r=\"6\"/><circle cx=\"132\" cy=\"48\" r=\"6\"/><circle cx=\"132\" cy=\"64\" r=\"6\"/><circle cx=\"132\" cy=\"80\" r=\"6\"/><circle cx=\"132\" cy=\"96\" r=\"6\"/><circle cx=\"132\" cy=\"112\" r=\"6\"/><circle cx=\"148\" cy=\"48\" r=\"6\"/><circle cx=\"148\" cy=\"64\" r=\"6\"/><circle cx=\"148\" cy=\"80\" r=\"6\"/><circle cx=\"148\" cy=\"96\" r=\"6\"/><circle cx=\"148\" cy=\"112\" r=\"6\"/></g>"}, {"n": "Шапочка для плавания", "s": "<path d=\"M38 120 Q38 44 100 40 Q162 44 162 120 Q100 106 38 120 Z\" fill=\"#ff6fa5\" stroke=\"#c2447a\" stroke-width=\"2\"/><g fill=\"#fff59d\"><circle cx=\"72\" cy=\"70\" r=\"9\"/><circle cx=\"118\" cy=\"60\" r=\"9\"/><circle cx=\"136\" cy=\"92\" r=\"8\"/><circle cx=\"88\" cy=\"98\" r=\"7\"/></g>"}, {"n": "Колпак Деда Мороза", "s": "<path d=\"M40 112 Q58 38 120 28 Q182 38 186 92 Q170 60 140 60 Q160 82 160 112 Z\" fill=\"#d32f2f\" stroke=\"#8e1b1b\" stroke-width=\"2\"/><rect x=\"32\" y=\"100\" width=\"136\" height=\"22\" rx=\"11\" fill=\"#fff\"/><circle cx=\"186\" cy=\"96\" r=\"13\" fill=\"#fff\"/>"}, {"n": "Пробковый шлем", "s": "<path d=\"M40 112 Q40 44 100 40 Q160 44 160 112 Z\" fill=\"#d7c49e\" stroke=\"#9e8a5e\" stroke-width=\"3\"/><rect x=\"40\" y=\"94\" width=\"120\" height=\"10\" fill=\"#8d6e63\"/><ellipse cx=\"100\" cy=\"114\" rx=\"86\" ry=\"12\" fill=\"#cbb88f\" stroke=\"#9e8a5e\" stroke-width=\"2\"/>"}, {"n": "Кепка-восьмиклинка", "s": "<path d=\"M36 112 Q34 60 104 56 Q172 60 166 106 Z\" fill=\"#6d6d6d\" stroke=\"#3d3d3d\" stroke-width=\"2\"/><g stroke=\"#4a4a4a\" stroke-width=\"1.5\" fill=\"none\"><path d=\"M104 56 L60 108\"/><path d=\"M104 56 L100 110\"/><path d=\"M104 56 L140 108\"/></g><circle cx=\"104\" cy=\"56\" r=\"5\" fill=\"#555\"/><path d=\"M118 104 Q164 96 186 112 Q150 120 118 116 Z\" fill=\"#555\"/>"}, {"n": "Канотье", "s": "<rect x=\"56\" y=\"72\" width=\"88\" height=\"38\" rx=\"4\" fill=\"#eed9a2\" stroke=\"#b59a55\" stroke-width=\"2\"/><rect x=\"56\" y=\"92\" width=\"88\" height=\"10\" fill=\"#1a237e\"/><ellipse cx=\"100\" cy=\"112\" rx=\"88\" ry=\"10\" fill=\"#e8cf8f\" stroke=\"#b59a55\" stroke-width=\"2\"/>"}, {"n": "Шапочка выпускника", "s": "<path d=\"M54 118 L56 84 Q100 92 144 84 L146 118 Z\" fill=\"#212121\"/><polygon points=\"100,50 188,74 100,98 12,74\" fill=\"#2b2b2b\" stroke=\"#111\" stroke-width=\"2\"/><circle cx=\"100\" cy=\"74\" r=\"4\" fill=\"#f2c230\"/><path d=\"M100 74 L160 82 L160 112\" stroke=\"#f2c230\" stroke-width=\"3\" fill=\"none\"/>"}, {"n": "Лавровый венок", "s": "<path d=\"M30 112 Q100 20 170 112\" fill=\"none\" stroke=\"#6b4f1d\" stroke-width=\"3\"/><ellipse cx=\"34.2\" cy=\"90.5\" rx=\"11\" ry=\"5\" transform=\"rotate(260.0 34.2 90.5)\" fill=\"#4f8a3c\" stroke=\"#2f5a22\" stroke-width=\"1.5\"/><ellipse cx=\"43.4\" cy=\"75.0\" rx=\"11\" ry=\"5\" transform=\"rotate(276.0 43.4 75.0)\" fill=\"#4f8a3c\" stroke=\"#2f5a22\" stroke-width=\"1.5\"/><ellipse cx=\"56.9\" cy=\"62.4\" rx=\"11\" ry=\"5\" transform=\"rotate(292.0 56.9 62.4)\" fill=\"#4f8a3c\" stroke=\"#2f5a22\" stroke-width=\"1.5\"/><ellipse cx=\"73.8\" cy=\"53.6\" rx=\"11\" ry=\"5\" transform=\"rotate(308.0 73.8 53.6)\" fill=\"#4f8a3c\" stroke=\"#2f5a22\" stroke-width=\"1.5\"/><ellipse cx=\"92.7\" cy=\"49.3\" rx=\"11\" ry=\"5\" transform=\"rotate(324.0 92.7 49.3)\" fill=\"#4f8a3c\" stroke=\"#2f5a22\" stroke-width=\"1.5\"/><ellipse cx=\"112.2\" cy=\"50.0\" rx=\"11\" ry=\"5\" transform=\"rotate(340.0 112.2 50.0)\" fill=\"#4f8a3c\" stroke=\"#2f5a22\" stroke-width=\"1.5\"/><ellipse cx=\"130.7\" cy=\"55.4\" rx=\"11\" ry=\"5\" transform=\"rotate(356.0 130.7 55.4)\" fill=\"#4f8a3c\" stroke=\"#2f5a22\" stroke-width=\"1.5\"/><ellipse cx=\"146.8\" cy=\"65.2\" rx=\"11\" ry=\"5\" transform=\"rotate(372.0 146.8 65.2)\" fill=\"#4f8a3c\" stroke=\"#2f5a22\" stroke-width=\"1.5\"/><ellipse cx=\"159.4\" cy=\"78.6\" rx=\"11\" ry=\"5\" transform=\"rotate(388.0 159.4 78.6)\" fill=\"#4f8a3c\" stroke=\"#2f5a22\" stroke-width=\"1.5\"/><ellipse cx=\"165.8\" cy=\"90.5\" rx=\"11\" ry=\"5\" transform=\"rotate(100.0 165.8 90.5)\" fill=\"#4f8a3c\" stroke=\"#2f5a22\" stroke-width=\"1.5\"/><ellipse cx=\"156.6\" cy=\"75.0\" rx=\"11\" ry=\"5\" transform=\"rotate(84.0 156.6 75.0)\" fill=\"#4f8a3c\" stroke=\"#2f5a22\" stroke-width=\"1.5\"/><ellipse cx=\"143.1\" cy=\"62.4\" rx=\"11\" ry=\"5\" transform=\"rotate(68.0 143.1 62.4)\" fill=\"#4f8a3c\" stroke=\"#2f5a22\" stroke-width=\"1.5\"/><ellipse cx=\"126.2\" cy=\"53.6\" rx=\"11\" ry=\"5\" transform=\"rotate(52.0 126.2 53.6)\" fill=\"#4f8a3c\" stroke=\"#2f5a22\" stroke-width=\"1.5\"/><ellipse cx=\"107.3\" cy=\"49.3\" rx=\"11\" ry=\"5\" transform=\"rotate(36.0 107.3 49.3)\" fill=\"#4f8a3c\" stroke=\"#2f5a22\" stroke-width=\"1.5\"/><ellipse cx=\"87.8\" cy=\"50.0\" rx=\"11\" ry=\"5\" transform=\"rotate(20.0 87.8 50.0)\" fill=\"#4f8a3c\" stroke=\"#2f5a22\" stroke-width=\"1.5\"/><ellipse cx=\"69.3\" cy=\"55.4\" rx=\"11\" ry=\"5\" transform=\"rotate(4.0 69.3 55.4)\" fill=\"#4f8a3c\" stroke=\"#2f5a22\" stroke-width=\"1.5\"/><ellipse cx=\"53.2\" cy=\"65.2\" rx=\"11\" ry=\"5\" transform=\"rotate(-12.0 53.2 65.2)\" fill=\"#4f8a3c\" stroke=\"#2f5a22\" stroke-width=\"1.5\"/><ellipse cx=\"40.6\" cy=\"78.6\" rx=\"11\" ry=\"5\" transform=\"rotate(-28.0 40.6 78.6)\" fill=\"#4f8a3c\" stroke=\"#2f5a22\" stroke-width=\"1.5\"/>"}, {"n": "Шапка-петушок", "s": "<path d=\"M40 116 Q40 50 100 30 Q160 50 160 116 Z\" fill=\"#26a69a\" stroke=\"#156b62\" stroke-width=\"2\"/><rect x=\"40\" y=\"70\" width=\"120\" height=\"10\" fill=\"#fff59d\" opacity=\".9\"/><rect x=\"34\" y=\"98\" width=\"132\" height=\"22\" rx=\"8\" fill=\"#1b7f75\"/><circle cx=\"100\" cy=\"26\" r=\"15\" fill=\"#fff59d\"/>"}, {"n": "Шапка Мономаха", "s": "<path d=\"M46 104 Q48 40 100 30 Q152 40 154 104 Z\" fill=\"#e2b13c\" stroke=\"#8a6410\" stroke-width=\"3\"/><g fill=\"none\" stroke=\"#8a6410\" stroke-width=\"1.5\"><path d=\"M70 100 Q74 60 100 36\"/><path d=\"M130 100 Q126 60 100 36\"/><path d=\"M100 36 V100\"/></g><rect x=\"32\" y=\"96\" width=\"136\" height=\"28\" rx=\"14\" fill=\"#5b4332\"/><g fill=\"#d32f2f\"><circle cx=\"74\" cy=\"78\" r=\"5\"/><circle cx=\"126\" cy=\"78\" r=\"5\"/></g><circle cx=\"100\" cy=\"24\" r=\"8\" fill=\"#e2b13c\" stroke=\"#8a6410\" stroke-width=\"2\"/>"}];
-var HAT_I = -1, HAT_IMG = new Image();
-var HG_DASH = document.getElementById("hguide") ? document.getElementById("hguide").innerHTML : "";
-function hatSvg(i){ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 140">'+HATS[i].s+'</svg>'; }
-function pickHat(){
-  var i; do { i = Math.random()<0.35 ? 0 : 1+Math.floor(Math.random()*(HATS.length-1)); } while(HATS.length>1 && i===HAT_I);
-  HAT_I=i;
-  HAT_IMG=new Image(); HAT_IMG.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(hatSvg(i));
-  var g=document.getElementById("hguide"); if(g) g.innerHTML=hatSvg(i);
-  var h=document.getElementById("camHint"); if(h) h.textContent="Модель экрана: "+HATS[i].n+" · лицо в овал · без улыбки";
-}
+var HATS = [{"n": "Шишак богатырский", "p": "купол с навершием", "k": "0,97", "s": "<defs><linearGradient id=\"h1m\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\".45\" stop-color=\"#cdd2d8\"/><stop offset=\"1\" stop-color=\"#7c848c\"/></linearGradient></defs><path d=\"M100 30.5v-31.2\" stroke=\"#eef1f3\" stroke-width=\"6.5\" stroke-linecap=\"round\"/><path d=\"M35.0 128C35.0 79.25 63.599999999999994 50.0 100 30.5C136.4 50.0 165.0 79.25 165.0 128Z\" fill=\"url(#h1m)\" stroke=\"#eef1f3\" stroke-width=\"3.2\"/><rect x=\"29.8\" y=\"124.1\" width=\"140.4\" height=\"15.6\" rx=\"2.6\" fill=\"#dfe3e8\" stroke=\"#eef1f3\" stroke-width=\"2.6\"/><path d=\"M63.599999999999994 113.375l15.6 -29.25M97.4 54.875l6.5 39.0M128.6 71.44999999999999l13.0 29.25\" stroke=\"#8a929a\" stroke-width=\"2.6\"/>"}, {"n": "Ушанка экранирующая", "p": "закрывает виски", "k": "0,95", "s": "<defs><linearGradient id=\"h2m\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\".45\" stop-color=\"#cdd2d8\"/><stop offset=\"1\" stop-color=\"#7c848c\"/></linearGradient></defs><rect x=\"30\" y=\"104\" width=\"28\" height=\"54\" rx=\"12\" fill=\"url(#h2m)\" stroke=\"#eef1f3\" stroke-width=\"1.5\"/><rect x=\"142\" y=\"104\" width=\"28\" height=\"54\" rx=\"12\" fill=\"url(#h2m)\" stroke=\"#eef1f3\" stroke-width=\"1.5\"/><path d=\"M44 140v14M156 140v14\" stroke=\"#9aa1a9\" stroke-width=\"1.5\"/><path d=\"M42 110Q42 38 100 38Q158 38 158 110Z\" fill=\"url(#h2m)\" stroke=\"#eef1f3\" stroke-width=\"1.5\"/><rect x=\"36\" y=\"92\" width=\"128\" height=\"28\" rx=\"10\" fill=\"url(#h2m)\" stroke=\"#eef1f3\" stroke-width=\"1.5\"/><path d=\"M60 70l14-16M110 50l8 22M136 74l-10-12M70 104h20M120 106h18\" stroke=\"#8a929a\" stroke-width=\"1.3\" fill=\"none\"/>"}, {"n": "Колпак ночной", "p": "для сна у вышек", "k": "0,90", "s": "<defs><linearGradient id=\"h3m\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\".45\" stop-color=\"#cdd2d8\"/><stop offset=\"1\" stop-color=\"#7c848c\"/></linearGradient></defs><path d=\"M48 128Q66 64 108 32Q146 8 168 36Q144 38 132 58Q140 96 152 128Z\" fill=\"url(#h3m)\" stroke=\"#eef1f3\" stroke-width=\"1.5\"/><circle cx=\"170\" cy=\"40\" r=\"11\" fill=\"url(#h3m)\" stroke=\"#eef1f3\" stroke-width=\"1.5\"/><rect x=\"42\" y=\"118\" width=\"116\" height=\"16\" rx=\"6\" fill=\"url(#h3m)\" stroke=\"#eef1f3\" stroke-width=\"1.5\"/><path d=\"M80 100l14-24M112 70l6 22M126 44l14 2\" stroke=\"#8a929a\" stroke-width=\"1.3\" fill=\"none\"/>"}, {"n": "Панама дачная", "p": "поля отражают спутник", "k": "0,88", "s": "<defs><linearGradient id=\"h4m\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\".45\" stop-color=\"#cdd2d8\"/><stop offset=\"1\" stop-color=\"#7c848c\"/></linearGradient></defs><ellipse cx=\"100\" cy=\"106\" rx=\"84\" ry=\"20\" fill=\"url(#h4m)\" stroke=\"#eef1f3\" stroke-width=\"1.5\"/><path d=\"M62 104Q62 50 100 50Q138 50 138 104Z\" fill=\"url(#h4m)\" stroke=\"#eef1f3\" stroke-width=\"1.5\"/><path d=\"M64 96Q100 88 136 96\" stroke=\"#dfe3e8\" stroke-width=\"5\" fill=\"none\"/><path d=\"M80 72l10-12M112 62l6 18M40 110l18 4M142 112l20-2\" stroke=\"#8a929a\" stroke-width=\"1.3\" fill=\"none\"/>"}, {"n": "Кокошник праздничный", "p": "для торжеств", "k": "0,61", "s": "<defs><linearGradient id=\"h5m\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\".45\" stop-color=\"#cdd2d8\"/><stop offset=\"1\" stop-color=\"#7c848c\"/></linearGradient></defs><path d=\"M40 128v26\" stroke=\"#c8ccd0\" stroke-width=\"1.5\"/><circle cx=\"40\" cy=\"154\" r=\"3\" fill=\"#eef1f3\"/><circle cx=\"40\" cy=\"141.0\" r=\"2\" fill=\"#9fb4cf\"/><path d=\"M48 128v22\" stroke=\"#c8ccd0\" stroke-width=\"1.5\"/><circle cx=\"48\" cy=\"150\" r=\"3\" fill=\"#eef1f3\"/><circle cx=\"48\" cy=\"139.0\" r=\"2\" fill=\"#9fb4cf\"/><path d=\"M56 128v18\" stroke=\"#c8ccd0\" stroke-width=\"1.5\"/><circle cx=\"56\" cy=\"146\" r=\"3\" fill=\"#eef1f3\"/><circle cx=\"56\" cy=\"137.0\" r=\"2\" fill=\"#9fb4cf\"/><path d=\"M144 128v18\" stroke=\"#c8ccd0\" stroke-width=\"1.5\"/><circle cx=\"144\" cy=\"146\" r=\"3\" fill=\"#eef1f3\"/><circle cx=\"144\" cy=\"137.0\" r=\"2\" fill=\"#9fb4cf\"/><path d=\"M152 128v22\" stroke=\"#c8ccd0\" stroke-width=\"1.5\"/><circle cx=\"152\" cy=\"150\" r=\"3\" fill=\"#eef1f3\"/><circle cx=\"152\" cy=\"139.0\" r=\"2\" fill=\"#9fb4cf\"/><path d=\"M160 128v26\" stroke=\"#c8ccd0\" stroke-width=\"1.5\"/><circle cx=\"160\" cy=\"154\" r=\"3\" fill=\"#eef1f3\"/><circle cx=\"160\" cy=\"141.0\" r=\"2\" fill=\"#9fb4cf\"/><path d=\"M36 130Q36 44 100 20Q164 44 164 130Z\" fill=\"url(#h5m)\" stroke=\"#eef1f3\" stroke-width=\"1.5\"/><path d=\"M54 124Q54 62 100 42Q146 62 146 124\" stroke=\"#8a929a\" stroke-width=\"1.3\" fill=\"none\"/><circle cx=\"164.7\" cy=\"98.3\" r=\"3.5\" fill=\"#eef1f3\"/><circle cx=\"156.4\" cy=\"74.3\" r=\"3.5\" fill=\"#eef1f3\"/><circle cx=\"143.7\" cy=\"54.5\" r=\"3.5\" fill=\"#eef1f3\"/><circle cx=\"127.7\" cy=\"40.3\" r=\"3.5\" fill=\"#eef1f3\"/><circle cx=\"109.5\" cy=\"32.9\" r=\"3.5\" fill=\"#eef1f3\"/><circle cx=\"90.5\" cy=\"32.9\" r=\"3.5\" fill=\"#eef1f3\"/><circle cx=\"72.3\" cy=\"40.3\" r=\"3.5\" fill=\"#eef1f3\"/><circle cx=\"56.3\" cy=\"54.5\" r=\"3.5\" fill=\"#eef1f3\"/><circle cx=\"43.6\" cy=\"74.3\" r=\"3.5\" fill=\"#eef1f3\"/><circle cx=\"35.3\" cy=\"98.3\" r=\"3.5\" fill=\"#eef1f3\"/>"}, {"n": "Берет инженерный", "p": "для работы за столом", "k": "0,84", "s": "<defs><linearGradient id=\"h6m\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\".45\" stop-color=\"#cdd2d8\"/><stop offset=\"1\" stop-color=\"#7c848c\"/></linearGradient></defs><ellipse cx=\"104\" cy=\"92\" rx=\"80\" ry=\"30\" transform=\"rotate(-8 104 92)\" fill=\"url(#h6m)\" stroke=\"#eef1f3\" stroke-width=\"1.5\"/><path d=\"M50 112Q100 128 150 108\" stroke=\"#dfe3e8\" stroke-width=\"8\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M108 62v-10\" stroke=\"#eef1f3\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M70 86l20-8M118 80l18 6\" stroke=\"#8a929a\" stroke-width=\"1.3\" fill=\"none\"/>"}, {"n": "Цилиндр академический", "p": "для учёных советов", "k": "0,92", "s": "<defs><linearGradient id=\"h7m\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\".45\" stop-color=\"#cdd2d8\"/><stop offset=\"1\" stop-color=\"#7c848c\"/></linearGradient></defs><ellipse cx=\"100\" cy=\"122\" rx=\"70\" ry=\"13\" fill=\"url(#h7m)\" stroke=\"#eef1f3\" stroke-width=\"1.5\"/><rect x=\"62\" y=\"30\" width=\"76\" height=\"92\" fill=\"url(#h7m)\" stroke=\"#eef1f3\" stroke-width=\"1.5\"/><ellipse cx=\"100\" cy=\"30\" rx=\"38\" ry=\"8\" fill=\"url(#h7m)\" stroke=\"#eef1f3\" stroke-width=\"1.5\"/><rect x=\"62\" y=\"98\" width=\"76\" height=\"12\" fill=\"#dfe3e8\"/><path d=\"M76 50l8 20M112 44l-6 24M120 78l10 8\" stroke=\"#8a929a\" stroke-width=\"1.3\" fill=\"none\"/>"}, {"n": "Каска «Прораб»", "p": "для работ у вышек", "k": "0,93", "s": "<defs><linearGradient id=\"h8m\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\".45\" stop-color=\"#cdd2d8\"/><stop offset=\"1\" stop-color=\"#7c848c\"/></linearGradient></defs><path d=\"M46 114Q46 44 100 44Q154 44 154 114Z\" fill=\"url(#h8m)\" stroke=\"#eef1f3\" stroke-width=\"1.5\"/><path d=\"M100 44v70M80 50Q76 80 78 114M120 50Q124 80 122 114\" stroke=\"#eef1f3\" stroke-width=\"2\" fill=\"none\"/><rect x=\"28\" y=\"110\" width=\"144\" height=\"16\" rx=\"8\" fill=\"url(#h8m)\" stroke=\"#eef1f3\" stroke-width=\"1.5\"/>"}, {"n": "Сфера «Купол»", "p": "максимальное экранирование", "k": "0,99", "s": "<defs><linearGradient id=\"h9m\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\".45\" stop-color=\"#cdd2d8\"/><stop offset=\"1\" stop-color=\"#7c848c\"/></linearGradient></defs><circle cx=\"100\" cy=\"86\" r=\"58\" fill=\"url(#h9m)\" stroke=\"#eef1f3\" stroke-width=\"1.5\"/><path d=\"M48 96Q100 118 152 96\" stroke=\"#1b2a4a\" stroke-width=\"14\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M100 28V8\" stroke=\"#eef1f3\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"100\" cy=\"8\" r=\"5\" fill=\"#6dff95\"/><path d=\"M70 56l12-10M124 48l10 12\" stroke=\"#8a929a\" stroke-width=\"1.3\" fill=\"none\"/>"}, {"n": "Забрало рыцарское", "p": "забрало поднято", "k": "0,96", "s": "<defs><linearGradient id=\"h10m\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\".45\" stop-color=\"#cdd2d8\"/><stop offset=\"1\" stop-color=\"#7c848c\"/></linearGradient></defs><path d=\"M50 128Q50 40 100 36Q150 40 150 128Z\" fill=\"url(#h10m)\" stroke=\"#eef1f3\" stroke-width=\"1.5\"/><rect x=\"66\" y=\"86\" width=\"68\" height=\"40\" rx=\"6\" fill=\"#0b0f0d\"/><path d=\"M54 72Q100 48 146 72L142 86Q100 66 58 86Z\" fill=\"url(#h10m)\" stroke=\"#eef1f3\" stroke-width=\"1.5\"/><path d=\"M74 72h10M94 66h12M116 72h10\" stroke=\"#5f656d\" stroke-width=\"3\"/><circle cx=\"56\" cy=\"110\" r=\"3\" fill=\"#eef1f3\"/><circle cx=\"144\" cy=\"110\" r=\"3\" fill=\"#eef1f3\"/><circle cx=\"100\" cy=\"42\" r=\"3\" fill=\"#eef1f3\"/>"}, {"n": "Бескозырка морская", "p": "для прибрежных районов", "k": "0,89", "s": "<defs><linearGradient id=\"h11m\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\".45\" stop-color=\"#cdd2d8\"/><stop offset=\"1\" stop-color=\"#7c848c\"/></linearGradient></defs><path d=\"M140 104l18 26M146 104l24 18\" stroke=\"#dfe3e8\" stroke-width=\"7\" stroke-linecap=\"round\"/><rect x=\"52\" y=\"92\" width=\"96\" height=\"26\" rx=\"6\" fill=\"url(#h11m)\" stroke=\"#eef1f3\" stroke-width=\"1.5\"/><rect x=\"52\" y=\"100\" width=\"96\" height=\"9\" fill=\"#5f656d\"/><ellipse cx=\"100\" cy=\"86\" rx=\"66\" ry=\"16\" fill=\"url(#h11m)\" stroke=\"#eef1f3\" stroke-width=\"1.5\"/>"}, {"n": "Шлем космический", "p": "для работы на орбите", "k": "0,98", "s": "<defs><linearGradient id=\"h12m\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\".45\" stop-color=\"#cdd2d8\"/><stop offset=\"1\" stop-color=\"#7c848c\"/></linearGradient></defs><rect x=\"50\" y=\"122\" width=\"100\" height=\"18\" rx=\"8\" fill=\"url(#h12m)\" stroke=\"#eef1f3\" stroke-width=\"1.5\"/><circle cx=\"100\" cy=\"80\" r=\"56\" fill=\"url(#h12m)\" stroke=\"#eef1f3\" stroke-width=\"1.5\"/><ellipse cx=\"100\" cy=\"84\" rx=\"38\" ry=\"28\" fill=\"#1b2a4a\"/><path d=\"M80 70q8-10 22-12\" stroke=\"#9fb4cf\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\"/>"}, {"n": "Тиара бальная", "p": "для выхода в свет", "k": "0,72", "s": "<defs><linearGradient id=\"h13m\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\".45\" stop-color=\"#cdd2d8\"/><stop offset=\"1\" stop-color=\"#7c848c\"/></linearGradient></defs><path d=\"M46 118L60 84L76 108L100 52L124 108L140 84L154 118Z\" fill=\"url(#h13m)\" stroke=\"#eef1f3\" stroke-width=\"1.5\"/><path d=\"M40 120Q100 102 160 120L160 130Q100 112 40 130Z\" fill=\"url(#h13m)\" stroke=\"#eef1f3\" stroke-width=\"1.5\"/><circle cx=\"100\" cy=\"76\" r=\"7\" fill=\"#6dff95\"/><circle cx=\"66\" cy=\"100\" r=\"4\" fill=\"#9fb4cf\"/><circle cx=\"134\" cy=\"100\" r=\"4\" fill=\"#9fb4cf\"/>"}, {"n": "Шляпа ковбойская", "p": "для степных просторов", "k": "0,86", "s": "<defs><linearGradient id=\"h14m\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\".45\" stop-color=\"#cdd2d8\"/><stop offset=\"1\" stop-color=\"#7c848c\"/></linearGradient></defs><path d=\"M62 112Q60 60 84 58Q100 70 116 58Q140 60 138 112Z\" fill=\"url(#h14m)\" stroke=\"#eef1f3\" stroke-width=\"1.5\"/><path d=\"M18 108Q100 140 182 108Q172 130 100 134Q28 130 18 108Z\" fill=\"url(#h14m)\" stroke=\"#eef1f3\" stroke-width=\"1.5\"/><rect x=\"62\" y=\"98\" width=\"76\" height=\"9\" fill=\"#5f656d\"/>"}, {"n": "Котелок", "p": "для деловых встреч", "k": "0,91", "s": "<defs><linearGradient id=\"h15m\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\".45\" stop-color=\"#cdd2d8\"/><stop offset=\"1\" stop-color=\"#7c848c\"/></linearGradient></defs><path d=\"M58 112Q58 50 100 50Q142 50 142 112Z\" fill=\"url(#h15m)\" stroke=\"#eef1f3\" stroke-width=\"1.5\"/><ellipse cx=\"100\" cy=\"114\" rx=\"58\" ry=\"11\" fill=\"url(#h15m)\" stroke=\"#eef1f3\" stroke-width=\"1.5\"/><rect x=\"58\" y=\"100\" width=\"84\" height=\"9\" fill=\"#5f656d\"/>"}, {"n": "Канотье", "p": "для летних прогулок", "k": "0,83", "s": "<defs><linearGradient id=\"h16m\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\".45\" stop-color=\"#cdd2d8\"/><stop offset=\"1\" stop-color=\"#7c848c\"/></linearGradient></defs><ellipse cx=\"100\" cy=\"116\" rx=\"80\" ry=\"14\" fill=\"url(#h16m)\" stroke=\"#eef1f3\" stroke-width=\"1.5\"/><rect x=\"66\" y=\"80\" width=\"68\" height=\"36\" fill=\"url(#h16m)\" stroke=\"#eef1f3\" stroke-width=\"1.5\"/><ellipse cx=\"100\" cy=\"80\" rx=\"34\" ry=\"7\" fill=\"url(#h16m)\" stroke=\"#eef1f3\" stroke-width=\"1.5\"/><rect x=\"66\" y=\"98\" width=\"68\" height=\"11\" fill=\"#5f656d\"/>"}, {"n": "Треуголка", "p": "для исторических мест", "k": "0,87", "s": "<defs><linearGradient id=\"h17m\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\".45\" stop-color=\"#cdd2d8\"/><stop offset=\"1\" stop-color=\"#7c848c\"/></linearGradient></defs><path d=\"M20 100Q100 36 180 100Q150 132 100 120Q50 132 20 100Z\" fill=\"url(#h17m)\" stroke=\"#eef1f3\" stroke-width=\"1.5\"/><path d=\"M44 98Q100 60 156 98M100 120V72\" stroke=\"#8a929a\" stroke-width=\"1.3\" fill=\"none\"/>"}, {"n": "Каска пожарная", "p": "для задымлённых зон", "k": "0,94", "s": "<defs><linearGradient id=\"h18m\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\".45\" stop-color=\"#cdd2d8\"/><stop offset=\"1\" stop-color=\"#7c848c\"/></linearGradient></defs><path d=\"M40 118h120q10 0 16 12H24q6-12 16-12z\" fill=\"url(#h18m)\" stroke=\"#eef1f3\" stroke-width=\"1.5\"/><path d=\"M48 120Q48 48 100 46Q152 48 152 120Z\" fill=\"url(#h18m)\" stroke=\"#eef1f3\" stroke-width=\"1.5\"/><path d=\"M78 52Q100 16 122 52\" fill=\"url(#h18m)\" stroke=\"#eef1f3\" stroke-width=\"1.5\"/>"}, {"n": "Шапочка для плавания", "p": "для бассейна у вышки", "k": "0,79", "s": "<defs><linearGradient id=\"h19m\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\".45\" stop-color=\"#cdd2d8\"/><stop offset=\"1\" stop-color=\"#7c848c\"/></linearGradient></defs><path d=\"M44 124Q44 46 100 44Q156 46 156 124Z\" fill=\"url(#h19m)\" stroke=\"#eef1f3\" stroke-width=\"1.5\"/><path d=\"M50 112Q100 124 150 112\" stroke=\"#5f656d\" stroke-width=\"3\" fill=\"none\"/><circle cx=\"76\" cy=\"74\" r=\"3\" fill=\"#9aa1a9\"/><circle cx=\"100\" cy=\"64\" r=\"3\" fill=\"#9aa1a9\"/><circle cx=\"124\" cy=\"74\" r=\"3\" fill=\"#9aa1a9\"/><circle cx=\"88\" cy=\"92\" r=\"3\" fill=\"#9aa1a9\"/><circle cx=\"112\" cy=\"92\" r=\"3\" fill=\"#9aa1a9\"/>"}, {"n": "Обруч «Приёмник»", "p": "ловит и отражает", "k": "0,68", "s": "<defs><linearGradient id=\"h20m\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\".45\" stop-color=\"#cdd2d8\"/><stop offset=\"1\" stop-color=\"#7c848c\"/></linearGradient></defs><path d=\"M70 64L54 20M130 64L146 20\" stroke=\"#dfe3e8\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"54\" cy=\"18\" r=\"7\" fill=\"#6dff95\"/><circle cx=\"146\" cy=\"18\" r=\"7\" fill=\"#6dff95\"/><path d=\"M44 126Q44 60 100 58Q156 60 156 126\" fill=\"none\" stroke=\"url(#h20m)\" stroke-width=\"12\"/><rect x=\"34\" y=\"108\" width=\"22\" height=\"30\" rx=\"8\" fill=\"url(#h20m)\" stroke=\"#eef1f3\" stroke-width=\"1.5\"/><rect x=\"144\" y=\"108\" width=\"22\" height=\"30\" rx=\"8\" fill=\"url(#h20m)\" stroke=\"#eef1f3\" stroke-width=\"1.5\"/>"}, {"n": "Шлем водолазный", "p": "полная герметичность", "k": "0,97", "s": "<defs><linearGradient id=\"h21m\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\".45\" stop-color=\"#cdd2d8\"/><stop offset=\"1\" stop-color=\"#7c848c\"/></linearGradient></defs><path d=\"M28 156Q32 122 60 118H140Q168 122 172 156Z\" fill=\"url(#h21m)\" stroke=\"#eef1f3\" stroke-width=\"1.5\"/><circle cx=\"46\" cy=\"140\" r=\"3.2\" fill=\"#5f656d\"/><circle cx=\"70\" cy=\"128\" r=\"3.2\" fill=\"#5f656d\"/><circle cx=\"100\" cy=\"126\" r=\"3.2\" fill=\"#5f656d\"/><circle cx=\"130\" cy=\"128\" r=\"3.2\" fill=\"#5f656d\"/><circle cx=\"154\" cy=\"140\" r=\"3.2\" fill=\"#5f656d\"/><rect x=\"92\" y=\"22\" width=\"16\" height=\"12\" rx=\"3\" fill=\"url(#h21m)\" stroke=\"#eef1f3\" stroke-width=\"1.5\"/><path d=\"M54 122Q46 40 100 32Q154 40 146 122Z\" fill=\"url(#h21m)\" stroke=\"#eef1f3\" stroke-width=\"1.5\"/><ellipse cx=\"62\" cy=\"82\" rx=\"10\" ry=\"13\" fill=\"#1b2a4a\" stroke=\"#eef1f3\" stroke-width=\"3\"/><ellipse cx=\"138\" cy=\"82\" rx=\"10\" ry=\"13\" fill=\"#1b2a4a\" stroke=\"#eef1f3\" stroke-width=\"3\"/><circle cx=\"100\" cy=\"82\" r=\"24\" fill=\"#1b2a4a\"/><path d=\"M91 60V104M100 58V106M109 60V104\" stroke=\"#c8ccd0\" stroke-width=\"3\"/><circle cx=\"100\" cy=\"82\" r=\"24\" fill=\"none\" stroke=\"#eef1f3\" stroke-width=\"6\"/>"}, {"n": "Колпак поварской", "p": "для кухни с микроволновкой", "k": "0,74", "s": "<defs><linearGradient id=\"h22m\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\".45\" stop-color=\"#cdd2d8\"/><stop offset=\"1\" stop-color=\"#7c848c\"/></linearGradient></defs><rect x=\"64\" y=\"70\" width=\"72\" height=\"56\" fill=\"url(#h22m)\" stroke=\"#eef1f3\" stroke-width=\"1.5\"/><circle cx=\"70\" cy=\"60\" r=\"24\" fill=\"url(#h22m)\" stroke=\"#eef1f3\" stroke-width=\"1.5\"/><circle cx=\"130\" cy=\"60\" r=\"24\" fill=\"url(#h22m)\" stroke=\"#eef1f3\" stroke-width=\"1.5\"/><circle cx=\"100\" cy=\"46\" r=\"28\" fill=\"url(#h22m)\" stroke=\"#eef1f3\" stroke-width=\"1.5\"/><path d=\"M80 80v40M100 78v42M120 80v40\" stroke=\"#8a929a\" stroke-width=\"1.3\" fill=\"none\"/>"}, {"n": "Шапка лыжная", "p": "с помпоном", "k": "0,85", "s": "<defs><linearGradient id=\"h23m\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\".45\" stop-color=\"#cdd2d8\"/><stop offset=\"1\" stop-color=\"#7c848c\"/></linearGradient></defs><circle cx=\"100\" cy=\"44\" r=\"14\" fill=\"url(#h23m)\" stroke=\"#eef1f3\" stroke-width=\"1.5\"/><path d=\"M50 124Q50 56 100 54Q150 56 150 124Z\" fill=\"url(#h23m)\" stroke=\"#eef1f3\" stroke-width=\"1.5\"/><rect x=\"46\" y=\"106\" width=\"108\" height=\"24\" rx=\"6\" fill=\"url(#h23m)\" stroke=\"#eef1f3\" stroke-width=\"1.5\"/><path d=\"M56 110v16\" stroke=\"#9aa1a9\" stroke-width=\"2\"/><path d=\"M66 110v16\" stroke=\"#9aa1a9\" stroke-width=\"2\"/><path d=\"M76 110v16\" stroke=\"#9aa1a9\" stroke-width=\"2\"/><path d=\"M86 110v16\" stroke=\"#9aa1a9\" stroke-width=\"2\"/><path d=\"M96 110v16\" stroke=\"#9aa1a9\" stroke-width=\"2\"/><path d=\"M106 110v16\" stroke=\"#9aa1a9\" stroke-width=\"2\"/><path d=\"M116 110v16\" stroke=\"#9aa1a9\" stroke-width=\"2\"/><path d=\"M126 110v16\" stroke=\"#9aa1a9\" stroke-width=\"2\"/><path d=\"M136 110v16\" stroke=\"#9aa1a9\" stroke-width=\"2\"/><path d=\"M146 110v16\" stroke=\"#9aa1a9\" stroke-width=\"2\"/>"}, {"n": "Бейсболка", "p": "для прогулок у вышек", "k": "0,76", "s": "<defs><linearGradient id=\"h24m\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\".45\" stop-color=\"#cdd2d8\"/><stop offset=\"1\" stop-color=\"#7c848c\"/></linearGradient></defs><path d=\"M56 108Q22 110 14 124Q52 128 84 114Z\" fill=\"url(#h24m)\" stroke=\"#eef1f3\" stroke-width=\"1.5\"/><path d=\"M54 112Q54 52 104 50Q148 52 148 112Z\" fill=\"url(#h24m)\" stroke=\"#eef1f3\" stroke-width=\"1.5\"/><circle cx=\"104\" cy=\"50\" r=\"5\" fill=\"#eef1f3\"/><path d=\"M104 54Q96 80 98 110M104 54Q120 80 124 110\" stroke=\"#8a929a\" stroke-width=\"1.3\" fill=\"none\"/>"}, {"n": "Шлем лётный", "p": "с защитными очками", "k": "0,90", "s": "<defs><linearGradient id=\"h25m\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\".45\" stop-color=\"#cdd2d8\"/><stop offset=\"1\" stop-color=\"#7c848c\"/></linearGradient></defs><rect x=\"40\" y=\"96\" width=\"22\" height=\"44\" rx=\"9\" fill=\"url(#h25m)\" stroke=\"#eef1f3\" stroke-width=\"1.5\"/><rect x=\"138\" y=\"96\" width=\"22\" height=\"44\" rx=\"9\" fill=\"url(#h25m)\" stroke=\"#eef1f3\" stroke-width=\"1.5\"/><path d=\"M48 122Q48 50 100 48Q152 50 152 122Z\" fill=\"url(#h25m)\" stroke=\"#eef1f3\" stroke-width=\"1.5\"/><path d=\"M50 80Q100 70 150 80\" stroke=\"#4a4f55\" stroke-width=\"9\" fill=\"none\"/><ellipse cx=\"79\" cy=\"78\" rx=\"19\" ry=\"16\" fill=\"#3a4048\"/><ellipse cx=\"79\" cy=\"78\" rx=\"14\" ry=\"11.5\" fill=\"#9fb4cf\"/><path d=\"M71 73q5-5 12-4\" stroke=\"#ffffff\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/><ellipse cx=\"121\" cy=\"78\" rx=\"19\" ry=\"16\" fill=\"#3a4048\"/><ellipse cx=\"121\" cy=\"78\" rx=\"14\" ry=\"11.5\" fill=\"#9fb4cf\"/><path d=\"M113 73q5-5 12-4\" stroke=\"#ffffff\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M96 76q4-4 8 0\" stroke=\"#3a4048\" stroke-width=\"6\" fill=\"none\"/>"}, {"n": "Конус дорожный", "p": "заметен издалека", "k": "0,82", "s": "<defs><linearGradient id=\"h26m\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\".45\" stop-color=\"#cdd2d8\"/><stop offset=\"1\" stop-color=\"#7c848c\"/></linearGradient></defs><rect x=\"46\" y=\"116\" width=\"108\" height=\"14\" rx=\"3\" fill=\"url(#h26m)\" stroke=\"#eef1f3\" stroke-width=\"1.5\"/><path d=\"M100 18L136 116H64Z\" fill=\"url(#h26m)\" stroke=\"#eef1f3\" stroke-width=\"1.5\"/><path d=\"M86 56H114L120 72H80ZM76 84H124L130 100H70Z\" fill=\"#dfe3e8\" stroke=\"#9aa1a9\"/>"}, {"n": "Ведро садовое", "p": "проверено на даче", "k": "0,93", "s": "<defs><linearGradient id=\"h27m\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\".45\" stop-color=\"#cdd2d8\"/><stop offset=\"1\" stop-color=\"#7c848c\"/></linearGradient></defs><path d=\"M58 44Q100 8 142 44\" fill=\"none\" stroke=\"#dfe3e8\" stroke-width=\"4\"/><path d=\"M58 42H142L132 128H68Z\" fill=\"url(#h27m)\" stroke=\"#eef1f3\" stroke-width=\"1.5\"/><rect x=\"54\" y=\"38\" width=\"92\" height=\"9\" rx=\"3\" fill=\"url(#h27m)\" stroke=\"#eef1f3\" stroke-width=\"1.5\"/><path d=\"M64 72h72M66 100h68\" stroke=\"#8a929a\" stroke-width=\"1.3\" fill=\"none\"/>"}, {"n": "Абажур торшерный", "p": "для домашнего экранирования", "k": "0,77", "s": "<defs><linearGradient id=\"h28m\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\".45\" stop-color=\"#cdd2d8\"/><stop offset=\"1\" stop-color=\"#7c848c\"/></linearGradient></defs><path d=\"M70 40H130L164 122H36Z\" fill=\"url(#h28m)\" stroke=\"#eef1f3\" stroke-width=\"1.5\"/><path d=\"M70 40L36 122\" stroke=\"#9aa1a9\" stroke-width=\"1.2\"/><path d=\"M82 40L62 122\" stroke=\"#9aa1a9\" stroke-width=\"1.2\"/><path d=\"M94 40L87 122\" stroke=\"#9aa1a9\" stroke-width=\"1.2\"/><path d=\"M106 40L113 122\" stroke=\"#9aa1a9\" stroke-width=\"1.2\"/><path d=\"M118 40L138 122\" stroke=\"#9aa1a9\" stroke-width=\"1.2\"/><path d=\"M130 40L164 122\" stroke=\"#9aa1a9\" stroke-width=\"1.2\"/><path d=\"M36 122h128\" stroke=\"#eef1f3\" stroke-width=\"4\" stroke-dasharray=\"3 4\"/>"}, {"n": "Шлем велосипедный", "p": "для поездок по району", "k": "0,80", "s": "<defs><linearGradient id=\"h29m\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\".45\" stop-color=\"#cdd2d8\"/><stop offset=\"1\" stop-color=\"#7c848c\"/></linearGradient></defs><path d=\"M36 114Q40 50 100 44Q162 48 168 104Q144 100 124 110Z\" fill=\"url(#h29m)\" stroke=\"#eef1f3\" stroke-width=\"1.5\"/><path d=\"M62 78l16 -6\" stroke=\"#1b2a4a\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M90 64l16 -6\" stroke=\"#1b2a4a\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M120 64l16 -6\" stroke=\"#1b2a4a\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M146 80l16 -6\" stroke=\"#1b2a4a\" stroke-width=\"6\" stroke-linecap=\"round\"/>"}, {"n": "Корона картонная", "p": "для семейных праздников", "k": "0,58", "s": "<defs><linearGradient id=\"h30m\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\".45\" stop-color=\"#cdd2d8\"/><stop offset=\"1\" stop-color=\"#7c848c\"/></linearGradient></defs><path d=\"M40 128V70L60 96L80 60L100 92L120 60L140 96L160 70V128Z\" fill=\"url(#h30m)\" stroke=\"#eef1f3\" stroke-width=\"1.5\"/><circle cx=\"40\" cy=\"68\" r=\"5\" fill=\"#eef1f3\"/><circle cx=\"80\" cy=\"58\" r=\"5\" fill=\"#eef1f3\"/><circle cx=\"120\" cy=\"58\" r=\"5\" fill=\"#eef1f3\"/><circle cx=\"160\" cy=\"68\" r=\"5\" fill=\"#eef1f3\"/><rect x=\"40\" y=\"110\" width=\"120\" height=\"8\" fill=\"#9aa1a9\"/>"}, {"n": "Шлем-антенна «Тарелка»", "p": "со спутниковой связью", "k": "0,95", "s": "<defs><linearGradient id=\"h31m\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\".45\" stop-color=\"#cdd2d8\"/><stop offset=\"1\" stop-color=\"#7c848c\"/></linearGradient></defs><path d=\"M100 58V30M110 28l-10 2\" stroke=\"#dfe3e8\" stroke-width=\"4\"/><ellipse cx=\"112\" cy=\"26\" rx=\"24\" ry=\"10\" transform=\"rotate(-25 112 26)\" fill=\"url(#h31m)\" stroke=\"#eef1f3\" stroke-width=\"1.5\"/><path d=\"M50 124Q50 60 100 58Q150 60 150 124Z\" fill=\"url(#h31m)\" stroke=\"#eef1f3\" stroke-width=\"1.5\"/>"}, {"n": "Шлем мотоциклетный", "p": "закрытый, с визором", "k": "0,92", "s": "<defs><linearGradient id=\"h32m\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\".45\" stop-color=\"#cdd2d8\"/><stop offset=\"1\" stop-color=\"#7c848c\"/></linearGradient></defs><path d=\"M46 128Q42 40 100 38Q160 40 156 128Z\" fill=\"url(#h32m)\" stroke=\"#eef1f3\" stroke-width=\"1.5\"/><path d=\"M58 70Q100 58 146 70L142 102Q100 94 62 102Z\" fill=\"#1b2a4a\"/><path d=\"M72 74q12-6 26-6\" stroke=\"#9fb4cf\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/>"}, {"n": "Колпак звездочёта", "p": "для наблюдений за небом", "k": "0,88", "s": "<defs><linearGradient id=\"h33m\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\".45\" stop-color=\"#cdd2d8\"/><stop offset=\"1\" stop-color=\"#7c848c\"/></linearGradient></defs><ellipse cx=\"100\" cy=\"124\" rx=\"62\" ry=\"11\" fill=\"url(#h33m)\" stroke=\"#eef1f3\" stroke-width=\"1.5\"/><path d=\"M62 124L104 14Q112 40 140 124Z\" fill=\"url(#h33m)\" stroke=\"#eef1f3\" stroke-width=\"1.5\"/><path d=\"M96 55l1.6 3.4 3.4.6-2.5 2.4.6 3.4-3.1-1.6-3.1 1.6.6-3.4-2.5-2.4 3.4-.6z\" fill=\"#ffc35c\"/><path d=\"M114 85l1.6 3.4 3.4.6-2.5 2.4.6 3.4-3.1-1.6-3.1 1.6.6-3.4-2.5-2.4 3.4-.6z\" fill=\"#ffc35c\"/><path d=\"M84 95l1.6 3.4 3.4.6-2.5 2.4.6 3.4-3.1-1.6-3.1 1.6.6-3.4-2.5-2.4 3.4-.6z\" fill=\"#ffc35c\"/><path d=\"M108 35l1.6 3.4 3.4.6-2.5 2.4.6 3.4-3.1-1.6-3.1 1.6.6-3.4-2.5-2.4 3.4-.6z\" fill=\"#ffc35c\"/>"}];
+var HAT_I = -1;
+function hatSvg(i){ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160">'+HATS[i].s+'</svg>'; }
 
 
 // ---------- награды владельца сертификата (одинаковые в приложении и на сайте) ----------
@@ -3308,16 +3316,13 @@ function grab(src){
   var vr=vw/vh, cr=w/h, sx=0, sy=0, sw=vw, sh=vh;
   if(vr>cr){ sw=sh*cr; sx=(vw-sw)/2; } else { sh=sw/cr; sy=(vh-sh)/2; }
   var ctx=c.getContext("2d"); ctx.drawImage(v,sx,sy,sw,sh,0,0,w,h);
-  // На селфи дорисовываем шапку по контуру: те же доли кадра, что у контура на экране.
-  if(vStage===2 && HAT_IMG.complete && HAT_IMG.naturalWidth){ var hw=w*0.64, hh=hw*0.7; ctx.globalAlpha=0.93; ctx.drawImage(HAT_IMG,(w-hw)/2,h*0.19,hw,hh); ctx.globalAlpha=1; }
   try{ return c.toDataURL("image/jpeg",0.75); }catch(e){ return null; }
 }
 function takeShot(){
-  var btn=document.getElementById("shotBtn"); btn.disabled=true;
-  var cnt=document.getElementById("camCount"), n=3;
+  var btn=document.getElementById("shotBtn"); btn.disabled=true; var n=3;
   (function count(){
-    if(n>0){ cnt.textContent=n; n--; setTimeout(count,800); return; }
-    cnt.textContent="";
+    if(n>0){ vfOverlay(String(n)); n--; setTimeout(count,800); return; }
+    vfOverlay("");
     var img=grab(); stopCam(); afterShot(img);
   })();
 }
@@ -3329,34 +3334,37 @@ function photoPicked(inp){
 }
 function afterShot(img){
   if(img) store("fg_face", img);
-  store("fg_hat", null);
   if(vStage===1){
-    store("fg_virtual","0"); store("fg_model","Физический экран из фольги");
-    runSteps("Проверка пользователя", [["Лицо в контуре","да"],["Физический экран","обнаружен"],["Материал","алюминий"],["Бонус физического экрана","+30%"],["Выражение лица","серьёзное"],["Признаки подмены","нет"]], function(){ go("activate"); });
+    store("fg_virtual","0"); store("fg_hat", null); store("fg_model","Настоящий защитный экран");
+    runSteps("Проверка пользователя", [["Лицо в контуре","да"],["Защитный экран","обнаружен"],["Материал","лёгкий сплав"],["Бонус настоящего экрана","+30%"],["Выражение лица","серьёзное"],["Признаки подмены","нет"]], function(){ go("activate"); });
   } else {
-    store("fg_virtual","1"); store("fg_model", HATS[HAT_I].n);
+    store("fg_virtual","1"); store("fg_hat", String(HAT_I)); store("fg_model", HATS[HAT_I].n);
     runSteps("Проверка пользователя", [["Лицо в контуре","да"],["Модель экрана",HATS[HAT_I].n.toLowerCase()],["Нанесение виртуального экрана","выполнено"],["Выражение лица","серьёзное"],["Признаки подмены","нет"]], function(){ go("activate"); });
   }
-}
-function useVirtual(){
-  stopCam(); store("fg_hat", null); store("fg_virtual","1");
-  runSteps("Виртуальный экран", [["Физический экран","не требуется"],["Генерация экрана","выполнена"],["Плотность покрытия","100%"],["Эквивалент фольги","2 слоя, 14 мкм"]], function(){ setStage(2); });
 }
 function skipVerify(){ stopCam(); if(!store("fg_mode")) store("fg_mode","virtual"); go("activate"); }
 
 // ---------- активация ----------
 function actMode(){ return store("fg_mode")==="real" ? "real" : "virtual"; }
+function photoSvg(){
+  // Снимок фотофиксации для экранов приложения. Виртуальный экран рисуется поверх только здесь,
+  // в сохранённый снимок он не впечатывается.
+  var f=store("fg_face"), h=parseInt(store("fg_hat"),10), o='<svg viewBox="0 0 356 470" width="100%" role="img" aria-label="Снимок фотофиксации" style="display:block"><rect width="356" height="470" fill="#1a2620"/>';
+  if(f) o+='<g transform="translate(356,0) scale(-1,1)"><image href="'+f+'" width="356" height="470" preserveAspectRatio="xMidYMid slice"/></g>';
+  else o+='<path d="M49 470c7-94 63-137 129-137s122 43 129 137z" fill="#3a4a40"/><ellipse cx="178" cy="250" rx="77" ry="98" fill="#5a6b60"/>';
+  if(store("fg_virtual")==="1" && h>=0 && HATS[h]) o+=hatPlace(HATS[h].s);
+  return o+'</svg>';
+}
 function fillActivate(){
-  var real = actMode()==="real";
-  var checks = real
-    ? ["Экран из фольги надет и плотно прилегает","Височные зоны закрыты","Телефон не ближе 30 см от головы"]
-    : ["Голова неподвижна, взгляд прямо","Рядом нет металлических предметов крупнее ложки","Телефон не ближе 30 см от головы"];
-  document.getElementById("actText").textContent = real
-    ? "Физический экран обнаружен. Поверх него будет включено вспомогательное торсионное поле «Купол»."
-    : "Экрана из фольги нет. Защиту обеспечат виртуальный экран и торсионное поле «Купол».";
-  document.getElementById("actChecks").innerHTML = checks.map(function(t){ return '<label class="check"><input type="checkbox" class="pre"> '+t+'</label>'; }).join("");
-  var bb=document.getElementById("bigbtn"); bb.disabled=true;
-  bb.innerHTML = real ? "Активировать экран и&nbsp;торсионное поле" : "Активировать торсионное поле «Купол»";
+  var f=store("fg_face"), real=actMode()==="real";
+  document.getElementById("actPhoto").innerHTML=photoSvg();
+  var st=document.getElementById("actState");
+  st.textContent = f ? "Фотофиксация пройдена" : "Фотофиксация не пройдена";
+  st.style.color = f ? "" : "#ffc35c"; st.className = f ? "gl" : "";
+  document.getElementById("actDesc").textContent = !f ? "Рекомендуем пройти её перед активацией"
+    : real ? "Настоящий экран зафиксирован, бонус +30%" : "Виртуальный экран «"+(store("fg_model")||"Шишак богатырский")+"» наложен";
+  document.querySelectorAll(".pre").forEach(function(x){ x.checked=false; });
+  document.getElementById("bigbtn").disabled=true;
 }
 document.addEventListener("change", function(e){
   if(e.target && e.target.classList && e.target.classList.contains("pre")){
@@ -3376,15 +3384,10 @@ function runActivation(){
   });
 }
 function fillProto(){
-  document.getElementById("protoNo").textContent="ПРОТОКОЛ АКТИВАЦИИ № "+(store("fg_proto")||"—");
-  var f=store("fg_face"), h=store("fg_hat");
-  document.getElementById("protoFace").innerHTML = f ? '<img src="'+f+'">' : '';
-  document.getElementById("protoHat").style.display="none";
-  var lv=document.getElementById("succLevel"); if(lv) lv.textContent = store("fg_mode")==="real" ? "100% (+30% за экран)" : "70%";
   var t=new Date(parseInt(store("fg_act")||Date.now(),10));
-  document.getElementById("protoData").innerHTML =
-    dateStr(t)+" "+String(t.getHours()).padStart(2,"0")+":"+String(t.getMinutes()).padStart(2,"0")+"<br>"+
-    "Фотофиксация: "+(f?"пройдена":"нет")+"<br>Экран: "+(store("fg_model")||"виртуальный")+(store("fg_virtual")==="1"?" (виртуальный)":"")+"<br>Поле: «Купол»<br>Статус: <span style='color:var(--green)'>активна</span>";
+  document.getElementById("protoNo").textContent="№ ПА-"+t.getFullYear()+"-"+(store("fg_proto")||"000000")+" · "+dateStr(t)+" "+String(t.getHours()).padStart(2,"0")+":"+String(t.getMinutes()).padStart(2,"0");
+  document.getElementById("protoFace").innerHTML=photoSvg();
+  document.getElementById("succLevel").innerHTML = store("fg_mode")==="real" ? '100% <span style="font-size:16px;color:#ffc35c">+30%</span>' : "100%";
 }
 
 // ---------- расширенная защита ----------

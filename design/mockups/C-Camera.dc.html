@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>В · Камера</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&amp;family=Jura:wght@500;700&amp;display=swap">
+<style>
+body{margin:0}
+.br{background:linear-gradient(#b8a874,#b8a874) top left/16px 2px no-repeat,linear-gradient(#b8a874,#b8a874) top left/2px 16px no-repeat,linear-gradient(#b8a874,#b8a874) top right/16px 2px no-repeat,linear-gradient(#b8a874,#b8a874) top right/2px 16px no-repeat,linear-gradient(#b8a874,#b8a874) bottom left/16px 2px no-repeat,linear-gradient(#b8a874,#b8a874) bottom left/2px 16px no-repeat,linear-gradient(#b8a874,#b8a874) bottom right/16px 2px no-repeat,linear-gradient(#b8a874,#b8a874) bottom right/2px 16px no-repeat,rgba(20,28,24,.85)}
+.scan{position:relative;overflow:hidden}
+.scan::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.25) 0 1px,transparent 1px 3px)}
+.g{text-shadow:0 0 10px rgba(110,255,150,.6)}
+</style>
+</helmet>
+<div style="width:390px;height:900px;box-sizing:border-box;padding:20px 16px;background:radial-gradient(circle at 50% 20%,#16241b 0%,#0b0f0d 65%),#0b0f0d;font-family:'IBM Plex Mono',monospace;color:#8ff0a8;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;align-items:center;gap:12px;border-bottom:1px solid #3d4a3c;padding-bottom:12px"><a href="C-Fork.dc.html" aria-label="Назад" class="br" style="display:flex;align-items:center;justify-content:center;width:48px;height:48px;flex:none;color:#e8e0bc"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><div><div style="font-family:Jura,sans-serif;font-weight:700;font-size:22px;letter-spacing:1px;color:#e8e0bc">Фотофиксация</div><div style="font-size:14px;color:#9c9472">виртуальный экран · основной режим</div></div></div>
+<div class="scan" style="position:relative;height:470px;border:1px solid #3d4a3c;background:radial-gradient(ellipse at 50% 45%,#2a3a30,#101612 75%)">
+<svg width="356" height="470" viewBox="0 0 356 470" role="img" aria-label="Видоискатель камеры с овалом для лица и виртуальным шишаком">
+<path d="M70 470c6-70 50-104 108-104s102 34 108 104z" fill="#24322a"/>
+<ellipse cx="178" cy="250" rx="92" ry="118" fill="none" stroke="#6dff95" stroke-width="3" stroke-dasharray="10 7" style="filter:drop-shadow(0 0 6px #4dff7a)"/>
+<path d="M178 22.5v-40.8" stroke="#eef1f3" stroke-width="8.5" stroke-linecap="round"/><path d="M93.0 150C93.0 86.25 130.4 48.0 178 22.5C225.6 48.0 263.0 86.25 263.0 150Z" fill="#c8ccd0" stroke="#eef1f3" stroke-width="4.2"/><rect x="86.2" y="144.9" width="183.60000000000002" height="20.4" rx="3.4" fill="#dfe3e8" stroke="#eef1f3" stroke-width="3.4"/><path d="M130.4 130.875l20.4 -38.25M174.6 54.375l8.5 51.0M215.4 76.05l17.0 38.25" stroke="#8a929a" stroke-width="3.4"/>
+<text x="178" y="252" text-anchor="middle" font-family="Jura" font-weight="700" font-size="96" fill="#d4ffe0" opacity=".9" style="filter:drop-shadow(0 0 10px #4dff7a)">3</text>
+</svg>
+<div style="position:absolute;left:0;right:0;bottom:0;padding:10px 12px;background:rgba(11,15,13,.82);display:flex;justify-content:space-between;font-size:14px"><span>Лицо в овал</span><span>Без улыбки</span><span>Прямо в камеру</span></div>
+</div>
+<div class="br" style="display:flex;align-items:center;justify-content:space-between;padding:8px">
+<button aria-label="Предыдущая модель" style="width:48px;height:48px;border:0;background:none;color:#e8e0bc;font-size:24px;cursor:pointer">‹</button>
+<div style="text-align:center"><div style="font-family:Jura,sans-serif;font-weight:700;font-size:18px;color:#e8e0bc">Шишак богатырский</div><div style="font-size:14px;color:#9c9472">К = 0,97 · модель 1 из 33</div></div>
+<button aria-label="Следующая модель" style="width:48px;height:48px;border:0;background:none;color:#e8e0bc;font-size:24px;cursor:pointer">›</button>
+</div>
+<div style="display:flex;align-items:center;justify-content:center;gap:24px">
+<button aria-label="Сделать снимок" style="width:84px;height:84px;border-radius:50%;border:3px solid #b8a874;background:radial-gradient(circle,#d4ffe0 0 30%,rgba(80,255,130,.25) 31% 60%,transparent 61%);box-shadow:0 0 22px rgba(80,255,130,.35);cursor:pointer"></button>
+</div>
+<div style="text-align:center;font-size:14px;color:#9c9472">Снимок обрабатывается на устройстве и никуда не передаётся</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":900}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

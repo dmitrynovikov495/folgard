@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>В · Радар</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&amp;family=Jura:wght@500;700&amp;display=swap">
+<style>
+body{margin:0}
+.br{background:linear-gradient(#b8a874,#b8a874) top left/16px 2px no-repeat,linear-gradient(#b8a874,#b8a874) top left/2px 16px no-repeat,linear-gradient(#b8a874,#b8a874) top right/16px 2px no-repeat,linear-gradient(#b8a874,#b8a874) top right/2px 16px no-repeat,linear-gradient(#b8a874,#b8a874) bottom left/16px 2px no-repeat,linear-gradient(#b8a874,#b8a874) bottom left/2px 16px no-repeat,linear-gradient(#b8a874,#b8a874) bottom right/16px 2px no-repeat,linear-gradient(#b8a874,#b8a874) bottom right/2px 16px no-repeat,rgba(20,28,24,.85)}
+.scan{position:relative;overflow:hidden}
+.scan::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.25) 0 1px,transparent 1px 3px)}
+.g{text-shadow:0 0 10px rgba(110,255,150,.6)}
+@keyframes sw{to{transform:rotate(360deg)}}
+.sweep{transform-origin:170px 170px;animation:sw 3.6s linear infinite}
+@keyframes pl{0%{transform:scale(.4);opacity:1}100%{transform:scale(2.6);opacity:0}}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pl 1.8s ease-out infinite}
+.pulse2{animation-delay:.9s}
+</style>
+</helmet>
+<div style="width:390px;height:1180px;box-sizing:border-box;padding:20px 16px;background:radial-gradient(circle at 50% 30%,#16241b 0%,#0b0f0d 65%),#0b0f0d;font-family:'IBM Plex Mono',monospace;color:#8ff0a8;display:flex;flex-direction:column;gap:14px">
+
+<div style="display:flex;align-items:center;gap:12px;border-bottom:1px solid #3d4a3c;padding-bottom:12px">
+<a href="C-Main.dc.html" aria-label="На главную" class="br" style="display:flex;align-items:center;justify-content:center;width:48px;height:48px;color:#e8e0bc"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+<div style="flex:1">
+<div style="font-family:Jura,sans-serif;font-weight:700;font-size:22px;letter-spacing:2px;color:#e8e0bc">РЕПТИЛОИДНЫЙ РАДАР</div>
+<div style="font-size:14px;color:#9c9472">Р-сигнатуры · радиус 1 км</div>
+</div>
+</div>
+
+<div style="display:flex;gap:8px">
+<div class="br" style="flex:1;padding:8px 10px"><div style="font-size:14px;color:#9c9472">ОБЪЕКТОВ</div><div class="g" style="font-family:Jura,sans-serif;font-weight:700;font-size:24px">2</div></div>
+<div class="br" style="flex:1;padding:8px 10px"><div style="font-size:14px;color:#9c9472">БЛИЖАЙШИЙ</div><div style="font-family:Jura,sans-serif;font-weight:700;font-size:24px;color:#ff7a66">52 м</div></div>
+<div class="br" style="flex:1;padding:8px 10px"><div style="font-size:14px;color:#9c9472">КУПОЛ</div><div class="g" style="font-family:Jura,sans-serif;font-weight:700;font-size:24px">ВКЛ</div></div>
+</div>
+
+<div class="scan" style="align-self:center;width:340px;height:340px">
+<svg width="340" height="340" viewBox="0 0 340 340" role="img" aria-label="Радар: агент в чёрном в 52 метрах, рептилоид в 340 метрах">
+<defs>
+<linearGradient id="csw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6dff95" stop-opacity="0"/><stop offset="1" stop-color="#6dff95" stop-opacity=".4"/></linearGradient>
+<radialGradient id="cbg"><stop offset="0" stop-color="#123020"/><stop offset="1" stop-color="#06100a"/></radialGradient>
+</defs>
+<circle cx="170" cy="170" r="168" fill="none" stroke="#3d4a3c" stroke-width="1"/>
+<circle cx="170" cy="170" r="160" fill="none" stroke="#b8a874" stroke-width="10" stroke-dasharray="1.5 6.88" opacity=".7"/>
+<circle cx="170" cy="170" r="152" fill="url(#cbg)" stroke="#2f6a42" stroke-width="1.5"/>
+<circle cx="170" cy="170" r="106" fill="none" stroke="#2f6a42" stroke-width="1.2" stroke-dasharray="3 5"/>
+<circle cx="170" cy="170" r="52" fill="rgba(109,255,149,.08)" stroke="#9effb8" stroke-width="2" stroke-dasharray="8 4" style="filter:drop-shadow(0 0 6px #4dff7a)"/>
+<path d="M170 18V322M18 170H322" stroke="#1f4a2c" stroke-width="1"/>
+<g class="sweep"><path d="M170 170L170 18A152 152 0 0 1 267.7 53.6Z" fill="url(#csw)"/></g>
+<text x="176" y="135" font-size="14" fill="#7fcf95" font-family="IBM Plex Mono">50 м</text>
+<text x="176" y="80" font-size="14" fill="#7fcf95" font-family="IBM Plex Mono">500 м</text>
+<text x="176" y="34" font-size="14" fill="#7fcf95" font-family="IBM Plex Mono">1 км</text>
+<circle class="pulse" cx="236" cy="112" r="14" fill="none" stroke="#ffb43a" stroke-width="2"/>
+<circle class="pulse pulse2" cx="236" cy="112" r="14" fill="none" stroke="#ffb43a" stroke-width="2"/>
+<circle cx="236" cy="112" r="6" fill="#ffc35c"/>
+<path d="M242 106L262 92H318" fill="none" stroke="#ffb43a" stroke-width="1.5"/>
+<rect x="226" y="68" width="98" height="24" fill="#1a1406" stroke="#ffb43a"/>
+<text x="275" y="85" text-anchor="middle" font-size="14" font-weight="600" fill="#ffd08a" font-family="IBM Plex Mono">РЕПТИЛОИД</text>
+<circle class="pulse" cx="114" cy="200" r="9" fill="none" stroke="#ff5a4a" stroke-width="2"/>
+<circle class="pulse pulse2" cx="114" cy="200" r="9" fill="none" stroke="#ff5a4a" stroke-width="2"/>
+<circle cx="114" cy="200" r="5" fill="#ff6a55"/>
+<path d="M108 206L90 226H24" fill="none" stroke="#ff5a4a" stroke-width="1.5"/>
+<rect x="20" y="226" width="140" height="24" fill="#1e0d0a" stroke="#ff5a4a"/>
+<text x="90" y="243" text-anchor="middle" font-size="14" font-weight="600" fill="#ffb3a6" font-family="IBM Plex Mono">АГЕНТ В ЧЁРНОМ</text>
+</svg>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:8px">
+<div class="br" style="display:flex;align-items:center;gap:12px;padding:12px 14px">
+<div style="width:4px;align-self:stretch;background:#ff5a4a;box-shadow:0 0 8px #ff5a4a"></div>
+<div style="flex:1"><div style="font-family:Jura,sans-serif;font-weight:700;font-size:18px;color:#ffd2ca">Агент в чёрном</div><div style="font-size:14px;color:#ff9a88">▲ приближается · отражён куполом</div></div>
+<div style="font-family:Jura,sans-serif;font-weight:700;font-size:22px;color:#ff7a66">52 м</div>
+</div>
+<div class="br" style="display:flex;align-items:center;gap:12px;padding:12px 14px">
+<div style="width:4px;align-self:stretch;background:#ffb43a"></div>
+<div style="flex:1"><div style="font-family:Jura,sans-serif;font-weight:700;font-size:18px;color:#ffe0a8">Рептилоид</div><div style="font-size:14px;color:#ffc35c">▼ удаляется</div></div>
+<div style="font-family:Jura,sans-serif;font-weight:700;font-size:22px;color:#ffc35c">340 м</div>
+</div>
+<div style="padding:8px 14px;font-size:14px;color:#7fcf95">Зона 500 м – 1 км: чисто</div>
+</div>
+
+<div class="g" style="text-align:center;font-size:15px;border:1px solid #2f6a42;padding:10px">КУПОЛ 50 м АКТИВЕН · ОБЪЕКТЫ ОТРАЖАЮТСЯ</div>
+<a href="C-Main.dc.html" class="br" style="display:flex;align-items:center;justify-content:center;height:62px;color:#e8e0bc;font-family:Jura,sans-serif;font-weight:700;font-size:18px;text-decoration:none">На главную</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1180}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>В · Главная</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&amp;family=Jura:wght@500;700&amp;display=swap">
+<style>
+body{margin:0}
+.br{background:linear-gradient(#b8a874,#b8a874) top left/16px 2px no-repeat,linear-gradient(#b8a874,#b8a874) top left/2px 16px no-repeat,linear-gradient(#b8a874,#b8a874) top right/16px 2px no-repeat,linear-gradient(#b8a874,#b8a874) top right/2px 16px no-repeat,linear-gradient(#b8a874,#b8a874) bottom left/16px 2px no-repeat,linear-gradient(#b8a874,#b8a874) bottom left/2px 16px no-repeat,linear-gradient(#b8a874,#b8a874) bottom right/16px 2px no-repeat,linear-gradient(#b8a874,#b8a874) bottom right/2px 16px no-repeat,rgba(20,28,24,.85)}
+.scan{position:relative;overflow:hidden}
+.scan::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.25) 0 1px,transparent 1px 3px)}
+.g{text-shadow:0 0 10px rgba(110,255,150,.6)}
+.dot{animation:dot 2.4s ease-in-out infinite}
+.dot2{animation-duration:1.6s}
+@keyframes dot{0%,100%{opacity:1;text-shadow:0 0 8px currentColor}50%{opacity:.35;text-shadow:none}}
+.fade{animation:fade 3.6s ease-in-out infinite}
+@keyframes fade{0%,100%{opacity:1}45%,55%{opacity:.3}}
+.noise{position:absolute;left:0;right:0;top:0;height:18px;pointer-events:none;background:repeating-linear-gradient(90deg,rgba(143,240,168,.25) 0 2px,transparent 2px 5px,rgba(143,240,168,.12) 5px 6px,transparent 6px 11px);opacity:0;animation:noise 7s linear infinite}
+@keyframes noise{0%,86%{opacity:0;transform:translateY(-20px)}88%{opacity:.9}95%{opacity:.6;transform:translateY(170px)}96%,100%{opacity:0;transform:translateY(170px)}}
+.jit{animation:jit 7s steps(1) infinite}
+@keyframes jit{0%,88%{transform:none}89%{transform:translateX(2px)}91%{transform:translateX(-2px)}93%,100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.dot,.fade,.noise,.jit{animation:none}}
+</style>
+</helmet>
+<div style="width:390px;height:1300px;box-sizing:border-box;padding:20px 16px;background:radial-gradient(circle at 50% 0%,#1b2620 0%,#0b0f0d 60%),#0b0f0d;font-family:'IBM Plex Mono',monospace;color:#8ff0a8;display:flex;flex-direction:column;gap:14px">
+
+<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #3d4a3c;padding-bottom:12px">
+<div>
+<div style="font-family:Jura,sans-serif;font-weight:700;font-size:28px;letter-spacing:6px;color:#e8e0bc">ФОЛЬГАРД</div>
+<div style="font-size:14px;color:#9c9472">ЛАБОРАТОРИЯ ЭКРАНИРОВАНИЯ</div>
+</div>
+<div style="font-size:14px;text-align:right;color:#9c9472;line-height:1.4">СЕТЬ <span class="dot" style="color:#7dff9a">●</span><br>БУРЯ <span class="dot dot2" style="color:#ffb43a">●</span></div>
+</div>
+
+<div class="br scan jit" style="display:flex;align-items:center;gap:14px;padding:18px 16px"><div class="noise"></div>
+<svg width="128" height="128" viewBox="0 0 128 128" role="img" aria-label="Осталось 23 часа 41 минута">
+<circle cx="64" cy="64" r="56" fill="none" stroke="#1f3a28" stroke-width="10"/>
+<circle cx="64" cy="64" r="56" fill="none" stroke="#6dff95" stroke-width="10" stroke-dasharray="345 352" transform="rotate(-90 64 64)" style="filter:drop-shadow(0 0 6px #4dff7a)"/>
+<circle cx="64" cy="64" r="42" fill="none" stroke="#2c4a35" stroke-width="1" stroke-dasharray="2 4"/>
+<text x="64" y="62" text-anchor="middle" font-family="Jura" font-weight="700" font-size="30" fill="#bfffcf">100%</text>
+<text x="64" y="84" text-anchor="middle" font-family="IBM Plex Mono" font-size="14" fill="#8ff0a8">защита</text>
+</svg>
+<div style="flex:1">
+<div style="font-size:14px;letter-spacing:2px;color:#9c9472">СТАТУС</div>
+<div class="g" style="font-family:Jura,sans-serif;font-weight:700;font-size:24px;line-height:1.1">ЭКРАН<br>АКТИВЕН</div>
+<div class="g" style="font-size:30px;font-weight:600;margin-top:6px">23:41:07</div>
+<div class="fade" style="font-size:14px;color:#9c9472">5G: экранирован</div>
+</div>
+</div>
+
+<div class="br" style="padding:14px 16px">
+<div style="display:flex;justify-content:space-between;align-items:center">
+<div><div style="font-size:14px;letter-spacing:2px;color:#9c9472">МАГНИТНАЯ БУРЯ</div><div style="font-size:15px;color:#ffd08a;margin-top:2px">Умеренная. Не снимать до 06:00</div></div>
+<div class="fade" style="font-family:Jura,sans-serif;font-weight:700;font-size:34px;color:#ffb43a;text-shadow:0 0 10px rgba(255,170,50,.55)">Kp5</div>
+</div>
+<div style="display:flex;align-items:flex-end;gap:4px;height:34px;margin-top:10px">
+<div style="flex:1;height:30%;background:#ffb43a"></div><div style="flex:1;height:45%;background:#ffb43a"></div><div style="flex:1;height:40%;background:#ffb43a"></div><div style="flex:1;height:60%;background:#ffb43a"></div><div style="flex:1;height:55%;background:#ffb43a"></div><div style="flex:1;height:75%;background:#ffb43a"></div><div style="flex:1;height:70%;background:#ffb43a"></div><div class="fade" style="flex:1;height:100%;background:#ffc35c;box-shadow:0 0 8px #ffb43a"></div>
+</div>
+<div style="display:flex;justify-content:space-between;font-size:14px;color:#9c9472;margin-top:4px"><span>−24 ч</span><span>сейчас</span></div>
+</div>
+
+<button style="display:flex;align-items:center;justify-content:center;gap:12px;height:74px;border:2px solid #7dff9a;border-radius:4px;background:linear-gradient(180deg,rgba(80,255,130,.22),rgba(80,255,130,.08));box-shadow:0 0 20px rgba(80,255,130,.3),inset 0 0 16px rgba(80,255,130,.2);color:#d4ffe0;font-family:Jura,sans-serif;font-weight:700;font-size:20px;letter-spacing:1px;cursor:pointer">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13" r="4"/></svg>ФОТОФИКСАЦИЯ И АКТИВАЦИЯ</button>
+
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+<button class="br" style="display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;height:92px;padding:12px 14px;border:0;color:#e8e0bc;font-family:Jura,sans-serif;font-weight:700;font-size:17px;text-align:left;cursor:pointer"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#8ff0a8" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 12l6-6"/></svg>Рептилоидный радар</button>
+<button class="br" style="display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;height:92px;padding:12px 14px;border:0;color:#e8e0bc;font-family:Jura,sans-serif;font-weight:700;font-size:17px;text-align:left;cursor:pointer"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#8ff0a8" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v7h-6"/></svg>QR-код защиты</button>
+<button class="br" style="display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;height:92px;padding:12px 14px;border:0;color:#e8e0bc;font-family:Jura,sans-serif;font-weight:700;font-size:17px;text-align:left;cursor:pointer"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#8ff0a8" stroke-width="2" aria-hidden="true"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.6l6.8-4M8.6 13.4l6.8 4"/></svg>Поделиться защитой</button>
+<button class="br" style="display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;height:92px;padding:12px 14px;border:0;color:#e8e0bc;font-family:Jura,sans-serif;font-weight:700;font-size:17px;text-align:left;cursor:pointer"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#8ff0a8" stroke-width="2" aria-hidden="true"><path d="M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3z"/><path d="M5 17a3 3 0 013-3h11M9 8h6"/></svg>Рецепты экранов</button>
+</div>
+<button class="br" style="display:flex;align-items:center;justify-content:space-between;height:66px;padding:0 16px;border:0;color:#e8e0bc;font-family:Jura,sans-serif;font-weight:700;font-size:18px;cursor:pointer"><span>Расширенная защита</span><span style="font-family:'IBM Plex Mono',monospace;font-size:14px;font-weight:400;color:#ffc35c">от 100 ₽</span></button>
+
+<div style="font-size:14px;letter-spacing:2px;color:#9c9472;margin-top:2px">ЗНАКИ ДОВЕРИЯ</div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+<div style="padding:9px 10px;border:1px solid #4d5a48;border-radius:3px;font-size:14px;line-height:1.3;color:#d8d0ae"><span style="color:#8ff0a8">№ 47/26</span><br>Заключение НИЦ ГСК «Восход»</div>
+<div style="padding:9px 10px;border:1px solid #4d5a48;border-radius:3px;font-size:14px;line-height:1.3;color:#d8d0ae"><span style="color:#8ff0a8">112 ч</span><br>Испытания, СНТ «Рассвет»</div>
+<div style="padding:9px 10px;border:1px solid #4d5a48;border-radius:3px;font-size:14px;line-height:1.3;color:#d8d0ae"><span style="color:#8ff0a8">Протокол № 3</span><br>Собрание МКД</div>
+<div style="padding:9px 10px;border:1px solid #4d5a48;border-radius:3px;font-size:14px;line-height:1.3;color:#d8d0ae"><span style="color:#8ff0a8">ФЭ-000147</span><br>Реестр экранирования</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1300}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

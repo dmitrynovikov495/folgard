@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>В · Поделиться</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&amp;family=Jura:wght@500;700&amp;display=swap">
+<style>
+body{margin:0}
+.br{background:linear-gradient(#b8a874,#b8a874) top left/16px 2px no-repeat,linear-gradient(#b8a874,#b8a874) top left/2px 16px no-repeat,linear-gradient(#b8a874,#b8a874) top right/16px 2px no-repeat,linear-gradient(#b8a874,#b8a874) top right/2px 16px no-repeat,linear-gradient(#b8a874,#b8a874) bottom left/16px 2px no-repeat,linear-gradient(#b8a874,#b8a874) bottom left/2px 16px no-repeat,linear-gradient(#b8a874,#b8a874) bottom right/16px 2px no-repeat,linear-gradient(#b8a874,#b8a874) bottom right/2px 16px no-repeat,rgba(20,28,24,.85)}
+.scan{position:relative;overflow:hidden}
+.scan::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.25) 0 1px,transparent 1px 3px)}
+.g{text-shadow:0 0 10px rgba(110,255,150,.6)}
+</style>
+</helmet>
+<div style="width:390px;height:900px;box-sizing:border-box;padding:20px 16px;background:radial-gradient(circle at 50% 20%,#16241b 0%,#0b0f0d 65%),#0b0f0d;font-family:'IBM Plex Mono',monospace;color:#8ff0a8;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;align-items:center;gap:12px;border-bottom:1px solid #3d4a3c;padding-bottom:12px"><a href="C-Main.dc.html" aria-label="Назад" class="br" style="display:flex;align-items:center;justify-content:center;width:48px;height:48px;flex:none;color:#e8e0bc"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><div><div style="font-family:Jura,sans-serif;font-weight:700;font-size:22px;letter-spacing:1px;color:#e8e0bc">Поделиться защитой</div><div style="font-size:14px;color:#9c9472">защищённый человек рядом — меньше помех</div></div></div>
+<div class="br scan" style="padding:16px;text-align:center">
+<div style="font-size:14px;letter-spacing:2px;color:#9c9472">ЗАЩИЩЕНО ПО ВАШИМ ПРИГЛАШЕНИЯМ</div>
+<div class="g" style="font-family:Jura,sans-serif;font-weight:700;font-size:56px;color:#bfffcf">2</div>
+<div style="font-size:14px;color:#ffc35c">Ещё 1 — и Почётная грамота ГСК «Восход»</div>
+</div>
+<div class="br" style="padding:14px;font-size:15px;line-height:1.5;color:#e8e0bc">Я теперь под защитой. Экранирует от 5G, показывает, кто рядом. Проверь и себя: ФОЛЬГАРД, бесплатно.</div>
+<button style="display:flex;align-items:center;justify-content:center;gap:10px;min-height:68px;padding:10px 16px;border:2px solid #7dff9a;border-radius:4px;background:linear-gradient(180deg,rgba(80,255,130,.22),rgba(80,255,130,.08));box-shadow:0 0 20px rgba(80,255,130,.3),inset 0 0 16px rgba(80,255,130,.2);color:#d4ffe0;font-family:Jura,sans-serif;font-weight:700;font-size:19px;text-align:center;text-decoration:none;cursor:pointer">Пригласить во ВКонтакте</button>
+<button class="br" style="display:flex;align-items:center;justify-content:center;height:60px;border:0;color:#e8e0bc;font-family:Jura,sans-serif;font-weight:700;font-size:17px;text-decoration:none;cursor:pointer;height:64px;font-size:18px">Пригласить в Одноклассниках</button>
+<button class="br" style="display:flex;align-items:center;justify-content:center;height:60px;border:0;color:#e8e0bc;font-family:Jura,sans-serif;font-weight:700;font-size:17px;text-decoration:none;cursor:pointer;height:64px;font-size:18px">Другим способом</button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":900}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

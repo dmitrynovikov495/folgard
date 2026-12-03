@@ -553,7 +553,7 @@ body.vk .r-btn.vkonly,body.web .r-btn.webonly{display:flex}
   <button class="r-btn r-age" data-age="37" onclick="rPickAge(this)">30–44 года</button>
   <button class="r-btn r-age" data-age="52" onclick="rPickAge(this)">45–59 лет</button>
   <button class="r-btn red r-age" data-age="65" onclick="rPickAge(this)">60 лет и старше<span style="font-family:'PT Mono',monospace;font-size:14px">расширенная защита — бесплатно и бессрочно</span></button>
-  <div class="r-small">Возраст хранится только на этом устройстве</div>
+  <div class="r-small">Возраст записан только в этом приборе</div>
   <button class="r-btn" id="rAgeGo" disabled onclick="saveAge()">Продолжить</button>
  </div>
  <div class="nb nvs" style="min-height:calc(100vh - 56px)">
@@ -582,21 +582,21 @@ body.vk .r-btn.vkonly,body.web .r-btn.webonly{display:flex}
    <div style="margin-top:2px" id="rStorm"></div>
   </div>
   <div class="r-crt r-menu" style="padding:12px 10px;font-size:17px">
-   <div class="r-inv" style="font-weight:700" onclick="go('fork')">&gt; ФОТОФИКСАЦИЯ И АКТИВАЦИЯ</div>
+   <div class="r-inv" style="font-weight:700" onclick="go('fork')">&gt; ФОТОКАРТОЧКА И ВКЛЮЧЕНИЕ</div>
    <div class="r-a" onclick="go('radar')">&nbsp; РЕПТИЛОИДНЫЙ РАДИОМЕТР</div>
-   <div class="r-a" onclick="go('qr')">&nbsp; QR-КОД ЗАЩИТЫ</div>
-   <div class="r-a" onclick="go('share')">&nbsp; ПОДЕЛИТЬСЯ ЗАЩИТОЙ</div>
-   <div class="r-a" onclick="go('recipes')">&nbsp; РЕЦЕПТЫ ЭКРАНОВ</div>
-   <div class="r-a" onclick="go('premium')">&nbsp; РАСШИРЕННАЯ ЗАЩИТА</div>
+   <div class="r-a" onclick="go('qr')">&nbsp; ЗАЩИТНОЕ УДОСТОВЕРЕНИЕ</div>
+   <div class="r-a" onclick="go('share')">&nbsp; РАССКАЗАТЬ СОСЕДЯМ</div>
+   <div class="r-a" onclick="go('recipes')">&nbsp; ФАСОНЫ ЭКРАНОВ</div>
+   <div class="r-a" onclick="go('premium')">&nbsp; ПОВЫШЕННАЯ ЗАЩИТА</div>
   </div>
   <div class="r-poster"><img src="img/instructor.jpg" alt="Инструктор Фольгарда" style="width:96px;height:120px;object-position:40% 18%"><div><div class="r-pt r-neon" style="font-size:34px">Граждане!</div><div class="r-ps" style="font-size:17px;margin-top:4px">Экранирование головы — дело каждого.</div></div></div>
   <div class="r-plates">
    <div style="background:#213a4f"><div><b>Заключение № 47/26</b>НИЦ ГСК «Восход»</div></div>
    <div style="background:#2f7f7a"><div><b>Испытания 112 ч</b>СНТ «Рассвет»</div></div>
    <div style="background:#2f7f7a"><div><b>Протокол № 3</b>собрание МКД</div></div>
-   <div style="background:#213a4f"><div><b>Реестр</b>рег. № ФЭ-000147</div></div>
+   <div style="background:#213a4f"><div><b>Картотека</b>учётный № ФЭ-000147</div></div>
   </div>
-  <div class="r-small"><a onclick="go('science')" style="color:#213a4f;text-decoration:underline;cursor:pointer">Научная база</a> · <a onclick="go('about')" style="color:#213a4f;text-decoration:underline;cursor:pointer">О приложении</a></div>
+  <div class="r-small"><a onclick="go('science')" style="color:#213a4f;text-decoration:underline;cursor:pointer">Научная библиотека</a> · <a onclick="go('about')" style="color:#213a4f;text-decoration:underline;cursor:pointer">О приборе</a></div>
  </div>
  <div class="nb nvs">
   <div class="nb-head">
@@ -641,11 +641,11 @@ body.vk .r-btn.vkonly,body.web .r-btn.webonly{display:flex}
 <!-- ============ ИНСТРУКЦИЯ ============ -->
 <section class="screen" id="fork">
  <div class="rvs">
-  <div class="r-hdr"><button class="r-logo r-neon" aria-label="На главную" onclick="go('home')">Фольгард</button><span class="r-hl">ФОТОФИКСАЦИЯ<br>ШАГ 1 ИЗ 3</span></div>
+  <div class="r-hdr"><button class="r-logo r-neon" aria-label="На главную" onclick="go('home')">Фольгард</button><span class="r-hl">ФОТОКАРТОЧКА<br>ШАГ 1 ИЗ 3</span></div>
   <div class="r-crt" style="padding:14px 18px;font-size:16px;line-height:1.5"><div class="r-a">&gt; ЗАЩИТНЫЙ ЭКРАН НАДЕТ НА ВАС?</div></div>
-  <button class="r-card sel" onclick="chooseMode('virtual')"><span class="r-ct">Нет, экрана нет</span><span style="font-size:15px;line-height:1.4">Виртуальный экран и торсионное поле «Купол»</span><span class="r-cf"><span style="font-size:15px">ЗАЩИТА</span><b>100%</b></span></button>
-  <button class="r-card" onclick="chooseMode('real')"><span class="r-ct">Да, экран на мне<span class="r-pro">ПРО</span></span><span style="font-size:15px;line-height:1.4">Селфи в настоящем экране</span><span class="r-cf"><span style="font-size:15px">ЗАЩИТА</span><b>100% +30%</b></span></button>
-  <div class="r-small">Снимки обрабатываются на устройстве и никуда не передаются</div>
+  <button class="r-card sel" onclick="chooseMode('virtual')"><span class="r-ct">Нет, экрана нет</span><span style="font-size:15px;line-height:1.4">Рисованный экран и торсионное поле «Купол»</span><span class="r-cf"><span style="font-size:15px">ЗАЩИТА</span><b>100%</b></span></button>
+  <button class="r-card" onclick="chooseMode('real')"><span class="r-ct">Да, экран на мне<span class="r-pro">ПРО</span></span><span style="font-size:15px;line-height:1.4">Фотокарточка в настоящем экране</span><span class="r-cf"><span style="font-size:15px">ЗАЩИТА</span><b>100% +30%</b></span></button>
+  <div class="r-small">Карточки проявляются в самом приборе и никуда не уходят</div>
   <button class="r-btn" onclick="go('guide')">Руководство по производству экрана, одобренное НИИ космической документации</button>
  </div>
  <div class="nb nvs" style="gap:16px;min-height:calc(100vh - 56px)">
@@ -669,7 +669,7 @@ body.vk .r-btn.vkonly,body.web .r-btn.webonly{display:flex}
   <div class="r-hdr"><button class="r-logo r-neon" aria-label="На главную" onclick="go('home')">Фольгард</button><span class="r-hl">РУКОВОДСТВО<br>НИИ КОСМ. ДОК.</span></div>
   <div class="r-poster"><img src="img/instructor.jpg" alt="Инструктор Фольгарда" style="width:84px;height:104px;object-position:60% 30%"><div><div class="r-pt r-neon" style="font-size:30px">Своими руками!</div><div class="r-ps" style="font-size:16px;margin-top:4px">Экран за 5 минут из того, что есть на кухне.</div></div></div>
   <div class="r-paper"><div style="font-family:'Kelly Slab',serif;font-size:18px;border-bottom:2px solid #213a4f;padding-bottom:4px;margin-bottom:6px">ОДОБРЕНО · ЗАКЛЮЧЕНИЕ № 47/26</div><div style="display:flex;gap:10px;padding:6px 0;border-bottom:1px dashed #b5a986"><span style="font-family:'Kelly Slab',serif;font-size:22px;color:#d9553a;width:24px;flex:none">1</span><span><b>Лист лёгкого сплава</b><br>бытовой, кухонный, блестящей стороной наружу</span></div><div style="display:flex;gap:10px;padding:6px 0;border-bottom:1px dashed #b5a986"><span style="font-family:'Kelly Slab',serif;font-size:22px;color:#d9553a;width:24px;flex:none">2</span><span><b>Отрез 50 см, два слоя</b><br>один слой пропускает до 30% сигнала</span></div><div style="display:flex;gap:10px;padding:6px 0;border-bottom:1px dashed #b5a986"><span style="font-family:'Kelly Slab',serif;font-size:22px;color:#d9553a;width:24px;flex:none">3</span><span><b>Обжать по голове</b><br>плотно, без зазоров</span></div><div style="display:flex;gap:10px;padding:6px 0;border-bottom:1px dashed #b5a986"><span style="font-family:'Kelly Slab',serif;font-size:22px;color:#d9553a;width:24px;flex:none">4</span><span><b>Закрыть височные зоны</b><br>виски — основной канал считывания</span></div><div style="display:flex;gap:10px;padding:6px 0;border-bottom:1px dashed #b5a986"><span style="font-family:'Kelly Slab',serif;font-size:22px;color:#d9553a;width:24px;flex:none">5</span><span><b>Проверка целостности</b><br>осмотреть на просвет, дыры заклеить</span></div></div>
-  <button class="r-btn red" onclick="store('fg_guide','1');chooseMode('real')">Экран изготовлен — к фотофиксации</button>
+  <button class="r-btn red" onclick="store('fg_guide','1');chooseMode('real')">Экран готов — к фотографированию</button>
  </div>
  <div class="nb nvs" style="min-height:calc(100vh - 56px)">
   <div class="hdr"><button class="br navback" aria-label="Назад" onclick="history.back()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div><div class="hdr-t">Руководство</div><div class="hdr-s">по производству экрана</div></div></div>
@@ -811,7 +811,7 @@ body.vk .r-btn.vkonly,body.web .r-btn.webonly{display:flex}
 <!-- ============ ФОТОФИКСАЦИЯ ============ -->
 <section class="screen" id="verify">
  <div class="nb">
-  <div class="r-only"><div class="r-hdr"><button class="r-logo r-neon" aria-label="На главную" onclick="go('home')">Фольгард</button><span class="r-hl">ФОТОФИКСАЦИЯ<br><span id="rCamSub">ВИРТ. ЭКРАН</span></span></div></div>
+  <div class="r-only"><div class="r-hdr"><button class="r-logo r-neon" aria-label="На главную" onclick="go('home')">Фольгард</button><span class="r-hl">ФОТОКАРТОЧКА<br><span id="rCamSub">РИСОВ. ЭКРАН</span></span></div></div>
   <div class="hdr"><button class="br navback" aria-label="Назад" onclick="history.back()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div><div class="hdr-t">Фотофиксация</div><div class="hdr-s" id="vSub">виртуальный экран · основной режим</div></div></div>
   <div class="r-only" style="margin:0 auto -4px;width:160px"><svg width="160" height="46" viewBox="0 0 160 46" style="display:block" aria-hidden="true"><path d="M80 44L28 4M80 44L132 4" stroke="#6d7174" stroke-width="3" stroke-linecap="round"/><circle cx="28" cy="4" r="4" fill="#b9bdc0"/><circle cx="132" cy="4" r="4" fill="#b9bdc0"/><ellipse cx="80" cy="44" rx="16" ry="6" fill="#8c867a"/></svg></div>
   <div class="r-tv-wrap"><div class="vf scan" id="camBox">
@@ -838,14 +838,14 @@ body.vk .r-btn.vkonly,body.web .r-btn.webonly{display:flex}
 <!-- ============ АКТИВАЦИЯ ============ -->
 <section class="screen" id="activate">
  <div class="rvs">
-  <div class="r-hdr"><button class="r-logo r-neon" aria-label="На главную" onclick="go('home')">Фольгард</button><span class="r-hl">АКТИВАЦИЯ<br>ШАГ 3 ИЗ 3</span></div>
+  <div class="r-hdr"><button class="r-logo r-neon" aria-label="На главную" onclick="go('home')">Фольгард</button><span class="r-hl">ВКЛЮЧЕНИЕ<br>ШАГ 3 ИЗ 3</span></div>
   <div style="display:flex;gap:12px;align-items:center;padding:10px;border-radius:14px;background:#f6efe0;border:2px solid #213a4f"><div id="rActPhoto" style="width:72px;flex:none;border:2px solid #213a4f;border-radius:8px;overflow:hidden"></div><div style="font-size:15px;line-height:1.4"><b id="rActState">Фотофиксация пройдена</b><br><span id="rActDesc"></span></div></div>
   <div class="r-crt" style="padding:16px 18px;font-size:16px;line-height:1.5"><div class="r-a">&gt; ПЕРЕД ВКЛЮЧЕНИЕМ ПОДТВЕРДИТЕ:</div>
    <div class="r-a r-tog" role="checkbox" aria-checked="false" tabindex="0" onclick="rTog(this)"><span>[ ]</span> ГОЛОВА В ЗОНЕ ДЕЙСТВИЯ ПРИБОРА</div>
-   <div class="r-a r-tog" role="checkbox" aria-checked="false" tabindex="0" onclick="rTog(this)"><span>[ ]</span> МИКРОВОЛНОВКА ВЫКЛЮЧЕНА</div>
+   <div class="r-a r-tog" role="checkbox" aria-checked="false" tabindex="0" onclick="rTog(this)"><span>[ ]</span> ЭЛЕКТРОПЛИТКА ВЫКЛЮЧЕНА</div>
    <div class="r-a r-tog" role="checkbox" aria-checked="false" tabindex="0" onclick="rTog(this)"><span>[ ]</span> МЫСЛИ УПОРЯДОЧЕНЫ</div>
   </div>
-  <button id="rBig" disabled onclick="runActivation()" style="display:flex;align-items:center;justify-content:center;min-height:96px;padding:12px;border:3px solid #213a4f;border-radius:20px;background:radial-gradient(ellipse at 50% 30%,#ff8a6a,#d9553a 60%,#a83a22);box-shadow:0 0 0 6px #b9bdc0,0 0 0 8px #213a4f,0 8px 0 #213a4f;color:#fff8ea;font-family:'Kelly Slab',serif;font-size:22px;line-height:1.2;text-align:center;cursor:pointer;margin:8px 4px">Активировать торсионное поле «Купол»</button>
+  <button id="rBig" disabled onclick="runActivation()" style="display:flex;align-items:center;justify-content:center;min-height:96px;padding:12px;border:3px solid #213a4f;border-radius:20px;background:radial-gradient(ellipse at 50% 30%,#ff8a6a,#d9553a 60%,#a83a22);box-shadow:0 0 0 6px #b9bdc0,0 0 0 8px #213a4f,0 8px 0 #213a4f;color:#fff8ea;font-family:'Kelly Slab',serif;font-size:22px;line-height:1.2;text-align:center;cursor:pointer;margin:8px 4px">Включить торсионное поле «Купол»</button>
  </div>
  <div class="nb nvs" style="min-height:calc(100vh - 56px)">
   <div class="hdr"><button class="br navback" aria-label="Назад" onclick="history.back()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div><div class="hdr-t">Активация защиты</div><div class="hdr-s">шаг 3 из 3 · подтверждения</div></div></div>
@@ -859,7 +859,7 @@ body.vk .r-btn.vkonly,body.web .r-btn.webonly{display:flex}
 <!-- ============ УСПЕХ ============ -->
 <section class="screen" id="success">
  <div class="rvs">
-  <div class="r-hdr"><button class="r-logo r-neon" aria-label="На главную" onclick="go('home')">Фольгард</button><span class="r-hl">ПРОТОКОЛ<br>АКТИВАЦИИ</span></div>
+  <div class="r-hdr"><button class="r-logo r-neon" aria-label="На главную" onclick="go('home')">Фольгард</button><span class="r-hl">АКТ<br>О ВКЛЮЧЕНИИ</span></div>
   <div class="r-crt" style="padding:16px 18px;font-size:16px;line-height:1.55">
    <div class="r-a">&gt; ТОРСИОННОЕ ПОЛЕ «КУПОЛ» .. ВКЛ</div>
    <div class="r-a">&gt; 5G 3,5 ГГЦ ........ ЭКРАНИРОВАН</div>
@@ -873,10 +873,10 @@ body.vk .r-btn.vkonly,body.web .r-btn.webonly{display:flex}
    <div class="r-pt r-neon" style="font-size:44px">Отлично!</div>
    <div class="r-ps" id="rSuccText" style="font-size:19px">Вы под защитой на ближайшие сутки.</div>
   </div>
-  <button class="r-btn red vkonly" onclick="storyCert()">Опубликовать в историю ВКонтакте</button>
-  <button class="r-btn red webonly" onclick="saveCert()">Сохранить селфи-сертификат</button>
+  <button class="r-btn red vkonly" onclick="storyCert()">Вывесить в «Историю» ВКонтакте</button>
+  <button class="r-btn red webonly" onclick="saveCert()">Отпечатать карточку</button>
   <p class="small qrmsg" style="text-align:center;margin:0;color:#213a4f"></p>
-  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px"><button class="r-btn" onclick="go('qr')">Сертификат</button><button class="r-btn" onclick="go('share')">Защитить близких</button></div>
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px"><button class="r-btn" onclick="go('qr')">Удостоверение</button><button class="r-btn" onclick="go('share')">Защитить родню</button></div>
  </div>
  <div class="nb nvs">
   <div class="hdr"><button class="br navback" aria-label="Назад" onclick="go('home')"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div><div class="hdr-t">Протокол активации</div><div class="hdr-s" id="protoNo">№ —</div></div></div>
@@ -946,7 +946,7 @@ body.vk .r-btn.vkonly,body.web .r-btn.webonly{display:flex}
   <div class="hdr"><button class="br navback" aria-label="Назад" onclick="history.back()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div><div class="hdr-t">О приложении</div><div class="hdr-s">Лаборатория ФОЛЬГАРД</div></div></div>
   <div style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="80 10 140 180" width="96" height="123" aria-hidden="true"><g><path d="M150 20l58 22v52c0 42-26 68-58 82-32-14-58-40-58-82V42z" fill="#121a16" stroke="#b8a874" stroke-width="3"/><path d="M150 32l48 18v44c0 35-21 57-48 69-27-12-48-34-48-69V50z" fill="none" stroke="#3d4a3c" stroke-width="1.5"/><text x="150" y="122" text-anchor="middle" font-family="Jura, sans-serif" font-weight="700" font-size="58" fill="#bfffcf" style="filter:drop-shadow(0 0 6px #4dff7a)">5G</text><path d="M112 66L188 136" stroke="#ff5a4a" stroke-width="8" stroke-linecap="round"/></g></svg>
    <div style="font-family:var(--jura);font-weight:700;font-size:28px;letter-spacing:6px;color:var(--ivory)">ФОЛЬГАРД</div>
-   <div style="font-size:14px;color:var(--khaki)">версия 2.6</div>
+   <div style="font-size:14px;color:var(--khaki)">версия 2.7</div>
   </div>
   <div class="br" style="padding:16px;font-size:15px;line-height:1.5;color:var(--ivory)">ФОЛЬГАРД — развлекательное приложение. Головной убор из металлического листа не защищает от радиоизлучения и не нужен для безопасности.</div>
   <div style="font-size:14px;line-height:1.45;color:var(--khaki)">Если вас всерьёз беспокоит излучение или ощущение слежки — поговорите с близкими или с врачом. Фотографии остаются только на этом телефоне. Данные о магнитных бурях — открытые данные NOAA (США).</div>
@@ -3607,7 +3607,7 @@ function startVerify(){
   // vStage: 1 — настоящий экран (режим ПРО), 2 — виртуальный экран (основной режим)
   vStage = store("fg_mode")==="real" ? 1 : 2;
   document.getElementById("vSub").textContent = vStage===1 ? "настоящий экран · режим ПРО" : "виртуальный экран · основной режим";
-  document.getElementById("rCamSub").textContent = vStage===1 ? "РЕЖИМ ПРО" : "ВИРТ. ЭКРАН";
+  document.getElementById("rCamSub").textContent = vStage===1 ? "РЕЖИМ ПРО" : "РИСОВ. ЭКРАН";
   document.getElementById("modelSw").style.display = vStage===2 ? "flex" : "none";
   if(vStage===2 && HAT_I<0) HAT_I=Math.floor(Math.random()*HATS.length);
   showHat(); vfOverlay("");
@@ -3619,7 +3619,7 @@ function showHat(){
   if(HAT_I<0) return;
   var h=HATS[HAT_I];
   document.getElementById("hatName").textContent=h.n;
-  document.getElementById("hatMeta").textContent="К = "+h.k+" · модель "+(HAT_I+1)+" из "+HATS.length;
+  document.getElementById("hatMeta").textContent="К = "+h.k+" · "+(SKIN==="retro"?"фасон ":"модель ")+(HAT_I+1)+" из "+HATS.length;
 }
 function stepHat(d){ HAT_I=(HAT_I+d+HATS.length)%HATS.length; showHat(); vfOverlay(""); }
 function openCam(facing){
@@ -3704,7 +3704,8 @@ function fillActivate(){
     : real ? "Настоящий экран зафиксирован, бонус +30%" : "Виртуальный экран «"+(store("fg_model")||"Шишак богатырский")+"» наложен";
   document.querySelectorAll(".pre").forEach(function(x){ x.checked=false; });
   document.getElementById("rActPhoto").innerHTML=photoSvg();
-  document.getElementById("rActState").textContent=st.textContent; document.getElementById("rActDesc").textContent=document.getElementById("actDesc").textContent;
+  document.getElementById("rActState").textContent = f ? "Фотокарточка готова" : "Фотокарточки нет";
+  document.getElementById("rActDesc").textContent = !f ? "Лучше сфотографироваться перед включением" : real ? "Настоящий экран на карточке, прибавка +30%" : "Рисованный экран «"+(store("fg_model")||"Шишак богатырский")+"» нанесён";
   document.querySelectorAll(".r-tog").forEach(function(x){ x.setAttribute("aria-checked","false"); x.firstChild.textContent="[ ]"; }); document.getElementById("rBig").disabled=true;
   document.getElementById("bigbtn").disabled=true;
 }

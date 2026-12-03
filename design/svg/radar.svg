@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="340" height="340" viewBox="0 0 340 340" role="img" aria-label="Радар: агент в чёрном в 52 метрах, рептилоид в 340 метрах">
+<style>@keyframes sw{to{transform:rotate(360deg)}}.sweep{transform-origin:170px 170px;animation:sw 3.6s linear infinite}@keyframes pl{0%{transform:scale(.4);opacity:1}100%{transform:scale(2.6);opacity:0}}.pulse{transform-box:fill-box;transform-origin:center;animation:pl 1.8s ease-out infinite}.pulse2{animation-delay:.9s}</style><defs>
+<linearGradient id="csw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6dff95" stop-opacity="0"/><stop offset="1" stop-color="#6dff95" stop-opacity=".4"/></linearGradient>
+<radialGradient id="cbg"><stop offset="0" stop-color="#123020"/><stop offset="1" stop-color="#06100a"/></radialGradient>
+</defs>
+<circle cx="170" cy="170" r="168" fill="none" stroke="#3d4a3c" stroke-width="1"/>
+<circle cx="170" cy="170" r="160" fill="none" stroke="#b8a874" stroke-width="10" stroke-dasharray="1.5 6.88" opacity=".7"/>
+<circle cx="170" cy="170" r="152" fill="url(#cbg)" stroke="#2f6a42" stroke-width="1.5"/>
+<circle cx="170" cy="170" r="106" fill="none" stroke="#2f6a42" stroke-width="1.2" stroke-dasharray="3 5"/>
+<circle cx="170" cy="170" r="52" fill="rgba(109,255,149,.08)" stroke="#9effb8" stroke-width="2" stroke-dasharray="8 4" style="filter:drop-shadow(0 0 6px #4dff7a)"/>
+<path d="M170 18V322M18 170H322" stroke="#1f4a2c" stroke-width="1"/>
+<g class="sweep"><path d="M170 170L170 18A152 152 0 0 1 267.7 53.6Z" fill="url(#csw)"/></g>
+<text x="176" y="135" font-size="14" fill="#7fcf95" font-family="IBM Plex Mono">50 м</text>
+<text x="176" y="80" font-size="14" fill="#7fcf95" font-family="IBM Plex Mono">500 м</text>
+<text x="176" y="34" font-size="14" fill="#7fcf95" font-family="IBM Plex Mono">1 км</text>
+<circle class="pulse" cx="236" cy="112" r="14" fill="none" stroke="#ffb43a" stroke-width="2"/>
+<circle class="pulse pulse2" cx="236" cy="112" r="14" fill="none" stroke="#ffb43a" stroke-width="2"/>
+<circle cx="236" cy="112" r="6" fill="#ffc35c"/>
+<path d="M242 106L262 92H318" fill="none" stroke="#ffb43a" stroke-width="1.5"/>
+<rect x="226" y="68" width="98" height="24" fill="#1a1406" stroke="#ffb43a"/>
+<text x="275" y="85" text-anchor="middle" font-size="14" font-weight="600" fill="#ffd08a" font-family="IBM Plex Mono">РЕПТИЛОИД</text>
+<circle class="pulse" cx="114" cy="200" r="9" fill="none" stroke="#ff5a4a" stroke-width="2"/>
+<circle class="pulse pulse2" cx="114" cy="200" r="9" fill="none" stroke="#ff5a4a" stroke-width="2"/>
+<circle cx="114" cy="200" r="5" fill="#ff6a55"/>
+<path d="M108 206L90 226H24" fill="none" stroke="#ff5a4a" stroke-width="1.5"/>
+<rect x="20" y="226" width="140" height="24" fill="#1e0d0a" stroke="#ff5a4a"/>
+<text x="90" y="243" text-anchor="middle" font-size="14" font-weight="600" fill="#ffb3a6" font-family="IBM Plex Mono">АГЕНТ В ЧЁРНОМ</text>
+</svg>

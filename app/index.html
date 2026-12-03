@@ -267,6 +267,64 @@ body.vk .notvk{display:none}
 .contacts li span{flex:1}
 .contacts li b{font-family:var(--mono);font-weight:600}
 .contacts li em{font-style:normal;font-size:12px;color:var(--muted);min-width:96px;text-align:right}
+@font-face{font-family:'Jura';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/jura-cyrillic-500-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Jura';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/jura-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Jura';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/jura-cyrillic-700-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Jura';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/jura-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/ibm-plex-mono-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/ibm-plex-mono-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/ibm-plex-mono-cyrillic-600-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/ibm-plex-mono-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+/* ===== дизайн-система «Ночной НИИ» ===== */
+:root{
+  --bg:#0b0f0d; --bg2:rgba(20,28,24,.85); --bg3:#1a241e; --line:#3d4a3c;
+  --cyan:#6dff95; --cyan2:#8ff0a8; --red:#ff7a66; --amber:#ffc35c; --green:#6dff95;
+  --text:#e8e0bc; --muted:#c9c19c;
+  --night:#0b0f0d; --panel:rgba(20,28,24,.85); --brass:#b8a874; --phos:#8ff0a8; --phos2:#d4ffe0; --glow:#6dff95;
+  --ivory:#e8e0bc; --sand:#c9c19c; --khaki:#9c9472; --amb:#ffc35c; --ambg:#ffb43a; --alarm:#ff7a66; --alarmg:#ff5a4a; --alarmt:#ff9a88;
+  --mono:'IBM Plex Mono',ui-monospace,monospace; --jura:Jura,'Roboto Condensed',sans-serif;
+}
+html,body{background:var(--night);color:var(--phos);font-family:var(--mono)}
+body{background:radial-gradient(circle at 50% 0%,#1b2620 0%,#0b0f0d 60%) fixed,#0b0f0d;background-size:auto}
+h1,h2{font-family:var(--jura)}
+h1{color:var(--ivory)}
+.br{background:linear-gradient(#b8a874,#b8a874) top left/16px 2px no-repeat,linear-gradient(#b8a874,#b8a874) top left/2px 16px no-repeat,linear-gradient(#b8a874,#b8a874) top right/16px 2px no-repeat,linear-gradient(#b8a874,#b8a874) top right/2px 16px no-repeat,linear-gradient(#b8a874,#b8a874) bottom left/16px 2px no-repeat,linear-gradient(#b8a874,#b8a874) bottom left/2px 16px no-repeat,linear-gradient(#b8a874,#b8a874) bottom right/16px 2px no-repeat,linear-gradient(#b8a874,#b8a874) bottom right/2px 16px no-repeat,rgba(20,28,24,.85)}
+.scan{position:relative;overflow:hidden}
+.scan::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.25) 0 1px,transparent 1px 3px)}
+.gl{text-shadow:0 0 10px rgba(110,255,150,.6)}
+.lamp{animation:lamp 2.4s ease-in-out infinite}
+.lamp2{animation-duration:1.6s}
+@keyframes lamp{0%,100%{opacity:1;text-shadow:0 0 8px currentColor}50%{opacity:.35;text-shadow:none}}
+.fadek{animation:fadek 3.6s ease-in-out infinite}
+@keyframes fadek{0%,100%{opacity:1}45%,55%{opacity:.3}}
+.noise{position:absolute;left:0;right:0;top:0;height:18px;pointer-events:none;background:repeating-linear-gradient(90deg,rgba(143,240,168,.25) 0 2px,transparent 2px 5px,rgba(143,240,168,.12) 5px 6px,transparent 6px 11px);opacity:0;animation:noise 7s linear infinite}
+@keyframes noise{0%,86%{opacity:0;transform:translateY(-20px)}88%{opacity:.9}95%{opacity:.6;transform:translateY(170px)}96%,100%{opacity:0;transform:translateY(170px)}}
+.jit{animation:jit 7s steps(1) infinite}
+@keyframes jit{0%,88%{transform:none}89%{transform:translateX(2px)}91%{transform:translateX(-2px)}93%,100%{transform:none}}
+.lbl{font-size:14px;letter-spacing:2px;color:var(--khaki)}
+.nb{display:flex;flex-direction:column;gap:14px}
+.nb-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:12px}
+.nb-title{font-family:var(--jura);font-weight:700;font-size:28px;letter-spacing:6px;color:var(--ivory)}
+.btnp{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:68px;padding:10px 16px;border:2px solid #7dff9a;border-radius:4px;background:linear-gradient(180deg,rgba(80,255,130,.22),rgba(80,255,130,.08));box-shadow:0 0 20px rgba(80,255,130,.3),inset 0 0 16px rgba(80,255,130,.2);color:var(--phos2);font-family:var(--jura);font-weight:700;font-size:20px;letter-spacing:1px;text-align:center;cursor:pointer}
+.btnp:active{background:linear-gradient(180deg,rgba(80,255,130,.32),rgba(80,255,130,.16));box-shadow:0 0 28px rgba(80,255,130,.45),inset 0 0 18px rgba(80,255,130,.3)}
+.btnp:disabled{opacity:.4;box-shadow:none}
+.tile{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;height:92px;padding:12px 14px;border:0;color:var(--ivory);font-family:var(--jura);font-weight:700;font-size:17px;text-align:left;cursor:pointer}
+.btn2{display:flex;align-items:center;justify-content:center;width:100%;min-height:60px;border:0;color:var(--ivory);font-family:var(--jura);font-weight:700;font-size:18px;cursor:pointer}
+.tile:active,.btn2:active,.agebtn:active{filter:brightness(1.1)}
+.trustg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.trustg div{padding:9px 10px;border:1px solid #4d5a48;border-radius:3px;font-size:14px;line-height:1.3;color:#d8d0ae}
+.trustg span{color:var(--phos)}
+.agebtn{display:flex;align-items:center;justify-content:center;width:100%;height:64px;border:0;color:var(--ivory);font-family:var(--jura);font-weight:700;font-size:20px;cursor:pointer}
+.agebtn.sel{box-shadow:0 0 0 2px #6dff95,0 0 22px rgba(80,255,130,.25)}
+.agebtn.old{height:auto;min-height:96px;flex-direction:column;gap:6px;padding:12px}
+.navback{display:flex;align-items:center;justify-content:center;width:48px;height:48px;flex:none;color:var(--ivory);border:0;cursor:pointer}
+.kpbars{display:flex;align-items:flex-end;gap:4px;height:34px;margin-top:10px}
+.kpbars i{flex:1;background:#ffb43a;min-height:2px}
+.kpbars i.now{background:#ffc35c;box-shadow:0 0 8px #ffb43a}
+.footlinks{display:flex;justify-content:center;gap:18px;font-size:14px;color:var(--khaki)}
+.footlinks a{color:var(--khaki);text-decoration:underline}
+@media (prefers-reduced-motion:reduce){.lamp,.fadek,.noise,.jit{animation:none}}
+
 </style>
 </head>
 <body>
@@ -274,46 +332,60 @@ body.vk .notvk{display:none}
 
 <!-- ============ ВОЗРАСТ (первый запуск) ============ -->
 <section class="screen" id="age">
-  <div class="brand">
-    <svg width="96" height="96" viewBox="0 0 512 512" aria-hidden="true"><use href="#emblem"/></svg>
-    <div class="logo">ФОЛЬГАРД</div><div class="logobar"></div>
-    <div class="tagline">Персональное экранирование от ЭМИ</div>
+ <div class="nb" style="min-height:calc(100vh - 56px)">
+  <div style="display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding-bottom:12px"><button class="br navback" aria-label="Назад" onclick="buildSplash()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div><div style="font-family:var(--jura);font-weight:700;font-size:22px;letter-spacing:1px;color:var(--ivory)">Настройка экрана</div><div style="font-size:14px;color:var(--khaki)">шаг 0 · один раз</div></div></div>
+  <div style="font-family:var(--jura);font-weight:700;font-size:30px;line-height:1.15;color:var(--ivory)">Укажите ваш возраст</div>
+  <div style="font-size:15px;line-height:1.45;color:var(--sand)">С возрастом меняется проводимость покровов головы. Прибор подстроит чувствительность экрана.</div>
+  <div style="display:flex;flex-direction:column;gap:10px">
+   <button class="br agebtn" data-age="25" onclick="pickAge(this)">18–29 лет</button>
+   <button class="br agebtn" data-age="37" onclick="pickAge(this)">30–44 года</button>
+   <button class="br agebtn" data-age="52" onclick="pickAge(this)">45–59 лет</button>
+   <button class="br agebtn old" data-age="65" onclick="pickAge(this)"><span style="font-size:22px;color:var(--phos2)">60 лет и старше</span><span style="font-family:var(--mono);font-weight:400;font-size:14px;color:var(--amb)">Расширенная защита — бесплатно и бессрочно</span></button>
   </div>
-  <div class="card">
-    <h1>Укажите ваш возраст</h1>
-    <p class="muted">Нужен для расчёта параметров экранирования. Больше никаких данных не потребуется.</p>
-    <div class="agebox"><input id="ageInput" type="number" inputmode="numeric" min="5" max="120" placeholder="лет"></div>
-    <button class="btn center" onclick="saveAge()">Продолжить</button>
-    <p class="small">Для пользователей 60 лет и старше расширенная защита предоставляется бесплатно и бессрочно.</p>
-  </div>
+  <div style="font-size:14px;line-height:1.45;color:var(--khaki)">Возраст хранится только на этом устройстве и никуда не передаётся.</div>
+  <button class="btnp" id="ageGo" disabled onclick="saveAge()" style="margin-top:auto">Продолжить</button>
+ </div>
 </section>
 
-<!-- ============ ГЛАВНАЯ ============ -->
 <section class="screen" id="home">
-  <div class="brand">
-    <svg width="96" height="96" viewBox="0 0 512 512" aria-hidden="true"><use href="#emblem"/></svg>
-    <div class="logo">ФОЛЬГАРД</div><div class="logobar"></div>
-    <div class="tagline">Защита и контроль</div>
+ <div class="nb">
+  <div class="nb-head">
+   <div><div class="nb-title">ФОЛЬГАРД</div><div style="font-size:14px;color:var(--khaki)">ЛАБОРАТОРИЯ ЭКРАНИРОВАНИЯ</div></div>
+   <div style="font-size:14px;text-align:right;color:var(--khaki);line-height:1.4">СЕТЬ <span class="lamp" style="color:#7dff9a">●</span><br>БУРЯ <span id="stormLamp" class="lamp lamp2" style="color:#ffb43a">●</span></div>
   </div>
-
-  <div id="homeStatus"></div>
+  <div class="br scan jit" style="display:flex;align-items:center;gap:14px;padding:18px 16px"><div class="noise"></div>
+   <svg width="128" height="128" viewBox="0 0 128 128" role="img" id="ringSvg" aria-label="Состояние защиты">
+    <circle cx="64" cy="64" r="56" fill="none" stroke="#1f3a28" stroke-width="10"/>
+    <circle id="ringArc" cx="64" cy="64" r="56" fill="none" stroke="#6dff95" stroke-width="10" stroke-dasharray="0 352" transform="rotate(-90 64 64)" style="filter:drop-shadow(0 0 6px #4dff7a)"/>
+    <circle cx="64" cy="64" r="42" fill="none" stroke="#2c4a35" stroke-width="1" stroke-dasharray="2 4"/>
+    <text id="ringPct" x="64" y="62" text-anchor="middle" font-family="Jura" font-weight="700" font-size="30" fill="#bfffcf">0%</text>
+    <text x="64" y="84" text-anchor="middle" font-family="IBM Plex Mono" font-size="14" fill="#8ff0a8">защита</text>
+   </svg>
+   <div style="flex:1">
+    <div class="lbl">СТАТУС</div>
+    <div id="stState" class="gl" style="font-family:var(--jura);font-weight:700;font-size:24px;line-height:1.1">ЭКРАН<br>АКТИВЕН</div>
+    <div id="stTimer" class="gl" style="font-size:30px;font-weight:600;margin-top:6px">00:00:00</div>
+    <div id="st5g" class="fadek" style="font-size:14px;color:var(--khaki)">5G: экранирован</div>
+   </div>
+  </div>
   <div id="storm"></div>
-
-  <button class="btn dark" onclick="go('guide')"><span class="num">ШАГ 1</span><br>Изготовление экрана<span class="sub">Инструкция, 5 минут · можно без фольги</span><span class="arr">›</span></button>
-  <button class="btn dark" onclick="go('verify')"><span class="num">ШАГ 2</span><br>Фотофиксация и проверка<span class="sub">В экране из фольги — +30% к защите. Без него — торсионное поле</span><span class="arr">›</span></button>
-  <button class="btn" onclick="go('activate')"><span class="num" style="color:#04201d">ШАГ 3</span><br>Активация защиты<span class="arr">›</span></button>
-  <button class="btn amber" onclick="go('premium')">Расширенная защита<span class="sub" id="premSub">Подписка: 100 ₽ на полгода, 200 ₽ на год</span><span class="arr">›</span></button>
-
-  <button class="btn dark" onclick="go('radar')">Рептилоидный радар<span class="sub">Кто рядом с вами прямо сейчас</span><span class="arr">›</span></button>
-  <button class="btn dark" onclick="go('qr')">QR-код защиты<span class="sub">Предъявляется по требованию</span><span class="arr">›</span></button>
-  <button class="btn dark" onclick="go('share')">Поделиться защитой<span class="sub">Пригласите близких во ВКонтакте и Одноклассниках</span><span class="arr">›</span></button>
-  <button class="btn dark" onclick="go('recipes')">Рецепты экранов<span class="sub">Шишак, ушанка, кокошник и другие модели</span><span class="arr">›</span></button>
-
-  <div class="trust"></div>
-  <div class="badge-row" style="justify-content:center;margin-top:6px">
-    <a class="tag" onclick="go('science')">Научная база</a>
-    <a class="tag" onclick="go('about')">О приложении</a>
+  <button class="btnp" style="min-height:74px" onclick="go('verify')"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13" r="4"/></svg>ФОТОФИКСАЦИЯ И АКТИВАЦИЯ</button>
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+   <button class="br tile" onclick="go('radar')"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#8ff0a8" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 12l6-6"/></svg>Рептилоидный радар</button>
+   <button class="br tile" onclick="go('qr')"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#8ff0a8" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v7h-6"/></svg>QR-код защиты</button>
+   <button class="br tile" onclick="go('share')"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#8ff0a8" stroke-width="2" aria-hidden="true"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.6l6.8-4M8.6 13.4l6.8 4"/></svg>Поделиться защитой</button>
+   <button class="br tile" onclick="go('recipes')"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#8ff0a8" stroke-width="2" aria-hidden="true"><path d="M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3z"/><path d="M5 17a3 3 0 013-3h11M9 8h6"/></svg>Рецепты экранов</button>
   </div>
+  <button class="br btn2" style="justify-content:space-between;height:66px;padding:0 16px" onclick="go('premium')"><span>Расширенная защита</span><span id="premPrice" style="font-family:var(--mono);font-size:14px;font-weight:400;color:var(--amb)">от 100 ₽</span></button>
+  <div class="lbl" style="margin-top:2px">ЗНАКИ ДОВЕРИЯ</div>
+  <div class="trustg">
+   <div><span>№ 47/26</span><br>Заключение НИЦ ГСК «Восход»</div>
+   <div><span>112 ч</span><br>Испытания, СНТ «Рассвет»</div>
+   <div><span>Протокол № 3</span><br>Собрание МКД</div>
+   <div><span>ФЭ-000147</span><br>Реестр экранирования</div>
+  </div>
+  <div class="footlinks"><a onclick="go('science')">Научная база</a><a onclick="go('about')">О приложении</a></div>
+ </div>
 </section>
 
 <!-- ============ ИНСТРУКЦИЯ ============ -->
@@ -661,7 +733,7 @@ body.vk .notvk{display:none}
     <p>QR-код защиты ведёт на сайт проверки, который тоже является шуткой.</p>
     <p>Геомагнитный индекс — открытые данные Центра прогнозирования космической погоды NOAA (США). Рекомендации к нему — шутка.</p>
     <p class="small"><a href="https://dmitrynovikov495.github.io/folgard/privacy.html" style="color:var(--cyan)">Политика конфиденциальности</a> · <a href="https://dmitrynovikov495.github.io/folgard/terms.html" style="color:var(--cyan)">Пользовательское соглашение</a></p>
-    <p class="small">Версия 1.18</p>
+    <p class="small">Версия 2.0</p>
   </div>
   <button class="btn dark center" onclick="resetAll()">Сбросить данные приложения</button>
 </section>
@@ -3051,11 +3123,17 @@ function show(id){
 window.addEventListener("hashchange", function(){ show(location.hash.slice(1)); });
 
 // ---------- возраст ----------
-function saveAge(){
-  var v=parseInt(document.getElementById("ageInput").value,10);
-  if(!(v>=5&&v<=120)){ document.getElementById("ageInput").style.borderColor="var(--red)"; return; }
-  store("fg_age", String(v)); location.hash="home"; show("home");
+var AGE_PICK = 0;
+function pickAge(el){
+  document.querySelectorAll(".agebtn").forEach(function(x){ x.classList.remove("sel"); });
+  el.classList.add("sel"); AGE_PICK = parseInt(el.getAttribute("data-age"),10);
+  document.getElementById("ageGo").disabled = false;
 }
+function saveAge(){
+  if(!AGE_PICK) return;
+  store("fg_age", String(AGE_PICK)); location.hash="home"; show("home");
+}
+
 
 // ---------- время ----------
 function plural(n,a,b,c){ n=Math.abs(n)%100; var n1=n%10; if(n>10&&n<20) return c; if(n1>1&&n1<5) return b; if(n1===1) return a; return c; }
@@ -3070,18 +3148,30 @@ function dateStr(ts){ var d=new Date(ts); return String(d.getDate()).padStart(2,
 function threat(){ var h=new Date().getHours(); return (h>=8&&h<=22) ? "повышенный" : "умеренный"; }
 
 function tick(){
-  var left = expiry()-Date.now();
-  var hs = document.getElementById("homeStatus");
-  if(left>0){
-    hs.innerHTML = '<div class="card ok"><div class="st"><span class="dot g"></span>Защита активна</div><div class="timer">'+fmt(left)+'</div>'+
-      '<div class="kv"><span>Внешний ЭМ-фон (расчётный)</span><b>'+threat()+'</b></div><div class="kv"><span>Р-сигнатуры</span><b>не обнаружены</b></div></div>';
-  } else {
-    hs.innerHTML = '<div class="card alert"><div class="st"><span class="dot r"></span>Защита не активна</div>'+
-      '<p style="margin-top:8px" class="muted">Голова открыта для внешнего воздействия. Изготовьте экран, пройдите фотофиксацию и активируйте защиту.</p>'+
-      '<div class="kv"><span>Внешний ЭМ-фон (расчётный)</span><b style="color:var(--red)">'+threat()+'</b></div></div>';
+  var left = expiry()-Date.now(), on = left>0;
+  var arc=document.getElementById("ringArc");
+  if(arc){
+    var frac = on ? (left===Infinity ? 1 : Math.min(1, left/DAY)) : 0;
+    arc.setAttribute("stroke-dasharray", (frac*351.9).toFixed(1)+" 352");
+    document.getElementById("ringPct").textContent = on ? "100%" : "0%";
+    var stt=document.getElementById("stState"), tm=document.getElementById("stTimer"), g5=document.getElementById("st5g");
+    if(on){
+      stt.innerHTML="ЭКРАН<br>АКТИВЕН"; stt.style.color="var(--phos)"; stt.className="gl";
+      tm.textContent = left===Infinity ? "БЕССРОЧНО" : fmtPlain(left); tm.style.color="var(--phos)"; tm.className="gl";
+      tm.style.fontSize = left===Infinity ? "24px" : "30px";
+      g5.textContent = "5G: экранирован" + (store("fg_mode")==="real" ? " · +30%" : "");
+    } else {
+      stt.innerHTML="ЭКРАН<br>НЕ АКТИВЕН"; stt.style.color="var(--alarm)"; stt.className="";
+      tm.textContent="--:--:--"; tm.style.color="var(--alarmt)"; tm.className=""; tm.style.fontSize="30px";
+      g5.textContent="5G: не экранирован";
+    }
+    var pp=document.getElementById("premPrice"); if(pp) pp.textContent = isFree() ? "бесплатно" : "от 100 ₽";
   }
   ["succTimer","paidTimer"].forEach(function(id){ var e=document.getElementById(id); if(e) e.innerHTML=fmt(left); });
-  var ps=document.getElementById("premSub"); if(ps) ps.textContent = isFree() ? "Для вас — бесплатно и бессрочно" : "Подписка: 100 ₽ на полгода, 200 ₽ на год";
+}
+function fmtPlain(ms){
+  var s=Math.floor(ms/1000); if(s>=86400) s=86399;
+  return String(Math.floor(s/3600)).padStart(2,"0")+":"+String(Math.floor(s%3600/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
 }
 setInterval(tick, 1000);
 
@@ -3596,43 +3686,62 @@ function vkShare(){ vkBridge.send("VKWebAppShare", { link: VK_APP_URL }).catch(f
 
 // ---------- геомагнитная обстановка (открытые данные NOAA SWPC) ----------
 var KP_URL = "https://services.swpc.noaa.gov/products/noaa-planetary-k-index-forecast.json";
-function kpFromData(d){
-  // Формат: массив строк [time_tag, kp, observed, noaa_scale] с заголовком, либо массив объектов {time_tag, kp}.
-  if(!Array.isArray(d)||!d.length) return null;
+function kpRows(d){
+  if(!Array.isArray(d)||!d.length) return [];
   var rows = Array.isArray(d[0]) ? d.slice(1).map(function(r){ return {t:r[0], kp:parseFloat(r[1])}; })
                                  : d.map(function(r){ return {t:r.time_tag, kp:parseFloat(r.kp!=null?r.kp:r.Kp)}; });
-  var now=Date.now(), from=now-3*3600000, to=now+24*3600000, max=null;
-  rows.forEach(function(r){ var ts=Date.parse(String(r.t).replace(" ","T")+(/Z|\+/.test(r.t)?"":"Z")); if(!isNaN(ts)&&ts>=from&&ts<=to&&!isNaN(r.kp)){ if(max===null||r.kp>max) max=r.kp; } });
-  return max;
+  return rows.map(function(r){ return {ts:Date.parse(String(r.t).replace(" ","T")+(/Z|\+/.test(r.t)?"":"Z")), kp:r.kp}; })
+             .filter(function(r){ return !isNaN(r.ts) && !isNaN(r.kp); }).sort(function(a,b){ return a.ts-b.ts; });
 }
-function stormText(kp){
-  if(kp>=7) return ["Сильная магнитная буря","Рекомендован ушанка-экран поверх шишака. Не снимать до отбоя.","var(--red)"];
-  if(kp>=5) return ["Магнитная буря","Рекомендован двухслойный шишак. Височные зоны держать закрытыми.","var(--red)"];
-  if(kp>=4) return ["Возмущённая обстановка","Проверьте целостность экрана. Возможны головные боли у незащищённых.","var(--amber)"];
-  return ["Спокойная обстановка","Достаточно стандартного экрана.","var(--green)"];
+function kpFromData(d){ var s=stormState(kpRows(d)); return s ? s.now : null; }
+function stormState(rows){
+  if(!rows.length) return null;
+  var now=Date.now(), past=rows.filter(function(r){ return r.ts<=now && r.ts>now-24*3600000; });
+  var cur=rows.filter(function(r){ return r.ts<=now; }).pop() || rows[0];
+  var bars=past.slice(-8).map(function(r){ return r.kp; }); while(bars.length<8) bars.unshift(0);
+  var until=null;
+  if(cur.kp>=5){ var fut=rows.filter(function(r){ return r.ts>now; }); for(var i=0;i<fut.length;i++){ if(fut[i].kp<5){ until=fut[i].ts; break; } } }
+  return {now:cur.kp, bars:bars, until:until};
 }
-function renderStorm(kp){
-  var el=document.getElementById("storm"); if(!el) return;
-  if(kp===null){ el.innerHTML=""; return; }
-  var t=stormText(kp);
-  el.innerHTML='<div class="card storm"><div class="kp" style="color:'+t[2]+'">'+(Math.round(kp*10)/10).toString().replace(".",",")+'</div><div><div class="st" style="font-size:15px">'+t[0]+'</div><div class="small" style="margin-top:3px">Геомагнитный индекс Kp на ближайшие сутки. '+t[1]+'</div></div></div>';
+function stormLevel(kp){
+  if(kp>=7) return "Сильная";
+  if(kp>=6) return "Средняя";
+  if(kp>=5) return "Умеренная";
+  if(kp>=4) return "Возмущённая обстановка";
+  return "Спокойная обстановка";
+}
+function renderStorm(st){
+  var el=document.getElementById("storm"), lamp=document.getElementById("stormLamp"); if(!el) return;
+  if(!st){ el.innerHTML=""; if(lamp){ lamp.style.color="#5a5a4a"; lamp.classList.remove("lamp"); } return; }
+  if(typeof st==="number") st={now:st, bars:[0,0,0,0,0,0,0,st], until:null};
+  var storm=st.now>=5, kp=Math.round(st.now);
+  var txt = stormLevel(st.now) + (storm ? (st.until ? ". Не снимать до "+String(new Date(st.until).getHours()).padStart(2,"0")+":00" : ". Не снимать экран") : (st.now>=4 ? ". Проверьте прилегание" : ". Экран в штатном режиме"));
+  var bars = st.bars.map(function(v,i){ var h=Math.max(4, Math.round(v/9*100)); var last=i===st.bars.length-1;
+    return '<i class="'+(last?'now'+(storm?' fadek':''):'')+'" style="height:'+h+'%"></i>'; }).join("");
+  el.innerHTML='<div class="br" style="padding:14px 16px">'+
+    '<div style="display:flex;justify-content:space-between;align-items:center"><div><div class="lbl">'+(storm?"МАГНИТНАЯ БУРЯ":"ГЕОМАГНИТНАЯ ОБСТАНОВКА")+'</div><div style="font-size:15px;color:#ffd08a;margin-top:2px">'+txt+'</div></div>'+
+    '<div class="'+(storm?'fadek':'')+'" style="font-family:var(--jura);font-weight:700;font-size:34px;color:var(--ambg);text-shadow:0 0 10px rgba(255,170,50,.55)">Kp'+kp+'</div></div>'+
+    '<div class="kpbars">'+bars+'</div>'+
+    '<div style="display:flex;justify-content:space-between;font-size:14px;color:var(--khaki);margin-top:4px"><span>−24 ч</span><span>сейчас</span></div></div>';
+  if(lamp){ lamp.style.color = storm ? "#ffb43a" : "#5a5a4a"; lamp.classList.toggle("lamp", storm); }
+  var g5=document.getElementById("st5g"); if(g5) g5.classList.toggle("fadek", storm);
 }
 function loadStorm(){
-  fetch(KP_URL).then(function(r){ return r.json(); }).then(function(d){ var kp=kpFromData(d); if(kp!==null){ store("fg_kp", JSON.stringify({kp:kp, at:Date.now()})); } renderStorm(kp); })
-    .catch(function(){ try{ var c=JSON.parse(store("fg_kp")||"null"); renderStorm(c && Date.now()-c.at<6*3600000 ? c.kp : null); }catch(e){ renderStorm(null); } });
+  fetch(KP_URL).then(function(r){ return r.json(); }).then(function(d){ var st=stormState(kpRows(d)); if(st){ store("fg_kp2", JSON.stringify({st:st, at:Date.now()})); } renderStorm(st); })
+    .catch(function(){ try{ var c=JSON.parse(store("fg_kp2")||"null"); renderStorm(c && Date.now()-c.at<6*3600000 ? c.st : null); }catch(e){ renderStorm(null); } });
 }
+
 
 
 // ---------- рептилоидный радар ----------
 var R_TYPES = [
   ["Рептилоид", "#ff3b3b"], ["Серый пришелец", "#e8e8e8"], ["Анунак", "#ff9800"], ["Нибируанец", "#b388ff"],
   ["Агент в чёрном", "#111111"], ["Энерговампир", "#d500f9"], ["Зомби", "#c6ff00"], ["Репликант", "#ff4fa3"],
-  ["Дрон-наблюдатель", "#2196f3"], ["Мобильная вышка 5G", "#ff5722"], ["Летающая тарелка", "#00e5ff"],
+  ["Мобильная вышка 5G", "#ff5722"], ["Летающая тарелка", "#00e5ff"],
   ["Снежный человек", "#ffffff"], ["Полтергейст", "#80deea"], ["Самолёт с инверсионным следом", "#fff59d"]
 ];
 // Политическая метка: убрать эту строку перед подачей на модерацию ВК, если модератор отклонит.
 R_TYPES.push(["Иноагент", "#9e9e9e"]);
-R_TYPES.push(["Масон", "#e9b949"]);
 R_TYPES.push(["Чупакабра", "#ff8a65"], ["Иллюминат", "#ffee58"], ["Человек-мотылёк", "#90caf9"]);
 var R = { objs:[], sweep:0, last:0, raf:0, nextSpawn:0, listAt:0 };
 function rRadius(d, Rmax){ // нелинейная шкала: 0–50 м, 50–500 м, 500–1000 м

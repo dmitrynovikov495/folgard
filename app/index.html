@@ -365,6 +365,14 @@ h1{color:var(--ivory)}
 body.vk .btnp.vkonly,body.web .btnp.webonly{display:flex}
 @media (prefers-reduced-motion:reduce){.awp{animation:none}}
 @media (prefers-reduced-motion:reduce){.lamp,.fadek,.noise,.jit{animation:none}}
+.rtile{flex:1;padding:8px 10px;min-width:0}
+.rtile>div:last-child{font-family:var(--jura);font-weight:700;font-size:24px;color:var(--phos)}
+.rrow{display:flex;align-items:center;gap:12px;padding:12px 14px}
+.rrow .rbar{width:4px;align-self:stretch}
+.rrow .nm{font-family:var(--jura);font-weight:700;font-size:18px}
+.rrow .rst{font-size:14px}
+.rrow .dist{font-family:var(--jura);font-weight:700;font-size:22px;white-space:nowrap}
+.rban{text-align:center;font-size:15px;padding:10px}
 </style>
 </head>
 <body>
@@ -501,15 +509,18 @@ body.vk .btnp.vkonly,body.web .btnp.webonly{display:flex}
 
 <!-- ============ РЕПТИЛОИДНЫЙ РАДАР ============ -->
 <section class="screen" id="radar">
-  <button class="back" onclick="history.back()">‹ Назад</button>
-  <h1>Рептилоидный радар</h1>
-  <p class="muted">Обзор пространства вокруг вас в радиусе 1 км. Метки вспыхивают при прохождении луча.</p>
-  <div class="radarwrap"><canvas id="radarCv" width="880" height="880"></canvas></div>
-  <div class="rstat"><span>Объектов: <b id="rCount">0</b></span><span>Ближайший: <b id="rNear">—</b></span><span>Экран: <b id="rShield">—</b></span></div>
-  <div class="ralert" id="rAlert"><div class="st"><span class="dot r"></span>Объект в ближней зоне</div><p class="small" style="margin-top:6px">Защита не активна. Объект может приблизиться вплотную.</p><button class="btn center" style="margin-bottom:0" onclick="go('activate')">Активировать защиту</button></div>
-  <h2>Обнаруженные объекты</h2>
-  <ul class="contacts" id="rList"></ul>
-  <p class="small">При активной защите объекты не могут войти в зону до 50 м и отражаются экраном.</p>
+ <div class="nb">
+  <div class="hdr"><button class="br navback" aria-label="На главную" onclick="go('home')"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div style="flex:1"><div class="hdr-t" style="letter-spacing:2px">РЕПТИЛОИДНЫЙ РАДАР</div><div class="hdr-s">Р-сигнатуры · радиус 1 км</div></div></div>
+  <div style="display:flex;gap:8px">
+   <div class="br rtile"><div class="hdr-s">ОБЪЕКТОВ</div><div class="gl" id="rCount">0</div></div>
+   <div class="br rtile"><div class="hdr-s">БЛИЖАЙШИЙ</div><div id="rNear">—</div></div>
+   <div class="br rtile"><div class="hdr-s">КУПОЛ</div><div id="rShield">—</div></div>
+  </div>
+  <div class="scan" style="align-self:center;width:100%;max-width:340px;aspect-ratio:1"><canvas id="radarCv" width="680" height="680" role="img" aria-label="Радар" style="display:block;width:100%;height:100%"></canvas></div>
+  <div style="display:flex;flex-direction:column;gap:8px"><div id="rList" style="display:flex;flex-direction:column;gap:8px"></div><div id="rZone" style="padding:8px 14px;font-size:14px;color:#7fcf95"></div></div>
+  <div id="rBanner"></div>
+  <button class="br btn2" style="height:62px" onclick="go('home')">На главную</button>
+ </div>
 </section>
 
 <!-- ============ РЕЗУЛЬТАТ ПРОВЕРКИ ДРУГА ============ -->
@@ -749,7 +760,7 @@ body.vk .btnp.vkonly,body.web .btnp.webonly{display:flex}
     <p>QR-код защиты ведёт на сайт проверки, который тоже является шуткой.</p>
     <p>Геомагнитный индекс — открытые данные Центра прогнозирования космической погоды NOAA (США). Рекомендации к нему — шутка.</p>
     <p class="small"><a href="https://dmitrynovikov495.github.io/folgard/privacy.html" style="color:var(--cyan)">Политика конфиденциальности</a> · <a href="https://dmitrynovikov495.github.io/folgard/terms.html" style="color:var(--cyan)">Пользовательское соглашение</a></p>
-    <p class="small">Версия 2.1</p>
+    <p class="small">Версия 2.2</p>
   </div>
   <button class="btn dark center" onclick="resetAll()">Сбросить данные приложения</button>
 </section>
@@ -3747,10 +3758,11 @@ var R_TYPES = [
 R_TYPES.push(["Иноагент", "#9e9e9e"]);
 R_TYPES.push(["Чупакабра", "#ff8a65"], ["Иллюминат", "#ffee58"], ["Человек-мотылёк", "#90caf9"]);
 var R = { objs:[], sweep:0, last:0, raf:0, nextSpawn:0, listAt:0 };
-function rRadius(d, Rmax){ // нелинейная шкала: 0–50 м, 50–500 м, 500–1000 м
-  if(d<=50) return Rmax*0.25*d/50;
-  if(d<=500) return Rmax*(0.25+0.37*(d-50)/450);
-  return Rmax*(0.62+0.38*Math.min(d-500,520)/500);
+function rRadius(d, Rmax){ // шкала макета: до 50 м — 52 из 152, до 500 м — 106 из 152, 1 км — край
+  var k=Rmax/152;
+  if(d<=50) return k*52*d/50;
+  if(d<=500) return k*(52+54*(d-50)/450);
+  return k*(106+46*Math.min(d-500,520)/500);
 }
 function rSpawn(far){
   var t=R_TYPES[Math.floor(Math.random()*R_TYPES.length)];
@@ -3774,70 +3786,71 @@ function rStep(dt, now){
   if(R.objs.length===0) rSpawn(true);               // на экране всегда кто-то есть
   if(now>R.nextSpawn){ if(R.objs.length<2) rSpawn(false); R.nextSpawn=now+9000+Math.random()*12000; }
 }
+var R_STILL = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+function rCol(o){ return o.v<0 ? ["#ff5a4a","#ff6a55","#1e0d0a","#ffb3a6"] : ["#ffb43a","#ffc35c","#1a1406","#ffd08a"]; }
 function rDraw(cv, now){
-  var x=cv.getContext("2d"), W=cv.width, c=W/2, Rm=W/2-6;
-  x.clearRect(0,0,W,W);
-  var g=x.createRadialGradient(c,c,10,c,c,Rm); g.addColorStop(0,"#2fae5c"); g.addColorStop(1,"#14672f");
-  x.fillStyle=g; x.beginPath(); x.arc(c,c,Rm,0,Math.PI*2); x.fill();
-  // сетка
-  x.strokeStyle="rgba(0,0,0,.55)"; x.lineWidth=2;
-  [[50,"до 50 м"],[500,"50–500 м"],[1000,"500 м – 1 км"]].forEach(function(z){
-    var r=rRadius(z[0],Rm); x.beginPath(); x.arc(c,c,r,0,Math.PI*2); x.stroke();
-  });
-  x.lineWidth=1; x.strokeStyle="rgba(0,0,0,.35)";
-  for(var k=0;k<12;k++){ var an=k*Math.PI/6; x.beginPath(); x.moveTo(c,c); x.lineTo(c+Rm*Math.cos(an),c+Rm*Math.sin(an)); x.stroke(); }
-  x.fillStyle="rgba(0,0,0,.75)"; x.font="700 28px Roboto, Arial, sans-serif"; x.textAlign="center";
-  x.fillText("до 50 м", c, c-rRadius(50,Rm)/2+8);
-  x.fillText("50–500 м", c, c-(rRadius(50,Rm)+rRadius(500,Rm))/2+8);
-  x.fillText("500 м – 1 км", c, c-(rRadius(500,Rm)+Rm)/2+8);
-  // защитный купол
-  if(rShieldOn()){ x.strokeStyle="rgba(127,240,230,.9)"; x.lineWidth=4; x.setLineDash([10,8]); x.beginPath(); x.arc(c,c,rRadius(50,Rm),0,Math.PI*2); x.stroke(); x.setLineDash([]); }
-  // луч со шлейфом
-  var tail=Math.PI/3.2;
-  for(var i=0;i<24;i++){
-    var a0=R.sweep-tail*(i+1)/24, a1=R.sweep-tail*i/24;
-    x.fillStyle="rgba(255,214,0,"+(0.38*(1-i/24))+")";
-    x.beginPath(); x.moveTo(c,c); x.arc(c,c,Rm,a0,a1); x.closePath(); x.fill();
+  // Рисунок по доске «Ночной НИИ — Радар» в координатах 340×340, холст в 2 раза плотнее.
+  var x=cv.getContext("2d"); x.setTransform(2,0,0,2,0,0); x.clearRect(0,0,340,340);
+  var c=170, Rm=152, P2=Math.PI*2;
+  x.strokeStyle="#3d4a3c"; x.lineWidth=1; x.beginPath(); x.arc(c,c,168,0,P2); x.stroke();
+  x.save(); x.globalAlpha=.7; x.strokeStyle="#b8a874"; x.lineWidth=10; x.setLineDash([1.5,6.88]); x.beginPath(); x.arc(c,c,160,0,P2); x.stroke(); x.restore();
+  var g=x.createRadialGradient(c,c,0,c,c,Rm); g.addColorStop(0,"#123020"); g.addColorStop(1,"#06100a");
+  x.fillStyle=g; x.strokeStyle="#2f6a42"; x.lineWidth=1.5; x.beginPath(); x.arc(c,c,Rm,0,P2); x.fill(); x.stroke();
+  x.setLineDash([3,5]); x.lineWidth=1.2; x.beginPath(); x.arc(c,c,106,0,P2); x.stroke(); x.setLineDash([]);
+  if(rShieldOn()){
+    x.save(); x.fillStyle="rgba(109,255,149,.08)"; x.strokeStyle="#9effb8"; x.lineWidth=2; x.setLineDash([8,4]); x.shadowColor="#4dff7a"; x.shadowBlur=6;
+    x.beginPath(); x.arc(c,c,52,0,P2); x.fill(); x.stroke(); x.restore();
+  } else {
+    x.save(); x.strokeStyle="#ff5a4a"; x.globalAlpha=.6; x.lineWidth=1.5; x.setLineDash([4,6]); x.beginPath(); x.arc(c,c,52,0,P2); x.stroke(); x.restore();
   }
-  x.strokeStyle="#ffd600"; x.lineWidth=4; x.beginPath(); x.moveTo(c,c); x.lineTo(c+Rm*Math.cos(R.sweep),c+Rm*Math.sin(R.sweep)); x.stroke();
+  x.strokeStyle="#1f4a2c"; x.lineWidth=1; x.beginPath(); x.moveTo(c,18); x.lineTo(c,322); x.moveTo(18,c); x.lineTo(322,c); x.stroke();
+  // луч: сектор 40°, прозрачный в начале и ярче к переднему краю
+  var a1=R.sweep, a0=a1-0.7;
+  for(var i=0;i<14;i++){ var b0=a0+(a1-a0)*i/14, b1=a0+(a1-a0)*(i+1)/14;
+    x.fillStyle="rgba(109,255,149,"+(0.4*(i+1)/14)+")"; x.beginPath(); x.moveTo(c,c); x.arc(c,c,Rm,b0,b1); x.closePath(); x.fill(); }
+  x.fillStyle="#7fcf95"; x.font="14px 'IBM Plex Mono', monospace"; x.textAlign="left";
+  x.fillText("50 м",176,135); x.fillText("500 м",176,80); x.fillText("1 км",176,34);
   // объекты
   R.objs.forEach(function(o){
-    var b=Math.max(0.35, 1-(now-o.lit)/3200);
-    var r=rRadius(o.d,Rm), px=c+r*Math.cos(o.a), py=c+r*Math.sin(o.a);
-    var halo=x.createRadialGradient(px,py,0,px,py,34);
-    halo.addColorStop(0, o.color); halo.addColorStop(1, "rgba(0,0,0,0)");
-    x.globalAlpha=b; x.fillStyle=halo; x.beginPath(); x.arc(px,py,34,0,Math.PI*2); x.fill();
-    for(var q=0;q<3;q++){ var ph=((now/1400)+q/3)%1; x.globalAlpha=b*(1-ph)*0.9; x.strokeStyle=o.color==="#111111"?"#ffffff":o.color; x.lineWidth=3; x.beginPath(); x.arc(px,py,14+ph*46,0,Math.PI*2); x.stroke(); }
-    x.globalAlpha=b;
-    x.fillStyle=o.color; x.strokeStyle= o.color==="#111111" ? "#ffffff" : "rgba(0,0,0,.6)"; x.lineWidth=3;
-    x.beginPath(); x.arc(px,py,15,0,Math.PI*2); x.fill(); x.stroke();
-    if(now-o.bounced<1500){ x.strokeStyle="#7ff0e6"; x.lineWidth=3; x.beginPath(); x.arc(px,py,20+(now-o.bounced)/40,0,Math.PI*2); x.stroke(); }
-    x.fillStyle="rgba(0,0,0,.9)"; x.font="800 30px Roboto, Arial, sans-serif"; x.textAlign= px>c ? "right" : "left";
-    x.fillText(o.name, px+(px>c?-22:22), py-20);
+    var col=rCol(o), r=rRadius(o.d,Rm), px=c+r*Math.cos(o.a), py=c+r*Math.sin(o.a);
+    if(!R_STILL) for(var q=0;q<2;q++){ var ph=((now/1800)+q/2)%1; x.globalAlpha=1-ph; x.strokeStyle=col[0]; x.lineWidth=2; x.beginPath(); x.arc(px,py,11*(0.4+2.2*ph),0,P2); x.stroke(); }
     x.globalAlpha=1;
+    if(now-o.bounced<1500){ x.strokeStyle="#9effb8"; x.lineWidth=2; x.beginPath(); x.arc(px,py,12+(now-o.bounced)/50,0,P2); x.stroke(); }
+    x.fillStyle=col[1]; x.beginPath(); x.arc(px,py,5.5,0,P2); x.fill();
+    // подпись: выноска наружу и плашка
+    var right=px>=c, up=py<c, t=o.name.toUpperCase();
+    x.font="600 14px 'IBM Plex Mono', monospace"; var tw=x.measureText(t).width+16;
+    var ly=py+(up?-20:26), ex=right?px+20:px-20;
+    var bx=right?Math.min(ex,336-tw):Math.max(ex-tw,4), by=up?ly-24:ly;
+    x.strokeStyle=col[0]; x.lineWidth=1.5; x.beginPath(); x.moveTo(px+(right?6:-6),py+(up?-6:6)); x.lineTo(ex,ly); x.lineTo(right?bx+tw:bx,ly); x.stroke();
+    x.fillStyle=col[2]; x.fillRect(bx,by,tw,24); x.strokeRect(bx,by,tw,24);
+    x.fillStyle=col[3]; x.textAlign="center"; x.fillText(t,bx+tw/2,by+17);
   });
-  // центр — вы
-  x.fillStyle="#ffffff"; x.beginPath(); x.arc(c,c,8,0,Math.PI*2); x.fill();
-  x.fillStyle="rgba(0,0,0,.85)"; x.font="700 18px Roboto, Arial, sans-serif"; x.textAlign="center"; x.fillText("ВЫ", c, c+30);
 }
 function rList(now){
-  var shield=rShieldOn(), near=null;
-  var arr=R.objs.slice().sort(function(a,b){ return a.d-b.d; });
-  if(arr.length) near=arr[0];
+  var shield=rShieldOn();
+  var arr=R.objs.slice().sort(function(a,b){ return a.d-b.d; }), near=arr[0];
   document.getElementById("rCount").textContent=arr.length;
-  document.getElementById("rNear").textContent= near ? Math.round(near.d)+" м" : "—";
-  var sh=document.getElementById("rShield"); sh.textContent= shield ? "активен" : "нет"; sh.style.color= shield ? "var(--green)" : "var(--red)";
-  document.getElementById("rAlert").classList.toggle("on", !shield && near && near.d<50);
-  document.getElementById("rList").innerHTML = arr.slice(0,6).map(function(o){
-    var st = (now-o.bounced<3000) ? "отражён экраном" : (o.v<0 ? "приближается" : "удаляется");
-    return '<li><i style="color:'+o.color+';background:'+o.color+'"></i><span>'+o.name+'</span><b>'+Math.round(o.d)+' м</b><em>'+st+'</em></li>';
+  var ne=document.getElementById("rNear"); ne.textContent= near ? Math.round(near.d)+" м" : "—"; ne.style.color= near ? rCol(near)[1].replace("#ff6a55","#ff7a66") : "";
+  var sh=document.getElementById("rShield"); sh.textContent= shield ? "ВКЛ" : "ВЫКЛ"; sh.style.color= shield ? "" : "#ff7a66"; sh.className= shield ? "gl" : "";
+  document.getElementById("rList").innerHTML = arr.slice(0,3).map(function(o){
+    var app=o.v<0, bounced=now-o.bounced<3000;
+    var st = bounced ? "▼ отражён куполом" : app ? "▲ приближается"+(shield && o.d<120 ? " · будет отражён куполом" : "") : "▼ удаляется";
+    var c = app ? ["#ff5a4a","#ffd2ca","#ff9a88","#ff7a66"] : ["#ffb43a","#ffe0a8","#ffc35c","#ffc35c"];
+    return '<div class="br rrow"><div class="rbar" style="background:'+c[0]+(app?';box-shadow:0 0 8px '+c[0]:'')+'"></div><div style="flex:1;min-width:0"><div class="nm" style="color:'+c[1]+'">'+o.name+'</div><div class="rst" style="color:'+c[2]+'">'+st+'</div></div><div class="dist" style="color:'+c[3]+'">'+Math.round(o.d)+' м</div></div>';
   }).join("");
+  var free=[["50–500 м",50,500],["500 м – 1 км",500,1000]].filter(function(z){ return !arr.some(function(o){ return o.d>=z[1]&&o.d<z[2]; }); }).map(function(z){ return z[0]; });
+  document.getElementById("rZone").textContent = free.length ? (free.length>1?"Зоны ":"Зона ")+free.join(" и ")+": чисто" : "";
+  var bn=document.getElementById("rBanner");
+  var key=shield?"on":"off"; if(bn.getAttribute("data-k")!==key){ bn.setAttribute("data-k",key);
+    bn.innerHTML = shield ? '<div class="gl rban" style="border:1px solid #2f6a42">КУПОЛ 50 м АКТИВЕН · ОБЪЕКТЫ ОТРАЖАЮТСЯ</div>'
+      : '<div class="rban" style="border:1px solid #ff5a4a;color:#ff9a88;margin-bottom:10px">КУПОЛ НЕ АКТИВЕН · ОБЪЕКТЫ МОГУТ ПОДОЙТИ ВПЛОТНУЮ</div><button class="btnp" onclick="go(\'fork\')">Активировать защиту</button>'; }
 }
 function rLoop(now){
   var cv=document.getElementById("radarCv");
   if(!cv || !document.getElementById("radar").classList.contains("on")){ R.raf=0; return; }
   var dt=Math.min(0.1,(now-(R.last||now))/1000); R.last=now;
-  var prev=R.sweep; R.sweep=(R.sweep+dt*Math.PI*2/3.2)%(Math.PI*2);
+  var prev=R.sweep; if(!R_STILL) R.sweep=(R.sweep+dt*Math.PI*2/3.6)%(Math.PI*2); else R.sweep=-0.9;
   R.objs.forEach(function(o){                       // вспышка, когда луч проходит объект
     var a=((o.a%(Math.PI*2))+Math.PI*2)%(Math.PI*2);
     var passed = prev<=R.sweep ? (a>prev&&a<=R.sweep) : (a>prev||a<=R.sweep);

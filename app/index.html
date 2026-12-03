@@ -293,16 +293,16 @@ body.vk .notvk{display:none}
   <div class="brand">
     <svg width="96" height="96" viewBox="0 0 512 512" aria-hidden="true"><use href="#emblem"/></svg>
     <div class="logo">ФОЛЬГАРД</div><div class="logobar"></div>
-    <div class="tagline">Персональное экранирование от ЭМИ и&nbsp;несанкционированного считывания</div>
+    <div class="tagline">Защита и контроль</div>
   </div>
 
   <div id="homeStatus"></div>
   <div id="storm"></div>
 
   <button class="btn dark" onclick="go('guide')"><span class="num">ШАГ 1</span><br>Изготовление экрана<span class="sub">Инструкция, 5 минут · можно без фольги</span><span class="arr">›</span></button>
-  <button class="btn dark" onclick="go('verify')"><span class="num">ШАГ 2</span><br>Фотофиксация и проверка<span class="sub">Селфи с виртуальным экраном — фольга не обязательна</span><span class="arr">›</span></button>
+  <button class="btn dark" onclick="go('verify')"><span class="num">ШАГ 2</span><br>Фотофиксация и проверка<span class="sub">В экране из фольги — +30% к защите. Без него — торсионное поле</span><span class="arr">›</span></button>
   <button class="btn" onclick="go('activate')"><span class="num" style="color:#04201d">ШАГ 3</span><br>Активация защиты<span class="arr">›</span></button>
-  <button class="btn amber" onclick="go('premium')">Расширенная защита<span class="sub" id="premSub">Экран-365 — бесплатно для всех</span><span class="arr">›</span></button>
+  <button class="btn amber" onclick="go('premium')">Расширенная защита<span class="sub" id="premSub">Подписка: 100 ₽ на полгода, 200 ₽ на год</span><span class="arr">›</span></button>
 
   <button class="btn dark" onclick="go('radar')">Рептилоидный радар<span class="sub">Кто рядом с вами прямо сейчас</span><span class="arr">›</span></button>
   <button class="btn dark" onclick="go('qr')">QR-код защиты<span class="sub">Предъявляется по требованию</span><span class="arr">›</span></button>
@@ -377,6 +377,23 @@ body.vk .notvk{display:none}
   <p class="small" id="qrMsg" style="text-align:center"></p>
 </section>
 
+<!-- ============ В РАЗРАБОТКЕ ============ -->
+<section class="screen" id="construction">
+  <button class="back" onclick="history.back()">‹ Назад</button>
+  <div style="text-align:center;margin:18px 0 6px">
+    <svg width="120" height="104" viewBox="0 0 120 104" aria-hidden="true"><polygon points="60,4 116,100 4,100" fill="#f2b33d" stroke="#151e26" stroke-width="4" stroke-linejoin="round"/><rect x="54" y="34" width="12" height="38" rx="5" fill="#151e26"/><circle cx="60" cy="84" r="7" fill="#151e26"/></svg>
+  </div>
+  <h1 style="text-align:center">Платёжный модуль в разработке</h1>
+  <div class="card">
+    <p>Платёжный шлюз проходит обязательную сертификацию экранирования. Подписка станет доступна после завершения испытаний.</p>
+    <div class="kv"><span>Этап испытаний</span><b>3 из 7</b></div>
+    <div class="kv"><span>Плановый срок</span><b>не разглашается</b></div>
+    <div class="kv"><span>Причина задержки</span><b>Р-сигнатуры в канале</b></div>
+  </div>
+  <p class="muted">Пока базовая защита на 24 часа работает бесплатно. Активируйте её заново, когда сеанс закончится.</p>
+  <button class="btn center" onclick="go('home')">На главную</button>
+</section>
+
 <!-- ============ РЕПТИЛОИДНЫЙ РАДАР ============ -->
 <section class="screen" id="radar">
   <button class="back" onclick="history.back()">‹ Назад</button>
@@ -443,6 +460,13 @@ body.vk .notvk{display:none}
 <!-- ============ ФОТОФИКСАЦИЯ ============ -->
 <section class="screen" id="verify">
   <button class="back" onclick="stopCam();history.back()">‹ Назад</button>
+  <div id="vChoice">
+    <h1>Экран из фольги надет на вас?</h1>
+    <p class="muted">Физический экран усиливает защиту на 30%. Без него приложение нанесёт виртуальный экран и включит торсионное поле «Купол» — этого тоже достаточно.</p>
+    <button class="btn center" onclick="chooseMode('real')">Да, экран на мне<span class="sub">Селфи в экране · защита 100%</span></button>
+    <button class="btn dark center" onclick="chooseMode('virtual')">Нет, экрана нет<span class="sub">Виртуальный экран + торсионное поле · защита 70%</span></button>
+  </div>
+  <div id="vCam" style="display:none">
   <div class="progress-steps"><i id="ps1"></i><i id="ps2"></i></div>
   <h1 id="vTitle">Фотофиксация экрана</h1>
   <p class="muted" id="vText">Если у вас есть экран из фольги — положите его на стол и поместите в рамку. Нет экрана — не страшно: виртуального экрана достаточно.</p>
@@ -454,13 +478,14 @@ body.vk .notvk{display:none}
     <div class="camhint" id="camHint">Экран должен целиком попадать в рамку</div>
     <div class="camerr" id="camErr" style="display:none"></div>
   </div>
-  <button class="btn dark center" id="virtBtn" onclick="useVirtual()">У меня нет шапки — использовать виртуальный экран</button>
+  <button class="btn dark center" id="virtBtn" style="display:none" onclick="useVirtual()">У меня нет шапки — использовать виртуальный экран</button>
   <button class="btn dark center" id="hatBtn" style="display:none" onclick="pickHat()">Другая модель экрана</button>
   <button class="btn center" id="shotBtn" onclick="takeShot()">Сделать снимок</button>
   <button class="btn center" id="retryBtn" style="display:none" onclick="setStage(vStage)">Запросить доступ к камере снова</button>
   <button class="btn dark center" id="photoBtn" style="display:none" onclick="document.getElementById('photoIn').click()">Сделать снимок камерой телефона</button>
   <input type="file" id="photoIn" accept="image/*" style="display:none" onchange="photoPicked(this)">
   <button class="btn dark center" id="skipBtn" style="display:none" onclick="skipVerify()">Продолжить без фотофиксации</button>
+  </div>
   <p class="small" style="text-align:center">Снимки обрабатываются на устройстве и никуда не передаются.</p>
 </section>
 
@@ -468,11 +493,9 @@ body.vk .notvk{display:none}
 <section class="screen" id="activate">
   <button class="back" onclick="history.back()">‹ Назад</button>
   <h1>Активация защиты</h1>
-  <p class="muted">Подтвердите готовность. Активация без надетого экрана не даёт эффекта.</p>
-  <label class="check"><input type="checkbox" class="pre"> Экран надет — из фольги или виртуальный</label>
-  <label class="check"><input type="checkbox" class="pre"> Височные зоны закрыты</label>
-  <label class="check"><input type="checkbox" class="pre"> Телефон находится не ближе 30 см от головы</label>
-  <button class="bigbtn" id="bigbtn" disabled onclick="runActivation()">Активировать антирептилоидную и&nbsp;5G&nbsp;защиту</button>
+  <p class="muted" id="actText">Подтвердите готовность.</p>
+  <div id="actChecks"></div>
+  <button class="bigbtn" id="bigbtn" disabled onclick="runActivation()">Активировать защиту</button>
   <p class="small" id="noVerify" style="text-align:center;display:none">Фотофиксация не пройдена. Рекомендуем пройти её перед активацией.</p>
 </section>
 
@@ -499,7 +522,8 @@ body.vk .notvk{display:none}
     <div class="kv"><span>Сигнал 5G (3,5 ГГц)</span><b style="color:var(--green)">ЭКРАНИРОВАН</b></div>
     <div class="kv"><span>Считывание когнитивной активности</span><b style="color:var(--green)">НЕ ЗАФИКСИРОВАНО</b></div>
     <div class="kv"><span>Р-сигнатуры (нечеловеческие)</span><b style="color:var(--green)">0 ОБНАРУЖЕНО</b></div>
-    <div class="kv"><span>Коэффициент экранирования</span><b>0,97</b></div>
+    <div class="kv"><span>Торсионное поле «Купол»</span><b style="color:var(--green)">АКТИВНО</b></div>
+    <div class="kv"><span>Уровень защиты</span><b id="succLevel">—</b></div>
   </div>
   <div class="card">
     <p>Экранирование активировано. Внешнее воздействие на голову снижено до фоновых значений. Попытки удалённого считывания мыслей, в том числе с использованием нечеловеческих технологий, в текущем сеансе блокируются.</p>
@@ -562,11 +586,12 @@ body.vk .notvk{display:none}
   </ul>
 
   <div id="planBlock">
-    <div class="free60">
-      <div class="st"><span class="dot g"></span>Экран-365 — бесплатно</div>
-      <p style="margin-top:8px">Расширенная защита на 365 дней предоставляется бесплатно всем пользователям.</p>
-    </div>
-    <button class="btn center" id="yearBtn" onclick="activateYear()">Подключить на 365 дней</button>
+    <h2>Подписка</h2>
+    <div class="plan" data-plan="0" onclick="pickPlan(0)"><div><b>Полгода</b><div class="muted">182 дня непрерывной защиты</div></div><div class="price">100 ₽</div></div>
+    <div class="plan" data-plan="1" onclick="pickPlan(1)"><span class="badge">Выгоднее</span><div><b>Год</b><div class="muted">365 дней непрерывной защиты</div></div><div class="price">200 ₽</div></div>
+    <button class="btn center" onclick="go('construction')">Оформить подписку</button>
+    <p class="small">Базовая защита на 24 часа остаётся бесплатной.</p>
+    <span id="yearBtn" style="display:none"></span>
   </div>
   <div class="trust"></div>
 
@@ -636,7 +661,7 @@ body.vk .notvk{display:none}
     <p>QR-код защиты ведёт на сайт проверки, который тоже является шуткой.</p>
     <p>Геомагнитный индекс — открытые данные Центра прогнозирования космической погоды NOAA (США). Рекомендации к нему — шутка.</p>
     <p class="small"><a href="https://dmitrynovikov495.github.io/folgard/privacy.html" style="color:var(--cyan)">Политика конфиденциальности</a> · <a href="https://dmitrynovikov495.github.io/folgard/terms.html" style="color:var(--cyan)">Пользовательское соглашение</a></p>
-    <p class="small">Версия 1.16</p>
+    <p class="small">Версия 1.17</p>
   </div>
   <button class="btn dark center" onclick="resetAll()">Сбросить данные приложения</button>
 </section>
@@ -3016,7 +3041,7 @@ function show(id){
   if(el.id==="pay") fillPay();
   if(el.id==="premium") fillPremium();
   if(el.id==="verify") startVerify();
-  if(el.id==="activate") document.getElementById("noVerify").style.display = store("fg_face") ? "none" : "block";
+  if(el.id==="activate"){ fillActivate(); document.getElementById("noVerify").style.display = store("fg_face") ? "none" : "block"; }
   if(el.id==="success") fillProto();
   if(el.id==="qr") fillQr();
   if(el.id==="radar") startRadar();
@@ -3056,7 +3081,7 @@ function tick(){
       '<div class="kv"><span>Внешний ЭМ-фон (расчётный)</span><b style="color:var(--red)">'+threat()+'</b></div></div>';
   }
   ["succTimer","paidTimer"].forEach(function(id){ var e=document.getElementById(id); if(e) e.innerHTML=fmt(left); });
-  var ps=document.getElementById("premSub"); if(ps) ps.textContent = isFree() ? "Для вас — бесплатно и бессрочно" : "Экран-365 — бесплатно для всех";
+  var ps=document.getElementById("premSub"); if(ps) ps.textContent = isFree() ? "Для вас — бесплатно и бессрочно" : "Подписка: 100 ₽ на полгода, 200 ₽ на год";
 }
 setInterval(tick, 1000);
 
@@ -3078,24 +3103,35 @@ function runSteps(title, steps, done){
 var stream=null, vStage=1;
 function stopCam(){ if(stream){ stream.getTracks().forEach(function(t){ t.stop(); }); stream=null; } }
 function setStage(n){
+  // 1 — селфи в настоящем экране (без наложения), 2 — селфи с виртуальным экраном (случайная модель)
   vStage=n;
-  document.getElementById("ps1").className="on"; document.getElementById("ps2").className = n===2 ? "on" : "";
-  var box=document.getElementById("camBox"), mask=document.getElementById("camMask");
+  document.getElementById("vChoice").style.display="none"; document.getElementById("vCam").style.display="block";
+  document.getElementById("ps1").className="on"; document.getElementById("ps2").className="on";
+  var box=document.getElementById("camBox"), mask=document.getElementById("camMask"), g=document.getElementById("hguide");
+  mask.className="oval"; box.classList.add("mirror"); g.className="hguide g2";
   if(n===1){
-    document.getElementById("vTitle").textContent="Фотофиксация экрана";
-    document.getElementById("vText").textContent="Если у вас есть экран из фольги — положите его на стол и поместите в рамку. Нет экрана — не страшно: виртуального экрана достаточно.";
-    document.getElementById("camHint").textContent="Совместите экран с контуром в рамке";
-    mask.className="frame"; box.classList.remove("mirror"); document.getElementById("hguide").className="hguide g1"; document.getElementById("hguide").innerHTML=HG_DASH; document.getElementById("hatBtn").style.display="none"; document.getElementById("virtBtn").style.display="block";
-  } else {
     document.getElementById("vTitle").textContent="Селфи в экране";
-    document.getElementById("vText").textContent="Физическая шапка не обязательна: приложение само нанесёт на вас виртуальный экран — его защиты достаточно. Лицо — в овале. Сохраняйте серьёзное выражение лица: улыбка искажает контур.";
+    document.getElementById("vText").textContent="Совместите свой экран с пунктирным контуром, лицо — в овале. Сохраняйте серьёзное выражение лица: улыбка искажает контур.";
     document.getElementById("camHint").textContent="Экран — по контуру · лицо — в овале · без улыбки";
-    mask.className="oval"; box.classList.add("mirror"); document.getElementById("hguide").className="hguide g2"; pickHat(); document.getElementById("hatBtn").style.display="block"; document.getElementById("virtBtn").style.display="none";
+    g.innerHTML=HG_DASH; document.getElementById("hatBtn").style.display="none";
+  } else {
+    document.getElementById("vTitle").textContent="Нанесение виртуального экрана";
+    document.getElementById("vText").textContent="Приложение подберёт модель экрана и нанесёт её на голову. Лицо — в овале. Сохраняйте серьёзное выражение лица.";
+    pickHat(); document.getElementById("hatBtn").style.display="block";
   }
   document.getElementById("shotBtn").disabled=false;
-  openCam(n===1 ? "environment" : "user");
+  openCam("user");
 }
-function startVerify(){ setStage(1); }
+function chooseMode(m){
+  store("fg_mode", m);
+  if(m==="real"){ setStage(1); }
+  else { runSteps("Подготовка виртуального экрана", [["Физический экран","не требуется"],["Генерация экрана","выполнена"],["Торсионное поле «Купол»","готово к запуску"]], function(){ setStage(2); }); }
+}
+function startVerify(){
+  stopCam(); vStage=0;
+  document.getElementById("vChoice").style.display="block"; document.getElementById("vCam").style.display="none";
+}
+
 function openCam(facing){
   stopCam();
   var err=document.getElementById("camErr"), v=document.getElementById("video");
@@ -3202,36 +3238,50 @@ function photoPicked(inp){
   r.readAsDataURL(f);
 }
 function afterShot(img){
-  {
-    if(vStage===1){
-      if(img) store("fg_hat", img); store("fg_virtual","0");
-      runSteps("Анализ экрана", [["Контур экрана","обнаружен"],["Материал","алюминий"],["Разрывы","не выявлены"],["Площадь покрытия","достаточная"]], function(){ setStage(2); });
-    } else {
-      if(img) store("fg_face", img); store("fg_model", HATS[HAT_I].n);
-      runSteps("Проверка пользователя", [["Лицо в контуре","да"],["Модель экрана",HATS[HAT_I].n.toLowerCase()],["Нанесение виртуального экрана","выполнено"],["Экран на голове","подтверждён"],["Цифровое усиление контура экрана","применено"],["Височные зоны","закрыты"],["Выражение лица","серьёзное"],["Признаки подмены","нет"]], function(){ go("activate"); });
-    }
+  if(img) store("fg_face", img);
+  store("fg_hat", null);
+  if(vStage===1){
+    store("fg_virtual","0"); store("fg_model","Физический экран из фольги");
+    runSteps("Проверка пользователя", [["Лицо в контуре","да"],["Физический экран","обнаружен"],["Материал","алюминий"],["Бонус физического экрана","+30%"],["Выражение лица","серьёзное"],["Признаки подмены","нет"]], function(){ go("activate"); });
+  } else {
+    store("fg_virtual","1"); store("fg_model", HATS[HAT_I].n);
+    runSteps("Проверка пользователя", [["Лицо в контуре","да"],["Модель экрана",HATS[HAT_I].n.toLowerCase()],["Нанесение виртуального экрана","выполнено"],["Выражение лица","серьёзное"],["Признаки подмены","нет"]], function(){ go("activate"); });
   }
 }
 function useVirtual(){
   stopCam(); store("fg_hat", null); store("fg_virtual","1");
   runSteps("Виртуальный экран", [["Физический экран","не требуется"],["Генерация экрана","выполнена"],["Плотность покрытия","100%"],["Эквивалент фольги","2 слоя, 14 мкм"]], function(){ setStage(2); });
 }
-function skipVerify(){ stopCam(); if(vStage===1){ setStage(2); } else { go("activate"); } }
+function skipVerify(){ stopCam(); if(!store("fg_mode")) store("fg_mode","virtual"); go("activate"); }
 
 // ---------- активация ----------
-document.querySelectorAll(".pre").forEach(function(c){ c.addEventListener("change", function(){
-  document.getElementById("bigbtn").disabled = !Array.prototype.every.call(document.querySelectorAll(".pre"), function(x){ return x.checked; });
-});});
+function actMode(){ return store("fg_mode")==="real" ? "real" : "virtual"; }
+function fillActivate(){
+  var real = actMode()==="real";
+  var checks = real
+    ? ["Экран из фольги надет и плотно прилегает","Височные зоны закрыты","Телефон не ближе 30 см от головы"]
+    : ["Голова неподвижна, взгляд прямо","Рядом нет металлических предметов крупнее ложки","Телефон не ближе 30 см от головы"];
+  document.getElementById("actText").textContent = real
+    ? "Физический экран обнаружен. Поверх него будет включено вспомогательное торсионное поле «Купол»."
+    : "Экрана из фольги нет. Защиту обеспечат виртуальный экран и торсионное поле «Купол».";
+  document.getElementById("actChecks").innerHTML = checks.map(function(t){ return '<label class="check"><input type="checkbox" class="pre"> '+t+'</label>'; }).join("");
+  var bb=document.getElementById("bigbtn"); bb.disabled=true;
+  bb.innerHTML = real ? "Активировать экран и&nbsp;торсионное поле" : "Активировать торсионное поле «Купол»";
+}
+document.addEventListener("change", function(e){
+  if(e.target && e.target.classList && e.target.classList.contains("pre")){
+    document.getElementById("bigbtn").disabled = !Array.prototype.every.call(document.querySelectorAll(".pre"), function(x){ return x.checked; });
+  }
+});
 function runActivation(){
-  runSteps("Активация защиты", [
-    ["Калибровка экрана"],["Сканирование эфира","5G обнаружен"],["Подавление 3,5 ГГц"],
-    ["Изоляция когнитивного канала"],["Поиск Р-сигнатур","0"],["Контроль целостности"]
-  ], function(){
+  var real = actMode()==="real";
+  var steps = real
+    ? [["Калибровка физического экрана"],["Сканирование эфира","5G обнаружен"],["Подавление 3,5 ГГц"],["Торсионное поле «Купол»","наложено поверх экрана"],["Изоляция когнитивного канала"],["Поиск Р-сигнатур","0"]]
+    : [["Нанесение виртуального экрана"],["Сканирование эфира","5G обнаружен"],["Раскрутка торсионного поля","3000 об/с"],["Торсионное поле «Купол»","стабильно"],["Изоляция когнитивного канала"],["Поиск Р-сигнатур","0"]];
+  runSteps(real ? "Активация экрана и поля" : "Активация торсионного поля", steps, function(){
     if(!unlimited()){ var end=Date.now()+DAY; if(expiry()>end) end=expiry(); setExpiry(end); }
     store("fg_proto", String(Math.floor(100000+Math.random()*900000)));
     store("fg_act", String(Date.now()));
-    document.querySelectorAll(".pre").forEach(function(c){ c.checked=false; });
-    document.getElementById("bigbtn").disabled=true;
     go("success");
   });
 }
@@ -3239,11 +3289,12 @@ function fillProto(){
   document.getElementById("protoNo").textContent="ПРОТОКОЛ АКТИВАЦИИ № "+(store("fg_proto")||"—");
   var f=store("fg_face"), h=store("fg_hat");
   document.getElementById("protoFace").innerHTML = f ? '<img src="'+f+'">' : '';
-  document.getElementById("protoHat").innerHTML = h ? '<img src="'+h+'">' : '';
+  document.getElementById("protoHat").style.display="none";
+  var lv=document.getElementById("succLevel"); if(lv) lv.textContent = store("fg_mode")==="real" ? "100% (+30% за экран)" : "70%";
   var t=new Date(parseInt(store("fg_act")||Date.now(),10));
   document.getElementById("protoData").innerHTML =
     dateStr(t)+" "+String(t.getHours()).padStart(2,"0")+":"+String(t.getMinutes()).padStart(2,"0")+"<br>"+
-    "Фотофиксация: "+(f&&(h||store("fg_virtual")==="1")?"пройдена":"нет")+"<br>Экран: "+(store("fg_model")||"Al, 2 слоя")+(store("fg_virtual")==="1"?" (виртуальный)":"")+"<br>Статус: <span style='color:var(--green)'>активна</span>";
+    "Фотофиксация: "+(f?"пройдена":"нет")+"<br>Экран: "+(store("fg_model")||"виртуальный")+(store("fg_virtual")==="1"?" (виртуальный)":"")+"<br>Поле: «Купол»<br>Статус: <span style='color:var(--green)'>активна</span>";
 }
 
 // ---------- расширенная защита ----------
@@ -3254,7 +3305,8 @@ function fillPremium(){
   document.getElementById("freeBlock").style.display = isFree() ? "block" : "none";
   var fb=document.getElementById("freeBtn");
   if(unlimited()){ fb.textContent="Бессрочная защита уже подключена"; fb.disabled=true; } else { fb.textContent="Подключить бесплатно"; fb.disabled=false; }
-  var yb=document.getElementById("yearBtn");
+  pickPlan(typeof plan==="number"&&plan<2?plan:1);
+  var yb=document.getElementById("yearBtn"); if(!yb.tagName||yb.tagName==="SPAN"){ return; }
   if(store("fg_year")&&expiry()>Date.now()){ yb.textContent="Экран-365 подключён до "+dateStr(expiry()); yb.disabled=true; } else { yb.textContent="Подключить на 365 дней"; yb.disabled=false; }
 }
 function activateYear(){
@@ -3375,7 +3427,9 @@ function buildSplash(){
     '</svg>';
   s.innerHTML = svg +
     '<div class="skip">Пропустить ›</div>'+
-    '<div class="stitle"><svg width="76" height="76" viewBox="0 0 512 512"><use href="#emblem"/></svg><div class="logo" style="font-size:34px">ФОЛЬГАРД</div><div class="logobar"></div></div>'+
+    '<div class="stitle"><svg width="76" height="76" viewBox="0 0 512 512"><use href="#emblem"/></svg><div class="logo" style="font-size:34px">ФОЛЬГАРД</div><div class="logobar"></div>'+
+    '<div style="font-weight:800;letter-spacing:4px;font-size:15px;color:#e6e9ee">ЗАЩИТА И КОНТРОЛЬ</div>'+
+    '<div style="font-size:13px;color:#93a4b1;margin:8px 28px 0;line-height:1.4">Экранирует голову от 5G и удалённого считывания мыслей.<br>Показывает, кто находится рядом с вами.</div></div>'+
     '<div class="sbottom"><div id="sthreat">Сканирование эфира…</div><div class="bar"><i id="sbar"></i></div></div>';
   var names=["вышка 5G","вышка 5G","спутник","чип","дрон","рептилоид","рептилоид","рептилоид","инверсионный след"], n=0;
   var iv=setInterval(function(){
@@ -3605,7 +3659,7 @@ function rStep(dt, now){
   });
   R.objs=R.objs.filter(function(o){ return !o.dead; });
   if(R.objs.length===0) rSpawn(true);               // на экране всегда кто-то есть
-  if(now>R.nextSpawn){ if(R.objs.length<6) rSpawn(false); R.nextSpawn=now+4000+Math.random()*9000; }
+  if(now>R.nextSpawn){ if(R.objs.length<2) rSpawn(false); R.nextSpawn=now+9000+Math.random()*12000; }
 }
 function rDraw(cv, now){
   var x=cv.getContext("2d"), W=cv.width, c=W/2, Rm=W/2-6;
@@ -3635,16 +3689,18 @@ function rDraw(cv, now){
   x.strokeStyle="#ffd600"; x.lineWidth=4; x.beginPath(); x.moveTo(c,c); x.lineTo(c+Rm*Math.cos(R.sweep),c+Rm*Math.sin(R.sweep)); x.stroke();
   // объекты
   R.objs.forEach(function(o){
-    var b=Math.max(0, 1-(now-o.lit)/2600); if(b<=0.02) return;
+    var b=Math.max(0.35, 1-(now-o.lit)/3200);
     var r=rRadius(o.d,Rm), px=c+r*Math.cos(o.a), py=c+r*Math.sin(o.a);
     var halo=x.createRadialGradient(px,py,0,px,py,34);
     halo.addColorStop(0, o.color); halo.addColorStop(1, "rgba(0,0,0,0)");
     x.globalAlpha=b; x.fillStyle=halo; x.beginPath(); x.arc(px,py,34,0,Math.PI*2); x.fill();
-    x.fillStyle=o.color; x.strokeStyle= o.color==="#111111" ? "#ffffff" : "rgba(0,0,0,.6)"; x.lineWidth=2;
-    x.beginPath(); x.arc(px,py,10,0,Math.PI*2); x.fill(); x.stroke();
+    for(var q=0;q<3;q++){ var ph=((now/1400)+q/3)%1; x.globalAlpha=b*(1-ph)*0.9; x.strokeStyle=o.color==="#111111"?"#ffffff":o.color; x.lineWidth=3; x.beginPath(); x.arc(px,py,14+ph*46,0,Math.PI*2); x.stroke(); }
+    x.globalAlpha=b;
+    x.fillStyle=o.color; x.strokeStyle= o.color==="#111111" ? "#ffffff" : "rgba(0,0,0,.6)"; x.lineWidth=3;
+    x.beginPath(); x.arc(px,py,15,0,Math.PI*2); x.fill(); x.stroke();
     if(now-o.bounced<1500){ x.strokeStyle="#7ff0e6"; x.lineWidth=3; x.beginPath(); x.arc(px,py,20+(now-o.bounced)/40,0,Math.PI*2); x.stroke(); }
-    x.fillStyle="rgba(0,0,0,.85)"; x.font="700 26px Roboto, Arial, sans-serif"; x.textAlign= px>c ? "right" : "left";
-    x.fillText(o.name, px+(px>c?-16:16), py-14);
+    x.fillStyle="rgba(0,0,0,.9)"; x.font="800 30px Roboto, Arial, sans-serif"; x.textAlign= px>c ? "right" : "left";
+    x.fillText(o.name, px+(px>c?-22:22), py-20);
     x.globalAlpha=1;
   });
   // центр — вы
@@ -3679,7 +3735,7 @@ function rLoop(now){
   R.raf=requestAnimationFrame(rLoop);
 }
 function startRadar(){
-  if(R.objs.length===0){ rSpawn(true); rSpawn(false); rSpawn(false); }
+  if(R.objs.length===0){ rSpawn(true); }
   R.last=0; if(!R.raf) R.raf=requestAnimationFrame(rLoop);
 }
 

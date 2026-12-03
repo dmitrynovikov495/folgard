@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Ретро · Персонажи</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kelly+Slab&amp;family=Marck+Script&amp;family=Yanone+Kaffeesatz:wght@400;700&amp;family=PT+Mono&amp;family=Oswald:wght@500;700&amp;display=swap">
+<style>
+body{margin:0}
+.crt{position:relative;overflow:hidden;border-radius:26px;background:radial-gradient(ellipse at 50% 40%,#2a1c08 0%,#120c04 75%);box-shadow:inset 0 0 30px rgba(0,0,0,.9),0 0 0 6px #2b2a26,0 0 0 9px #c9c2ae,0 0 0 10px #8c867a;color:#ffb43a;font-family:'PT Mono',monospace}
+.crt::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.3) 0 1px,transparent 1px 3px)}
+.a{text-shadow:0 0 6px rgba(255,170,50,.8),0 0 16px rgba(255,140,20,.4)}
+.neon{color:#fff3e6;text-shadow:0 0 2px #fff,0 0 6px #ff7a5c,0 0 14px #ff5a3a,0 0 28px #d9553a}
+.inv{background:#ffb43a;color:#140d04;text-shadow:none}
+.blink{animation:bl 2.4s ease-in-out infinite}
+@keyframes bl{50%{opacity:.4}}
+@keyframes nd{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(6deg)}}
+.needle{transform-origin:150px 150px;animation:nd 3s ease-in-out infinite}
+@keyframes eq{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+.eq{transform-origin:bottom;animation:eq .9s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.blink,.needle,.eq{animation:none}}
+</style>
+</helmet>
+<div style="width:1240px;height:1060px;box-sizing:border-box;padding:28px 32px;background:linear-gradient(180deg,#f3ead3,#e4d8b8);font-family:'PT Mono',monospace;color:#213a4f;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;align-items:center;gap:16px"><span class="neon" style="font-family:'Marck Script',cursive;font-size:48px;padding:4px 22px 10px;border-radius:14px;background:#213a4f">Будь бдителен!</span><span style="font-family:'Kelly Slab',serif;font-size:20px;color:#213a4f">Кого показывает радиометр. Эскизы растровых картинок P-01…P-06.</span></div><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px"><div style="display:flex;flex-direction:column;gap:8px;padding:10px;background:#fbf6e8;border:2px solid #213a4f;box-shadow:0 4px 0 #213a4f"><img src="/_blob/8bc44e3256c40472129ceb2937239aa3" alt="Рептилоид" style="display:block;width:100%;height:300px;object-fit:cover;object-position:50% 20%;border-radius:8px;border:2px solid #213a4f"><div style="font-family:'Kelly Slab',serif;font-size:21px;color:#213a4f">Рептилоид</div><div style="font-family:'PT Mono',monospace;font-size:15px;color:#213a4f">Примета: вертикальные зрачки</div></div><div style="display:flex;flex-direction:column;gap:8px;padding:10px;background:#fbf6e8;border:2px solid #213a4f;box-shadow:0 4px 0 #213a4f"><img src="/_blob/e792e99ccf6c11a874c11d9c4ee1a55a" alt="Рептилоид" style="display:block;width:100%;height:300px;object-fit:cover;object-position:50% 20%;border-radius:8px;border:2px solid #213a4f"><div style="font-family:'Kelly Slab',serif;font-size:21px;color:#213a4f">Рептилоид</div><div style="font-family:'PT Mono',monospace;font-size:15px;color:#213a4f">Примета: слишком длинный палец</div></div><div style="display:flex;flex-direction:column;gap:8px;padding:10px;background:#fbf6e8;border:2px solid #213a4f;box-shadow:0 4px 0 #213a4f"><img src="/_blob/feb4470ad439efd1144c1c09597b4046" alt="Агент в чёрном" style="display:block;width:100%;height:300px;object-fit:cover;object-position:50% 20%;border-radius:8px;border:2px solid #213a4f"><div style="font-family:'Kelly Slab',serif;font-size:21px;color:#213a4f">Агент в чёрном</div><div style="font-family:'PT Mono',monospace;font-size:15px;color:#213a4f">Примета: слишком симметричен</div></div><div style="display:flex;flex-direction:column;gap:8px;padding:10px;background:#fbf6e8;border:2px solid #213a4f;box-shadow:0 4px 0 #213a4f"><img src="/_blob/fd52883875b5c7ba9f92ce8e09dc1151" alt="Иноагент" style="display:block;width:100%;height:300px;object-fit:cover;object-position:50% 20%;border-radius:8px;border:2px solid #213a4f"><div style="font-family:'Kelly Slab',serif;font-size:21px;color:#213a4f">Иноагент</div><div style="font-family:'PT Mono',monospace;font-size:15px;color:#213a4f">Примета: антенна под шляпой</div></div><div style="display:flex;flex-direction:column;gap:8px;padding:10px;background:#fbf6e8;border:2px solid #213a4f;box-shadow:0 4px 0 #213a4f"><img src="/_blob/e9920fa7ae58d3b174ce08b25dff9230" alt="Зомби" style="display:block;width:100%;height:300px;object-fit:cover;object-position:50% 20%;border-radius:8px;border:2px solid #213a4f"><div style="font-family:'Kelly Slab',serif;font-size:21px;color:#213a4f">Зомби</div><div style="font-family:'PT Mono',monospace;font-size:15px;color:#213a4f">Примета: не моргает с утра</div></div><div style="display:flex;flex-direction:column;gap:8px;padding:10px;background:#fbf6e8;border:2px solid #213a4f;box-shadow:0 4px 0 #213a4f"><img src="/_blob/f2ea6607a6413d68e6bdbd3e9d60a3d2" alt="Двойник" style="display:block;width:100%;height:300px;object-fit:cover;object-position:50% 20%;border-radius:8px;border:2px solid #213a4f"><div style="font-family:'Kelly Slab',serif;font-size:21px;color:#213a4f">Двойник</div><div style="font-family:'PT Mono',monospace;font-size:15px;color:#213a4f">Примета: всегда вдвоём</div></div></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1240,"height":1060}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

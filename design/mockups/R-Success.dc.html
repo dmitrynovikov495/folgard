@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Ретро · Успех</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kelly+Slab&amp;family=Marck+Script&amp;family=Yanone+Kaffeesatz:wght@400;700&amp;family=PT+Mono&amp;family=Oswald:wght@500;700&amp;display=swap">
+<style>
+body{margin:0}
+.crt{position:relative;overflow:hidden;border-radius:26px;background:radial-gradient(ellipse at 50% 40%,#2a1c08 0%,#120c04 75%);box-shadow:inset 0 0 30px rgba(0,0,0,.9),0 0 0 6px #2b2a26,0 0 0 9px #c9c2ae,0 0 0 10px #8c867a;color:#ffb43a;font-family:'PT Mono',monospace}
+.crt::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.3) 0 1px,transparent 1px 3px)}
+.a{text-shadow:0 0 6px rgba(255,170,50,.8),0 0 16px rgba(255,140,20,.4)}
+.neon{color:#fff3e6;text-shadow:0 0 2px #fff,0 0 6px #ff7a5c,0 0 14px #ff5a3a,0 0 28px #d9553a}
+.inv{background:#ffb43a;color:#140d04;text-shadow:none}
+.blink{animation:bl 2.4s ease-in-out infinite}
+@keyframes bl{50%{opacity:.4}}
+@keyframes nd{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(6deg)}}
+.needle{transform-origin:150px 150px;animation:nd 3s ease-in-out infinite}
+@keyframes eq{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+.eq{transform-origin:bottom;animation:eq .9s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.blink,.needle,.eq{animation:none}}
+</style>
+</helmet>
+<div style="width:390px;height:1100px;box-sizing:border-box;padding:18px 16px;background:linear-gradient(180deg,#f3ead3,#e4d8b8);font-family:'PT Mono',monospace;color:#213a4f;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;align-items:center;justify-content:space-between;padding:10px 16px;border-radius:40px;background:linear-gradient(180deg,#fbfbf8,#b9bdc0 55%,#e9ecee);box-shadow:inset 0 1px 0 #fff,0 2px 5px rgba(0,0,0,.35)"><span class="neon" style="font-family:'Marck Script',cursive;font-size:34px;line-height:1;padding:4px 14px 6px;border-radius:12px;background:#213a4f">Фольгард</span><span style="font-family:Oswald,sans-serif;font-weight:500;font-size:14px;letter-spacing:1px;color:#213a4f;text-align:right;line-height:1.2">ПРОТОКОЛ<br>АКТИВАЦИИ</span></div>
+<div class="crt" style="padding:16px 18px;font-size:16px;line-height:1.55">
+<div class="a">&gt; ТОРСИОННОЕ ПОЛЕ «КУПОЛ» .. ВКЛ</div>
+<div class="a">&gt; 5G 3,5 ГГЦ ........ ЭКРАНИРОВАН</div>
+<div class="a">&gt; Р-СИГНАТУРЫ ............... 0</div>
+<div class="a">&gt; УРОВЕНЬ ЗАЩИТЫ .......... 100%</div>
+<div class="a" style="font-size:52px;line-height:1.1;margin-top:8px;text-align:center">23:59:59</div>
+<div style="text-align:center"><span class="inv" style="padding:2px 8px">ЗАЩИТА АКТИВНА</span></div>
+</div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px;border-radius:18px;background:#213a4f;border:2px solid #213a4f;box-shadow:0 5px 0 #213a4f;text-align:center">
+<img src="/_blob/cc7c61dcfae176646516bbe9a6d1c54a" alt="Инструктор Фольгарда" style="display:block;width:200px;height:250px;object-fit:cover;object-position:50% 20%;border-radius:14px;border:2px solid #213a4f">
+<div class="neon" style="font-family:'Marck Script',cursive;font-size:44px;line-height:1.1">Отлично!</div>
+<div style="font-family:'Kelly Slab',serif;font-size:19px;line-height:1.3;color:#fff8ea">Вы под защитой на ближайшие сутки. Освоен навык «За отражение 5G».</div>
+</div>
+<button style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:62px;padding:8px 12px;border:2px solid #213a4f;border-radius:14px;background:#d9553a;box-shadow:0 4px 0 #213a4f;color:#fff8ea;font-family:'Kelly Slab',serif;font-size:19px;cursor:pointer">Опубликовать в историю ВКонтакте</button>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px"><button style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:62px;padding:8px 12px;border:2px solid #213a4f;border-radius:14px;background:#f6efe0;box-shadow:0 4px 0 #213a4f;color:#213a4f;font-family:'Kelly Slab',serif;font-size:19px;cursor:pointer">Сертификат</button><button style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:62px;padding:8px 12px;border:2px solid #213a4f;border-radius:14px;background:#f6efe0;box-shadow:0 4px 0 #213a4f;color:#213a4f;font-family:'Kelly Slab',serif;font-size:19px;cursor:pointer">Защитить близких</button></div>
+<sc-if value="{{ playing }}" hint-placeholder-val="{{ false }}"><div class="crt" style="display:flex;align-items:center;gap:12px;padding:10px 16px;border-radius:14px"><div style="display:flex;align-items:flex-end;gap:3px;height:18px"><div class="eq" style="width:5px;height:18px;background:#ffb43a;animation-delay:0.00s"></div><div class="eq" style="width:5px;height:18px;background:#ffb43a;animation-delay:0.13s"></div><div class="eq" style="width:5px;height:18px;background:#ffb43a;animation-delay:0.26s"></div><div class="eq" style="width:5px;height:18px;background:#ffb43a;animation-delay:0.39s"></div><div class="eq" style="width:5px;height:18px;background:#ffb43a;animation-delay:0.52s"></div><div class="eq" style="width:5px;height:18px;background:#ffb43a;animation-delay:0.65s"></div><div class="eq" style="width:5px;height:18px;background:#ffb43a;animation-delay:0.78s"></div></div><div class="a" style="font-size:15px">РАДИОТОЧКА · ЭСТРАДНЫЙ КОНЦЕРТ</div></div></sc-if><div style="display:flex;align-items:center;gap:16px;margin-top:auto"><div style="width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#b9bdc0 45%,#6d7174);box-shadow:0 3px 5px rgba(0,0,0,.4);position:relative"><div style="position:absolute;left:20px;top:4px;width:4px;height:14px;background:#213a4f;border-radius:2px"></div></div><div style="flex:1;display:flex;flex-direction:column;gap:5px"><div style="height:3px;background:#8c867a;border-radius:2px"></div><div style="height:3px;background:#8c867a;border-radius:2px"></div><div style="height:3px;background:#8c867a;border-radius:2px"></div><div style="height:3px;background:#8c867a;border-radius:2px"></div><div style="height:3px;background:#8c867a;border-radius:2px"></div></div><button onClick="{{ toggle }}" aria-label="Радиоточка: включить или выключить музыку" style="width:48px;height:48px;padding:0;border:0;border-radius:50%;cursor:pointer;background:radial-gradient(circle at 35% 30%,#fff,#e2b13c 45%,#8a6410);box-shadow:0 3px 5px rgba(0,0,0,.4),0 0 0 3px #d9553a;position:relative"><span style="position:absolute;left:22px;top:4px;width:4px;height:14px;background:#213a4f;border-radius:2px"></span></button></div><div style="text-align:right;font-family:Oswald,sans-serif;font-size:14px;letter-spacing:1px;color:#213a4f;margin-top:-8px">РАДИОТОЧКА</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1100}}'>
+class Component extends DCLogic {
+constructor(p){ super(p); this.state={ playing:false }; }
+renderVals() { return { playing: this.state.playing, toggle: () => this.setState({ playing: !this.state.playing }) }; }
+}
+</script>
+</body>
+</html>

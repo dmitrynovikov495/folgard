@@ -439,14 +439,124 @@ body.vk .btnp.vkonly,body.web .btnp.webonly,body.vk .btn2.vkonly,body.web .btn2.
 .sp-f4{opacity:0;animation:spF4 5s linear both}
 @keyframes spF4{0%,70%{opacity:0}80%,100%{opacity:1}}
 @media (prefers-reduced-motion:reduce){.sp-scene{animation:none;opacity:.12}.sp-f1,.sp-f2,.sp-f3,.sp-light{animation:none;opacity:0}.sp-arc,.sp-sweep,.sp-dome,.sp-lab{animation:none}.sp-f4{animation:none;opacity:1}}
+@font-face{font-family:'Marck Script';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/marck-script-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Marck Script';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/marck-script-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2212}
+@font-face{font-family:'Kelly Slab';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/kelly-slab-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Kelly Slab';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/kelly-slab-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2212}
+@font-face{font-family:'PT Mono';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/pt-mono-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'PT Mono';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/pt-mono-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2212}
+@font-face{font-family:'Yanone Kaffeesatz';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/yanone-kaffeesatz-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Yanone Kaffeesatz';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/yanone-kaffeesatz-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2212}
+@font-face{font-family:'Yanone Kaffeesatz';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/yanone-kaffeesatz-cyrillic-700-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Yanone Kaffeesatz';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/yanone-kaffeesatz-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2212}
+@font-face{font-family:'Oswald';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/oswald-cyrillic-500-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Oswald';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/oswald-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2212}
+@font-face{font-family:'Oswald';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/oswald-cyrillic-700-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Oswald';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/oswald-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2212}
+/* ===== шкура «Ретро 1957» ===== */
+.rvs,.r-only{display:none}
+body.rs .rvs{display:flex}
+body.rs .r-only{display:block}
+body.rs .nvs{display:none}
+body.rs{background:linear-gradient(180deg,#f3ead3,#e4d8b8) fixed,#efe5cb;color:#213a4f;font-family:'PT Mono',monospace}
+.rvs{flex-direction:column;gap:16px;min-height:calc(100vh - 56px);font-family:'PT Mono',monospace;color:#213a4f}
+.r-hdr{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;border-radius:40px;background:linear-gradient(180deg,#fbfbf8,#b9bdc0 55%,#e9ecee);box-shadow:inset 0 1px 0 #fff,0 2px 5px rgba(0,0,0,.35)}
+.r-logo{font-family:'Marck Script',cursive;font-size:34px;line-height:1;padding:4px 14px 6px;border-radius:12px;background:#213a4f;border:0;cursor:pointer}
+.r-hl{font-family:Oswald,sans-serif;font-weight:500;font-size:14px;letter-spacing:1px;color:#213a4f;text-align:right;line-height:1.2}
+.r-crt{position:relative;overflow:hidden;border-radius:26px;background:radial-gradient(ellipse at 50% 40%,#2a1c08 0%,#120c04 75%);box-shadow:inset 0 0 30px rgba(0,0,0,.9),0 0 0 6px #2b2a26,0 0 0 9px #c9c2ae,0 0 0 10px #8c867a;color:#ffb43a;font-family:'PT Mono',monospace}
+.r-crt::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.3) 0 1px,transparent 1px 3px)}
+.r-a{text-shadow:0 0 6px rgba(255,170,50,.8),0 0 16px rgba(255,140,20,.4)}
+.r-neon{color:#fff3e6;text-shadow:0 0 2px #fff,0 0 6px #ff7a5c,0 0 14px #ff5a3a,0 0 28px #d9553a}
+.r-inv{background:#ffb43a;color:#140d04;text-shadow:none}
+.r-blink{animation:rbl 2.4s ease-in-out infinite}
+@keyframes rbl{50%{opacity:.4}}
+.r-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:100%;min-height:62px;padding:8px 12px;border:2px solid #213a4f;border-radius:14px;background:#f6efe0;box-shadow:0 4px 0 #213a4f;color:#213a4f;font-family:'Kelly Slab',serif;font-size:19px;cursor:pointer;text-align:center;text-decoration:none}
+.r-btn.red{background:#d9553a;color:#fff8ea}
+.r-btn.sel{box-shadow:0 0 0 3px #d9553a,0 4px 0 #213a4f}
+.r-btn:disabled{opacity:.5}
+.r-btn:active{transform:translateY(2px);box-shadow:0 2px 0 #213a4f}
+.r-card{display:flex;flex-direction:column;gap:6px;width:100%;padding:14px 16px;border:2px solid #213a4f;border-radius:16px;background:#f6efe0;box-shadow:0 4px 0 #213a4f;text-align:left;cursor:pointer;font-family:'PT Mono',monospace;color:#213a4f}
+.r-card.sel{box-shadow:0 0 0 3px #d9553a,0 4px 0 #213a4f}
+.r-ct{display:flex;align-items:center;gap:8px;font-family:'Kelly Slab',serif;font-size:22px}
+.r-cf{display:flex;justify-content:space-between;align-items:baseline;border-top:2px dashed #b5a986;padding-top:8px}
+.r-cf b{font-family:'Kelly Slab',serif;font-weight:400;font-size:28px;color:#d9553a}
+.r-pro{font-family:'Yanone Kaffeesatz',sans-serif;font-weight:700;font-size:16px;padding:1px 8px;border-radius:6px;background:#e2b13c;border:2px solid #213a4f}
+.r-poster{display:flex;align-items:center;gap:12px;padding:12px;border-radius:16px;background:#213a4f;border:2px solid #213a4f;box-shadow:0 4px 0 #213a4f}
+.r-poster img{display:block;object-fit:cover;border-radius:10px;border:2px solid #213a4f;flex:none}
+.r-pt{font-family:'Marck Script',cursive;line-height:1.1}
+.r-ps{font-family:'Kelly Slab',serif;line-height:1.3;color:#fff8ea}
+.r-paper{padding:14px 16px;background:#fbf6e8;box-shadow:0 3px 6px rgba(0,0,0,.25);color:#213a4f;font-family:'PT Mono',monospace;font-size:15px;line-height:1.5}
+.r-plates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.r-plates>div{padding:4px;border-radius:10px;border:2px solid #213a4f}
+.r-plates>div>div{padding:6px 8px;border-radius:7px;border:1.5px solid rgba(255,248,234,.75);text-align:center;color:#fff8ea;font-family:'Yanone Kaffeesatz',sans-serif;line-height:1.15;font-size:17px}
+.r-plates b{display:block;font-weight:700;font-size:19px;letter-spacing:.5px}
+.r-menu div{padding:10px;cursor:pointer}
+.r-menu div:active,.r-menu div:hover{background:#ffb43a;color:#140d04;text-shadow:none}
+.r-small{font-size:14px;color:#213a4f;text-align:center}
+#rdock{display:none;flex-direction:column;gap:10px;max-width:520px;margin:0 auto;padding:0 16px 24px}
+body.rs.dock #rdock{display:flex}
+.r-knob{width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#b9bdc0 45%,#6d7174);box-shadow:0 3px 5px rgba(0,0,0,.4);position:relative;border:0;padding:0;cursor:pointer;flex:none}
+.r-knob i{position:absolute;left:20px;top:4px;width:4px;height:14px;background:#213a4f;border-radius:2px}
+.r-knob.gold{width:48px;height:48px;background:radial-gradient(circle at 35% 30%,#fff,#e2b13c 45%,#8a6410);box-shadow:0 3px 5px rgba(0,0,0,.4),0 0 0 3px #d9553a}
+.r-knob.gold i{left:22px}
+.r-knob.gold.on i{transform:rotate(90deg);transform-origin:2px 18px}
+.r-eq{width:5px;height:18px;background:#ffb43a;transform-origin:bottom;animation:req .9s ease-in-out infinite}
+@keyframes req{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+.r-tog{cursor:pointer;padding:6px 0}
+@media (prefers-reduced-motion:reduce){.r-blink,.r-eq{animation:none}}
+/* камера в ретро: телевизор с антенной вокруг того же видоискателя */
+body.rs #camBox{border-radius:60px/44px;border:0;box-shadow:inset 0 0 40px rgba(0,0,0,.9),0 0 0 6px #e9dfc6,0 0 0 8px #213a4f;background:radial-gradient(ellipse at 50% 40%,#2a1c08 0%,#120c04 75%)}
+body.rs #camBox>video{filter:sepia(1) saturate(2.4) hue-rotate(-12deg) brightness(.9) contrast(1.05)}
+body.rs #camBox .vf-hint{background:none;justify-content:center;bottom:8px;color:#ffb43a;text-shadow:0 0 6px rgba(255,170,50,.8);font-family:'PT Mono',monospace;font-size:15px}
+body.rs #camBox .vf-hint span{display:none}
+body.rs #camBox .vf-hint::after{content:"ЛИЦО В ОВАЛ · БЕЗ УЛЫБКИ · ПРЯМО"}
+body.rs .r-tv-wrap{display:block;padding:16px 16px 12px;border-radius:34px;background:linear-gradient(180deg,#b5683a,#8a4a26);box-shadow:inset 0 2px 0 rgba(255,255,255,.25),0 5px 0 #213a4f;border:2px solid #213a4f}
+body.rs #modelSw{border-radius:14px;background:#f6efe0;border:2px solid #213a4f}
+body.rs #modelSw .mt{font-family:'Kelly Slab',serif;font-weight:400;font-size:19px;color:#213a4f}
+body.rs #modelSw button{color:#213a4f;font-size:26px}
+body.rs #hatMeta{color:#213a4f!important}
+body.rs #modelSw.br{background:#f6efe0}
+body.rs .shutter{width:88px;height:88px;border:4px solid #b9bdc0;background:radial-gradient(circle at 40% 35%,#ff8a6a,#d9553a 60%,#8a2e1a);box-shadow:0 0 0 3px #213a4f,0 5px 0 #213a4f}
+body.rs #verify .hdr,body.rs #verify .nb>div:last-child{display:none}
+body.rs #verify .btn2{background:#f6efe0;border:2px solid #213a4f;border-radius:14px;color:#213a4f;font-family:'Kelly Slab',serif;font-weight:400}
+body.rs .vf-err{background:rgba(18,12,4,.94);color:#ffb43a}
+#rBig:disabled{opacity:.55}
+body.vk .r-btn.vkonly,body.web .r-btn.webonly{display:flex}
+.r-btn.vkonly,.r-btn.webonly{display:none}
 </style>
 </head>
 <body>
 <div id="splash" onclick="endSplash()"></div>
 
 <!-- ============ ВОЗРАСТ (первый запуск) ============ -->
+<section class="screen" id="theme">
+ <div class="rvs">
+  <div class="r-hdr"><button class="r-logo r-neon" aria-label="На главную" onclick="go('home')">Фольгард</button><span class="r-hl">ОФОРМЛЕНИЕ<br>ПРИБОРА</span></div>
+  <button class="r-card th-opt" data-skin="nii" onclick="pickSkin('nii')"><div style="height:130px;border-radius:8px;background:#0b0f0d;padding:10px;box-sizing:border-box;font-family:'PT Mono',monospace;color:#8ff0a8;text-shadow:0 0 8px rgba(110,255,150,.6);font-size:22px">ФОЛЬГАРД<br>23:41:07</div><span style="display:flex;align-items:center;gap:12px"><span class="th-dot" style="width:26px;height:26px;border-radius:50%;border:2px solid #213a4f;display:flex;align-items:center;justify-content:center;flex:none"></span><span><span style="display:block;font-family:'Kelly Slab',serif;font-size:20px">Ночной НИИ</span><span style="font-size:14px">основное · тёмный экран</span></span></span></button>
+  <button class="r-card th-opt" data-skin="retro" onclick="pickSkin('retro')"><div style="height:130px;border-radius:8px;background:#e4d8b8;padding:10px;box-sizing:border-box"><span class="r-neon" style="font-family:'Marck Script',cursive;font-size:22px;padding:2px 8px;border-radius:6px;background:#213a4f">Фольгард</span><div class="r-crt" style="margin-top:10px;padding:6px 10px;font-size:22px;border-radius:12px"><span class="r-a">23:41:07</span></div></div><span style="display:flex;align-items:center;gap:12px"><span class="th-dot" style="width:26px;height:26px;border-radius:50%;border:2px solid #213a4f;display:flex;align-items:center;justify-content:center;flex:none"></span><span><span style="display:block;font-family:'Kelly Slab',serif;font-size:20px">Ретро 1957</span><span style="font-size:14px">кремовый корпус, янтарный экран</span></span></span></button>
+  <div class="r-small">Меняется только внешний вид</div>
+  <button class="r-btn red" onclick="applySkinChoice()">Применить</button>
+ </div>
+ <div class="nb nvs" style="min-height:calc(100vh - 56px)">
+  <div class="hdr"><button class="br navback" aria-label="Назад" onclick="history.back()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div><div class="hdr-t">Оформление прибора</div><div class="hdr-s">настройки</div></div></div>
+  <button class="br th-opt th-n" data-skin="nii" onclick="pickSkin('nii')" style="display:flex;flex-direction:column;gap:10px;padding:14px;border:0;text-align:left;cursor:pointer;font-family:var(--mono)"><div style="height:150px;border-radius:6px;background:#0b0f0d;padding:10px;box-sizing:border-box;display:flex;flex-direction:column;gap:6px;width:100%"><div style="font-family:var(--jura);font-weight:700;font-size:14px;letter-spacing:3px;color:var(--ivory)">ФОЛЬГАРД</div><div class="gl" style="font-size:22px;font-weight:600;color:var(--phos)">23:41:07</div><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;flex:1"><div class="br"></div><div class="br"></div><div class="br"></div><div class="br"></div></div></div><span style="display:flex;align-items:center;gap:12px"><span class="th-dot" style="width:26px;height:26px;border-radius:50%;border:2px solid #9c9472;display:flex;align-items:center;justify-content:center;flex:none"></span><span><span style="display:block;font-family:var(--jura);font-weight:700;font-size:19px;color:var(--ivory)">Ночной НИИ</span><span style="display:block;font-size:14px;color:var(--sand)">Основное · тёмный экран, зелёное свечение</span></span></span></button>
+  <button class="br th-opt th-n" data-skin="retro" onclick="pickSkin('retro')" style="display:flex;flex-direction:column;gap:10px;padding:14px;border:0;text-align:left;cursor:pointer;font-family:var(--mono)"><div style="height:150px;border-radius:6px;background:linear-gradient(180deg,#f3ead3,#e4d8b8);padding:10px;box-sizing:border-box;display:flex;flex-direction:column;gap:6px;width:100%"><div style="font-family:'Marck Script',cursive;font-size:22px;line-height:1;color:#fff3e6;background:#213a4f;border-radius:6px;padding:2px 8px;align-self:flex-start;text-shadow:0 0 6px #ff5a3a">Фольгард</div><div style="flex:1;border-radius:14px;background:#140d04;box-shadow:0 0 0 3px #2b2a26;padding:8px;font-family:'PT Mono',monospace;color:#ffb43a;text-shadow:0 0 6px rgba(255,170,50,.8);font-size:22px">23:41:07</div><div style="height:22px;border-radius:8px;background:#2f7f7a;border:2px solid #213a4f"></div></div><span style="display:flex;align-items:center;gap:12px"><span class="th-dot" style="width:26px;height:26px;border-radius:50%;border:2px solid #9c9472;display:flex;align-items:center;justify-content:center;flex:none"></span><span><span style="display:block;font-family:var(--jura);font-weight:700;font-size:19px;color:var(--ivory)">Ретро 1957</span><span style="display:block;font-size:14px;color:var(--sand)">Кремовый корпус, янтарный экран, Инструктор</span></span></span></button>
+  <div style="font-size:14px;line-height:1.45;color:var(--khaki)">Меняется только внешний вид. Защита, сертификат, награды и радар работают одинаково.</div>
+  <button class="btnp" style="margin-top:auto" onclick="applySkinChoice()">Применить</button>
+ </div>
+</section>
 <section class="screen" id="age">
- <div class="nb" style="min-height:calc(100vh - 56px)">
+ <div class="rvs">
+  <div class="r-hdr"><button class="r-logo r-neon" aria-label="На главную" onclick="go('home')">Фольгард</button><span class="r-hl">НАСТРОЙКА<br>ПРИБОРА</span></div>
+  <div class="r-crt" style="padding:16px 18px;font-size:16px;line-height:1.5"><div class="r-a">&gt; УКАЖИТЕ ВАШ ВОЗРАСТ</div><div class="r-a">С ВОЗРАСТОМ МЕНЯЕТСЯ ПРОВОДИМОСТЬ ПОКРОВОВ ГОЛОВЫ. ПРИБОР ПОДСТРОИТ ЧУВСТВИТЕЛЬНОСТЬ ЭКРАНА.</div></div>
+  <button class="r-btn r-age" data-age="25" onclick="rPickAge(this)">18–29 лет</button>
+  <button class="r-btn r-age" data-age="37" onclick="rPickAge(this)">30–44 года</button>
+  <button class="r-btn r-age" data-age="52" onclick="rPickAge(this)">45–59 лет</button>
+  <button class="r-btn red r-age" data-age="65" onclick="rPickAge(this)">60 лет и старше<span style="font-family:'PT Mono',monospace;font-size:14px">расширенная защита — бесплатно и бессрочно</span></button>
+  <div class="r-small">Возраст хранится только на этом устройстве</div>
+  <button class="r-btn" id="rAgeGo" disabled onclick="saveAge()">Продолжить</button>
+ </div>
+ <div class="nb nvs" style="min-height:calc(100vh - 56px)">
   <div style="display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding-bottom:12px"><button class="br navback" aria-label="Назад" onclick="buildSplash()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div><div style="font-family:var(--jura);font-weight:700;font-size:22px;letter-spacing:1px;color:var(--ivory)">Настройка экрана</div><div style="font-size:14px;color:var(--khaki)">шаг 0 · один раз</div></div></div>
   <div style="font-family:var(--jura);font-weight:700;font-size:30px;line-height:1.15;color:var(--ivory)">Укажите ваш возраст</div>
   <div style="font-size:15px;line-height:1.45;color:var(--sand)">С возрастом меняется проводимость покровов головы. Прибор подстроит чувствительность экрана.</div>
@@ -462,10 +572,36 @@ body.vk .btnp.vkonly,body.web .btnp.webonly,body.vk .btn2.vkonly,body.web .btn2.
 </section>
 
 <section class="screen" id="home">
- <div class="nb">
+ <div class="rvs">
+  <div class="r-hdr"><button class="r-logo r-neon" aria-label="На главную" onclick="go('home')">Фольгард</button><span class="r-hl">ИЗДЕЛИЕ № 147<br>ЗАЩИТА И КОНТРОЛЬ</span></div>
+  <div class="r-crt" style="padding:18px 18px 16px;font-size:16px;line-height:1.5">
+   <div class="r-a" id="rSt">&gt; СТАТУС: ЭКРАН АКТИВЕН</div>
+   <div class="r-a" id="rTimer" style="font-size:52px;line-height:1.1;margin:6px 0">00:00:00</div>
+   <div class="r-a" id="rBar" style="letter-spacing:1px">██████████████████ 100%</div>
+   <div class="r-a" id="r5g" style="margin-top:8px">5G 3,5 ГГЦ ....... ЭКРАНИРОВАН</div>
+   <div style="margin-top:2px" id="rStorm"></div>
+  </div>
+  <div class="r-crt r-menu" style="padding:12px 10px;font-size:17px">
+   <div class="r-inv" style="font-weight:700" onclick="go('fork')">&gt; ФОТОФИКСАЦИЯ И АКТИВАЦИЯ</div>
+   <div class="r-a" onclick="go('radar')">&nbsp; РЕПТИЛОИДНЫЙ РАДИОМЕТР</div>
+   <div class="r-a" onclick="go('qr')">&nbsp; QR-КОД ЗАЩИТЫ</div>
+   <div class="r-a" onclick="go('share')">&nbsp; ПОДЕЛИТЬСЯ ЗАЩИТОЙ</div>
+   <div class="r-a" onclick="go('recipes')">&nbsp; РЕЦЕПТЫ ЭКРАНОВ</div>
+   <div class="r-a" onclick="go('premium')">&nbsp; РАСШИРЕННАЯ ЗАЩИТА</div>
+  </div>
+  <div class="r-poster"><img src="img/instructor.jpg" alt="Инструктор Фольгарда" style="width:96px;height:120px;object-position:40% 18%"><div><div class="r-pt r-neon" style="font-size:34px">Граждане!</div><div class="r-ps" style="font-size:17px;margin-top:4px">Экранирование головы — дело каждого.</div></div></div>
+  <div class="r-plates">
+   <div style="background:#213a4f"><div><b>Заключение № 47/26</b>НИЦ ГСК «Восход»</div></div>
+   <div style="background:#2f7f7a"><div><b>Испытания 112 ч</b>СНТ «Рассвет»</div></div>
+   <div style="background:#2f7f7a"><div><b>Протокол № 3</b>собрание МКД</div></div>
+   <div style="background:#213a4f"><div><b>Реестр</b>рег. № ФЭ-000147</div></div>
+  </div>
+  <div class="r-small"><a onclick="go('science')" style="color:#213a4f;text-decoration:underline;cursor:pointer">Научная база</a> · <a onclick="go('about')" style="color:#213a4f;text-decoration:underline;cursor:pointer">О приложении</a></div>
+ </div>
+ <div class="nb nvs">
   <div class="nb-head">
    <div><div class="nb-title">ФОЛЬГАРД</div><div style="font-size:14px;color:var(--khaki)">ЛАБОРАТОРИЯ ЭКРАНИРОВАНИЯ</div></div>
-   <div style="font-size:14px;text-align:right;color:var(--khaki);line-height:1.4">СЕТЬ <span class="lamp" style="color:#7dff9a">●</span><br>БУРЯ <span id="stormLamp" class="lamp lamp2" style="color:#ffb43a">●</span></div>
+   <div style="display:flex;align-items:center;gap:12px"><div style="font-size:14px;text-align:right;color:var(--khaki);line-height:1.4">СЕТЬ <span class="lamp" style="color:#7dff9a">●</span><br>БУРЯ <span id="stormLamp" class="lamp lamp2" style="color:#ffb43a">●</span></div><button class="br navback" aria-label="Настройки оформления" onclick="go('theme')"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg></button></div>
   </div>
   <div class="br scan jit" style="display:flex;align-items:center;gap:14px;padding:18px 16px"><div class="noise"></div>
    <svg width="128" height="128" viewBox="0 0 128 128" role="img" id="ringSvg" aria-label="Состояние защиты">
@@ -504,7 +640,15 @@ body.vk .btnp.vkonly,body.web .btnp.webonly,body.vk .btn2.vkonly,body.web .btn2.
 
 <!-- ============ ИНСТРУКЦИЯ ============ -->
 <section class="screen" id="fork">
- <div class="nb" style="gap:16px;min-height:calc(100vh - 56px)">
+ <div class="rvs">
+  <div class="r-hdr"><button class="r-logo r-neon" aria-label="На главную" onclick="go('home')">Фольгард</button><span class="r-hl">ФОТОФИКСАЦИЯ<br>ШАГ 1 ИЗ 3</span></div>
+  <div class="r-crt" style="padding:14px 18px;font-size:16px;line-height:1.5"><div class="r-a">&gt; ЗАЩИТНЫЙ ЭКРАН НАДЕТ НА ВАС?</div></div>
+  <button class="r-card sel" onclick="chooseMode('virtual')"><span class="r-ct">Нет, экрана нет</span><span style="font-size:15px;line-height:1.4">Виртуальный экран и торсионное поле «Купол»</span><span class="r-cf"><span style="font-size:15px">ЗАЩИТА</span><b>100%</b></span></button>
+  <button class="r-card" onclick="chooseMode('real')"><span class="r-ct">Да, экран на мне<span class="r-pro">ПРО</span></span><span style="font-size:15px;line-height:1.4">Селфи в настоящем экране</span><span class="r-cf"><span style="font-size:15px">ЗАЩИТА</span><b>100% +30%</b></span></button>
+  <div class="r-small">Снимки обрабатываются на устройстве и никуда не передаются</div>
+  <button class="r-btn" onclick="go('guide')">Руководство по производству экрана, одобренное НИИ космической документации</button>
+ </div>
+ <div class="nb nvs" style="gap:16px;min-height:calc(100vh - 56px)">
   <div class="hdr"><button class="br navback" aria-label="Назад" onclick="go('home')"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div style="font-size:14px;color:var(--khaki)">ШАГ 1 ИЗ 3 · ФОТОФИКСАЦИЯ</div></div>
   <div class="h30">Защитный экран надет на вас?</div>
   <div class="p15">От ответа зависит режим защиты. Снимки обрабатываются на устройстве и никуда не передаются.</div>
@@ -521,7 +665,13 @@ body.vk .btnp.vkonly,body.web .btnp.webonly,body.vk .btn2.vkonly,body.web .btn2.
 </section>
 
 <section class="screen" id="guide">
- <div class="nb" style="min-height:calc(100vh - 56px)">
+ <div class="rvs">
+  <div class="r-hdr"><button class="r-logo r-neon" aria-label="На главную" onclick="go('home')">Фольгард</button><span class="r-hl">РУКОВОДСТВО<br>НИИ КОСМ. ДОК.</span></div>
+  <div class="r-poster"><img src="img/instructor.jpg" alt="Инструктор Фольгарда" style="width:84px;height:104px;object-position:60% 30%"><div><div class="r-pt r-neon" style="font-size:30px">Своими руками!</div><div class="r-ps" style="font-size:16px;margin-top:4px">Экран за 5 минут из того, что есть на кухне.</div></div></div>
+  <div class="r-paper"><div style="font-family:'Kelly Slab',serif;font-size:18px;border-bottom:2px solid #213a4f;padding-bottom:4px;margin-bottom:6px">ОДОБРЕНО · ЗАКЛЮЧЕНИЕ № 47/26</div><div style="display:flex;gap:10px;padding:6px 0;border-bottom:1px dashed #b5a986"><span style="font-family:'Kelly Slab',serif;font-size:22px;color:#d9553a;width:24px;flex:none">1</span><span><b>Лист лёгкого сплава</b><br>бытовой, кухонный, блестящей стороной наружу</span></div><div style="display:flex;gap:10px;padding:6px 0;border-bottom:1px dashed #b5a986"><span style="font-family:'Kelly Slab',serif;font-size:22px;color:#d9553a;width:24px;flex:none">2</span><span><b>Отрез 50 см, два слоя</b><br>один слой пропускает до 30% сигнала</span></div><div style="display:flex;gap:10px;padding:6px 0;border-bottom:1px dashed #b5a986"><span style="font-family:'Kelly Slab',serif;font-size:22px;color:#d9553a;width:24px;flex:none">3</span><span><b>Обжать по голове</b><br>плотно, без зазоров</span></div><div style="display:flex;gap:10px;padding:6px 0;border-bottom:1px dashed #b5a986"><span style="font-family:'Kelly Slab',serif;font-size:22px;color:#d9553a;width:24px;flex:none">4</span><span><b>Закрыть височные зоны</b><br>виски — основной канал считывания</span></div><div style="display:flex;gap:10px;padding:6px 0;border-bottom:1px dashed #b5a986"><span style="font-family:'Kelly Slab',serif;font-size:22px;color:#d9553a;width:24px;flex:none">5</span><span><b>Проверка целостности</b><br>осмотреть на просвет, дыры заклеить</span></div></div>
+  <button class="r-btn red" onclick="store('fg_guide','1');chooseMode('real')">Экран изготовлен — к фотофиксации</button>
+ </div>
+ <div class="nb nvs" style="min-height:calc(100vh - 56px)">
   <div class="hdr"><button class="br navback" aria-label="Назад" onclick="history.back()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div><div class="hdr-t">Руководство</div><div class="hdr-s">по производству экрана</div></div></div>
   <div class="br" style="padding:12px 14px;font-size:14px;line-height:1.45;color:var(--sand)">Одобрено НИИ космической документации. Заключение № 47/26. Время изготовления — 5 минут.</div>
   <div class="br mstep"><div class="mnum">1</div><div><div class="mt">Лист лёгкого сплава</div><div class="md">Бытовой, кухонный. Блестящей стороной наружу</div></div></div><div class="br mstep"><div class="mnum">2</div><div><div class="mt">Отрез 50 см, два слоя</div><div class="md">Один слой пропускает до 30% сигнала</div></div></div><div class="br mstep"><div class="mnum">3</div><div><div class="mt">Обжать по голове</div><div class="md">Плотно, без зазоров. Форма — по рецептам экранов</div></div></div><div class="br mstep"><div class="mnum">4</div><div><div class="mt">Закрыть височные зоны</div><div class="md">Виски — основной канал считывания</div></div></div><div class="br mstep"><div class="mnum">5</div><div><div class="mt">Проверка целостности</div><div class="md">Осмотреть на просвет. Дыры заклеить</div></div></div>
@@ -661,14 +811,16 @@ body.vk .btnp.vkonly,body.web .btnp.webonly,body.vk .btn2.vkonly,body.web .btn2.
 <!-- ============ ФОТОФИКСАЦИЯ ============ -->
 <section class="screen" id="verify">
  <div class="nb">
+  <div class="r-only"><div class="r-hdr"><button class="r-logo r-neon" aria-label="На главную" onclick="go('home')">Фольгард</button><span class="r-hl">ФОТОФИКСАЦИЯ<br><span id="rCamSub">ВИРТ. ЭКРАН</span></span></div></div>
   <div class="hdr"><button class="br navback" aria-label="Назад" onclick="history.back()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div><div class="hdr-t">Фотофиксация</div><div class="hdr-s" id="vSub">виртуальный экран · основной режим</div></div></div>
-  <div class="vf scan" id="camBox">
+  <div class="r-only" style="margin:0 auto -4px;width:160px"><svg width="160" height="46" viewBox="0 0 160 46" style="display:block" aria-hidden="true"><path d="M80 44L28 4M80 44L132 4" stroke="#6d7174" stroke-width="3" stroke-linecap="round"/><circle cx="28" cy="4" r="4" fill="#b9bdc0"/><circle cx="132" cy="4" r="4" fill="#b9bdc0"/><ellipse cx="80" cy="44" rx="16" ry="6" fill="#8c867a"/></svg></div>
+  <div class="r-tv-wrap"><div class="vf scan" id="camBox">
    <svg viewBox="0 0 356 470" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M70 470c6-70 50-104 108-104s102 34 108 104z" fill="#24322a"/></svg>
    <video id="video" autoplay playsinline muted></video>
    <svg viewBox="0 0 356 470" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Видоискатель с овалом для лица" id="vfOver"></svg>
    <div class="vf-hint"><span>Лицо в овал</span><span>Без улыбки</span><span>Прямо в камеру</span></div>
    <div class="vf-err" id="camErr" style="display:none"></div>
-  </div>
+  </div><div class="r-only" style="text-align:right;margin-top:10px"><span style="display:inline-block;width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#e9dfc6 50%,#8c867a);margin-left:10px"></span><span style="display:inline-block;width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#e9dfc6 50%,#8c867a);margin-left:10px"></span></div></div>
   <div class="br msw" id="modelSw">
    <button aria-label="Предыдущая модель" onclick="stepHat(-1)">‹</button>
    <div style="text-align:center"><div class="mt" id="hatName">Шишак богатырский</div><div style="font-size:14px;color:var(--khaki)" id="hatMeta">К = 0,97 · модель 1 из 33</div></div>
@@ -685,7 +837,17 @@ body.vk .btnp.vkonly,body.web .btnp.webonly,body.vk .btn2.vkonly,body.web .btn2.
 
 <!-- ============ АКТИВАЦИЯ ============ -->
 <section class="screen" id="activate">
- <div class="nb" style="min-height:calc(100vh - 56px)">
+ <div class="rvs">
+  <div class="r-hdr"><button class="r-logo r-neon" aria-label="На главную" onclick="go('home')">Фольгард</button><span class="r-hl">АКТИВАЦИЯ<br>ШАГ 3 ИЗ 3</span></div>
+  <div style="display:flex;gap:12px;align-items:center;padding:10px;border-radius:14px;background:#f6efe0;border:2px solid #213a4f"><div id="rActPhoto" style="width:72px;flex:none;border:2px solid #213a4f;border-radius:8px;overflow:hidden"></div><div style="font-size:15px;line-height:1.4"><b id="rActState">Фотофиксация пройдена</b><br><span id="rActDesc"></span></div></div>
+  <div class="r-crt" style="padding:16px 18px;font-size:16px;line-height:1.5"><div class="r-a">&gt; ПЕРЕД ВКЛЮЧЕНИЕМ ПОДТВЕРДИТЕ:</div>
+   <div class="r-a r-tog" role="checkbox" aria-checked="false" tabindex="0" onclick="rTog(this)"><span>[ ]</span> ГОЛОВА В ЗОНЕ ДЕЙСТВИЯ ПРИБОРА</div>
+   <div class="r-a r-tog" role="checkbox" aria-checked="false" tabindex="0" onclick="rTog(this)"><span>[ ]</span> МИКРОВОЛНОВКА ВЫКЛЮЧЕНА</div>
+   <div class="r-a r-tog" role="checkbox" aria-checked="false" tabindex="0" onclick="rTog(this)"><span>[ ]</span> МЫСЛИ УПОРЯДОЧЕНЫ</div>
+  </div>
+  <button id="rBig" disabled onclick="runActivation()" style="display:flex;align-items:center;justify-content:center;min-height:96px;padding:12px;border:3px solid #213a4f;border-radius:20px;background:radial-gradient(ellipse at 50% 30%,#ff8a6a,#d9553a 60%,#a83a22);box-shadow:0 0 0 6px #b9bdc0,0 0 0 8px #213a4f,0 8px 0 #213a4f;color:#fff8ea;font-family:'Kelly Slab',serif;font-size:22px;line-height:1.2;text-align:center;cursor:pointer;margin:8px 4px">Активировать торсионное поле «Купол»</button>
+ </div>
+ <div class="nb nvs" style="min-height:calc(100vh - 56px)">
   <div class="hdr"><button class="br navback" aria-label="Назад" onclick="history.back()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div><div class="hdr-t">Активация защиты</div><div class="hdr-s">шаг 3 из 3 · подтверждения</div></div></div>
   <div class="br" style="display:flex;align-items:center;gap:14px"><div style="padding:10px;flex:none;width:64px" id="actPhoto"></div><div style="font-size:14px;line-height:1.4"><div class="gl" style="font-weight:600;font-size:15px" id="actState">Фотофиксация пройдена</div><div style="color:var(--sand)" id="actDesc"></div></div></div>
   <div class="lbl">ПЕРЕД ВКЛЮЧЕНИЕМ ПОДТВЕРДИТЕ</div>
@@ -696,7 +858,27 @@ body.vk .btnp.vkonly,body.web .btnp.webonly,body.vk .btn2.vkonly,body.web .btn2.
 
 <!-- ============ УСПЕХ ============ -->
 <section class="screen" id="success">
- <div class="nb">
+ <div class="rvs">
+  <div class="r-hdr"><button class="r-logo r-neon" aria-label="На главную" onclick="go('home')">Фольгард</button><span class="r-hl">ПРОТОКОЛ<br>АКТИВАЦИИ</span></div>
+  <div class="r-crt" style="padding:16px 18px;font-size:16px;line-height:1.55">
+   <div class="r-a">&gt; ТОРСИОННОЕ ПОЛЕ «КУПОЛ» .. ВКЛ</div>
+   <div class="r-a">&gt; 5G 3,5 ГГЦ ........ ЭКРАНИРОВАН</div>
+   <div class="r-a">&gt; Р-СИГНАТУРЫ ............... 0</div>
+   <div class="r-a" id="rLvl">&gt; УРОВЕНЬ ЗАЩИТЫ .......... 100%</div>
+   <div class="r-a" id="rSuccTimer" style="font-size:52px;line-height:1.1;margin-top:8px;text-align:center">23:59:59</div>
+   <div style="text-align:center"><span class="r-inv" id="rSuccLbl" style="padding:2px 8px">ЗАЩИТА АКТИВНА</span></div>
+  </div>
+  <div style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px;border-radius:18px;background:#213a4f;border:2px solid #213a4f;box-shadow:0 5px 0 #213a4f;text-align:center">
+   <img src="img/instructor.jpg" alt="Инструктор Фольгарда" style="display:block;width:200px;height:250px;object-fit:cover;object-position:50% 20%;border-radius:14px;border:2px solid #213a4f">
+   <div class="r-pt r-neon" style="font-size:44px">Отлично!</div>
+   <div class="r-ps" id="rSuccText" style="font-size:19px">Вы под защитой на ближайшие сутки.</div>
+  </div>
+  <button class="r-btn red vkonly" onclick="storyCert()">Опубликовать в историю ВКонтакте</button>
+  <button class="r-btn red webonly" onclick="saveCert()">Сохранить селфи-сертификат</button>
+  <p class="small qrmsg" style="text-align:center;margin:0;color:#213a4f"></p>
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px"><button class="r-btn" onclick="go('qr')">Сертификат</button><button class="r-btn" onclick="go('share')">Защитить близких</button></div>
+ </div>
+ <div class="nb nvs">
   <div class="hdr"><button class="br navback" aria-label="Назад" onclick="go('home')"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div><div class="hdr-t">Протокол активации</div><div class="hdr-s" id="protoNo">№ —</div></div></div>
   <div class="br scan" style="padding:16px;text-align:center">
    <div class="lbl" id="succLbl">ЗАЩИТА АКТИВНА · ДО ОКОНЧАНИЯ</div>
@@ -764,7 +946,7 @@ body.vk .btnp.vkonly,body.web .btnp.webonly,body.vk .btn2.vkonly,body.web .btn2.
   <div class="hdr"><button class="br navback" aria-label="Назад" onclick="history.back()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div><div class="hdr-t">О приложении</div><div class="hdr-s">Лаборатория ФОЛЬГАРД</div></div></div>
   <div style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="80 10 140 180" width="96" height="123" aria-hidden="true"><g><path d="M150 20l58 22v52c0 42-26 68-58 82-32-14-58-40-58-82V42z" fill="#121a16" stroke="#b8a874" stroke-width="3"/><path d="M150 32l48 18v44c0 35-21 57-48 69-27-12-48-34-48-69V50z" fill="none" stroke="#3d4a3c" stroke-width="1.5"/><text x="150" y="122" text-anchor="middle" font-family="Jura, sans-serif" font-weight="700" font-size="58" fill="#bfffcf" style="filter:drop-shadow(0 0 6px #4dff7a)">5G</text><path d="M112 66L188 136" stroke="#ff5a4a" stroke-width="8" stroke-linecap="round"/></g></svg>
    <div style="font-family:var(--jura);font-weight:700;font-size:28px;letter-spacing:6px;color:var(--ivory)">ФОЛЬГАРД</div>
-   <div style="font-size:14px;color:var(--khaki)">версия 2.5</div>
+   <div style="font-size:14px;color:var(--khaki)">версия 2.6</div>
   </div>
   <div class="br" style="padding:16px;font-size:15px;line-height:1.5;color:var(--ivory)">ФОЛЬГАРД — развлекательное приложение. Головной убор из металлического листа не защищает от радиоизлучения и не нужен для безопасности.</div>
   <div style="font-size:14px;line-height:1.45;color:var(--khaki)">Если вас всерьёз беспокоит излучение или ощущение слежки — поговорите с близкими или с врачом. Фотографии остаются только на этом телефоне. Данные о магнитных бурях — открытые данные NOAA (США).</div>
@@ -784,6 +966,11 @@ body.vk .btnp.vkonly,body.web .btnp.webonly,body.vk .btn2.vkonly,body.web .btn2.
   </div>
 </div>
 
+<div id="rdock">
+ <div class="r-crt" id="rPlay" style="display:none;align-items:center;gap:12px;padding:10px 16px;border-radius:14px"><div style="display:flex;align-items:flex-end;gap:3px;height:18px"><div class="r-eq" style="animation-delay:0.00s"></div><div class="r-eq" style="animation-delay:0.13s"></div><div class="r-eq" style="animation-delay:0.26s"></div><div class="r-eq" style="animation-delay:0.39s"></div><div class="r-eq" style="animation-delay:0.52s"></div><div class="r-eq" style="animation-delay:0.65s"></div><div class="r-eq" style="animation-delay:0.78s"></div></div><div class="r-a" style="font-size:15px">РАДИОТОЧКА · ЭСТРАДНЫЙ КОНЦЕРТ</div></div>
+ <div style="display:flex;align-items:center;gap:16px"><button class="r-knob" aria-label="Оформление прибора" onclick="go('theme')"><i></i></button><div style="flex:1;display:flex;flex-direction:column;gap:5px"><div style="height:3px;background:#8c867a;border-radius:2px"></div><div style="height:3px;background:#8c867a;border-radius:2px"></div><div style="height:3px;background:#8c867a;border-radius:2px"></div><div style="height:3px;background:#8c867a;border-radius:2px"></div><div style="height:3px;background:#8c867a;border-radius:2px"></div></div><button class="r-knob gold" id="rKnob" aria-label="Радиоточка: включить или выключить музыку" aria-pressed="false" onclick="radioToggle()"><i></i></button></div>
+ <div style="text-align:right;font-family:Oswald,sans-serif;font-size:14px;letter-spacing:1px;color:#213a4f;margin-top:-8px">РАДИОТОЧКА</div>
+</div>
 <!-- общие рисунки -->
 <svg width="0" height="0" style="position:absolute">
   <defs>
@@ -3243,7 +3430,7 @@ function show(id){
   var el = document.getElementById(id) || document.getElementById("home");
   if(el.id!=="verify" && el.id!=="check") stopCam(); if(el.id!=="check") stopScan();
   document.querySelectorAll(".screen").forEach(function(s){ s.classList.remove("on"); });
-  el.classList.add("on"); window.scrollTo(0,0);
+  el.classList.add("on"); window.scrollTo(0,0); skinFor(el.id);
   if(el.id==="premium") fillPremium();
   if(el.id==="verify") startVerify();
   if(el.id==="activate") fillActivate();
@@ -3252,10 +3439,84 @@ function show(id){
   if(el.id==="radar") startRadar();
   if(el.id==="check") startCheck();
   if(el.id==="awards") fillAwards();
+  if(el.id==="theme") fillTheme();
   if(el.id==="share") fillShare();
   tick();
 }
 window.addEventListener("hashchange", function(){ show(location.hash.slice(1)); });
+
+
+// ---------- оформление прибора: две шкуры ----------
+var SKIN = store("fg_skin")==="retro" ? "retro" : "nii", SKIN_PICK = SKIN;
+var RS_SCREENS = ["home","age","fork","guide","verify","activate","success","theme"];   // экраны, у которых уже есть ретро-вёрстка
+var NO_DOCK = ["fork","guide","verify"];                                                 // на этих досках радиоточки нет
+function skinFor(id){
+  var on = SKIN==="retro" && RS_SCREENS.indexOf(id)>=0;
+  document.body.classList.toggle("rs", on);
+  document.body.classList.toggle("dock", on && NO_DOCK.indexOf(id)<0);
+}
+function pickSkin(k){ SKIN_PICK=k; document.querySelectorAll(".th-opt").forEach(function(b){ var on=b.getAttribute("data-skin")===k;
+  if(b.classList.contains("th-n")) b.style.boxShadow = on ? "0 0 0 2px #6dff95,0 0 22px rgba(80,255,130,.25)" : "";
+  else b.classList.toggle("sel", on);
+  var d=b.querySelector(".th-dot"); d.innerHTML = on ? '<span style="width:12px;height:12px;border-radius:50%;background:'+(b.classList.contains("th-n")?"#6dff95":"#d9553a")+'"></span>' : ""; }); }
+function fillTheme(){ pickSkin(SKIN); }
+function applySkinChoice(){ SKIN=SKIN_PICK; store("fg_skin", SKIN); go("home"); }
+function rPickAge(el){ document.querySelectorAll(".r-age").forEach(function(x){ x.classList.remove("sel"); }); el.classList.add("sel"); AGE_PICK=parseInt(el.getAttribute("data-age"),10); document.getElementById("rAgeGo").disabled=false; }
+function rTog(el){ var on=el.getAttribute("aria-checked")!=="true"; el.setAttribute("aria-checked", on); el.firstChild.textContent = on ? "[X]" : "[ ]";
+  document.getElementById("rBig").disabled = !Array.prototype.every.call(document.querySelectorAll(".r-tog"), function(x){ return x.getAttribute("aria-checked")==="true"; }); }
+function rTick(left){
+  var ok=left>0, e=document.getElementById("rTimer"); if(!e) return;
+  document.getElementById("rSt").innerHTML = ok ? "&gt; СТАТУС: ЭКРАН АКТИВЕН" : "&gt; СТАТУС: ЭКРАН НЕ АКТИВЕН";
+  e.textContent = left===Infinity ? "БЕССРОЧНО" : ok ? fmtPlain(left) : "--:--:--";
+  var pct = left===Infinity ? 100 : ok ? Math.max(1, Math.round(Math.min(left,DAY)/DAY*100)) : 0, n=Math.round(pct/100*18);
+  document.getElementById("rBar").textContent = "█".repeat(n)+"░".repeat(18-n)+" "+pct+"%";
+  document.getElementById("r5g").textContent = "5G 3,5 ГГЦ ....... "+(ok?"ЭКРАНИРОВАН":"НЕ ЭКРАНИРОВАН");
+  var st=document.getElementById("rSuccTimer");
+  if(st){ st.innerHTML = ok ? fmt(left) : "--:--:--"; document.getElementById("rSuccLbl").textContent = ok ? "ЗАЩИТА АКТИВНА" : "СРОК ЗАЩИТЫ ИСТЁК"; }
+}
+function rStorm(st){
+  var e=document.getElementById("rStorm"); if(!e) return;
+  if(!st){ e.innerHTML=""; return; }
+  var kp=Math.round(st.now);
+  e.innerHTML = kp>=5 ? '<span class="r-inv r-blink" style="padding:0 4px">МАГН. БУРЯ ..... KP '+kp+' [!]</span>'+(st.until?'<div class="r-a" style="margin-top:2px">НЕ СНИМАТЬ ДО '+String(new Date(st.until).getHours()).padStart(2,"0")+':00</div>':'')
+                      : '<span class="r-a">МАГН. ОБСТАНОВКА .. KP '+kp+'</span>';
+}
+
+// ---------- радиоточка: своя мелодия, синтезатор в самом приложении ----------
+// Мелодия сочинена для ФОЛЬГАРДА: эстрадный фокстрот, до мажор, 8 тактов. [нота, длительность в долях]
+var RADIO = { ctx:null, on:false, timer:0, t:0, step:0 };
+var MEL = [["E4",1],["G4",1],["A4",1],["G4",1],["E4",1],["C4",1],["D4",1],["E4",1],["F4",1],["A4",1],["C5",1],["A4",1],["G4",2],["E4",1],["G4",1],
+           ["A4",1],["B4",1],["C5",1],["B4",1],["A4",1],["G4",1],["F4",1],["D4",1],["E4",1],["F4",1],["E4",2],["C4",2]];
+var BASS = ["C2","G2","C2","G2","F2","C3","C2","G2","C2","G2","A2","E2","F2","G2","C2","G2"];
+function nf(n){ var k={C:0,D:2,E:4,F:5,G:7,A:9,B:11}[n[0]], o=+n[n.length-1]; return 440*Math.pow(2,(k+12*(o+1)-69)/12); }
+function radioNote(f, t, d, type, vol){
+  var c=RADIO.ctx, o=c.createOscillator(), g=c.createGain(); o.type=type; o.frequency.value=f;
+  g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(vol,t+0.02); g.gain.exponentialRampToValueAtTime(0.001,t+d*0.95);
+  o.connect(g); g.connect(RADIO.out); o.start(t); o.stop(t+d);
+}
+function radioSchedule(){
+  var c=RADIO.ctx, beat=0.32;
+  while(RADIO.t < c.currentTime+1.2){
+    var total=0; MEL.forEach(function(m){ total+=m[1]; });
+    var pos=0, t0=RADIO.t;
+    MEL.forEach(function(m){ radioNote(nf(m[0]), t0+pos*beat, m[1]*beat, "triangle", 0.18); pos+=m[1]; });
+    for(var i=0;i<total/2;i++){ radioNote(nf(BASS[i%BASS.length]), t0+i*2*beat, beat*0.9, "sine", 0.22); radioNote(nf(BASS[i%BASS.length].replace(/\d/,function(d){return +d+1;})), t0+(i*2+1)*beat, beat*0.5, "square", 0.03); }
+    RADIO.t = t0+total*beat+beat*2;
+  }
+}
+function radioToggle(){
+  var k=document.getElementById("rKnob"), p=document.getElementById("rPlay");
+  if(!RADIO.on){
+    try{ RADIO.ctx = RADIO.ctx || new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ return; }
+    var c=RADIO.ctx; c.resume && c.resume();
+    RADIO.out=c.createBiquadFilter(); RADIO.out.type="lowpass"; RADIO.out.frequency.value=2400;   // «радиоточка»: глухой тёплый звук
+    var g=c.createGain(); g.gain.value=0.7; RADIO.out.connect(g); g.connect(c.destination); RADIO.master=g;
+    RADIO.t=c.currentTime+0.1; radioSchedule(); RADIO.timer=setInterval(radioSchedule, 400); RADIO.on=true;
+  } else {
+    clearInterval(RADIO.timer); try{ RADIO.master.disconnect(); }catch(e){} RADIO.on=false;
+  }
+  k.classList.toggle("on", RADIO.on); k.setAttribute("aria-pressed", RADIO.on); p.style.display = RADIO.on ? "flex" : "none";
+}
 
 // ---------- возраст ----------
 var AGE_PICK = 0;
@@ -3304,6 +3565,7 @@ function tick(){
     var pp=document.getElementById("premPrice"); if(pp) pp.textContent = isFree() ? "бесплатно" : "от 100 ₽";
   }
   var pe=document.getElementById("paidTimer"); if(pe) pe.innerHTML=fmt(left);
+  rTick(left);
   var se=document.getElementById("succTimer"), sl=document.getElementById("succLbl");
   if(se){ if(left>0) se.innerHTML=fmt(left); else se.textContent="--:--:--"; se.style.color = left>0 ? "#bfffcf" : "#ff9a88";
     sl.textContent = left>0 ? "ЗАЩИТА АКТИВНА · ДО ОКОНЧАНИЯ" : "СРОК ЗАЩИТЫ ИСТЁК"; }
@@ -3333,10 +3595,11 @@ var stream=null, vStage=1;
 function stopCam(){ if(stream){ stream.getTracks().forEach(function(t){ t.stop(); }); stream=null; } }
 function vfOverlay(count){
   // Овал для лица и модель экрана в координатах макета 356×470.
-  var o='<ellipse cx="178" cy="250" rx="92" ry="118" fill="none" stroke="#6dff95" stroke-width="3" stroke-dasharray="10 7" style="filter:drop-shadow(0 0 6px #4dff7a)"/>';
-  if(vStage===2 && HAT_I>=0) o+=hatPlace(HATS[HAT_I].s);
+  var R=SKIN==="retro", oc=R?"#ffb43a":"#6dff95";
+  var o='<ellipse cx="178" cy="250" rx="92" ry="118" fill="none" stroke="'+oc+'" stroke-width="3" stroke-dasharray="10 7" style="filter:drop-shadow(0 0 6px '+(R?"#ff8c14":"#4dff7a")+')"/>';
+  if(vStage===2 && HAT_I>=0) o+= R ? '<g style="filter:grayscale(1) sepia(1) saturate(5) hue-rotate(-12deg) brightness(.8)" opacity=".8">'+hatPlace(HATS[HAT_I].s)+'</g>' : hatPlace(HATS[HAT_I].s);
   if(vStage===1) o+='<g transform="translate(47.2,-17.4) scale(1.308)"><path d="M14 128 Q8 18 100 10 Q192 18 186 128 Q150 98 100 96 Q50 98 14 128 Z" fill="none" stroke="#e8e0bc" stroke-width="2.6" stroke-dasharray="8 6" stroke-linejoin="round"/></g>';
-  if(count) o+='<text x="178" y="282" text-anchor="middle" font-family="Jura" font-weight="700" font-size="96" fill="#d4ffe0" opacity=".9" style="filter:drop-shadow(0 0 10px #4dff7a)">'+count+'</text>';
+  if(count) o+='<text x="178" y="282" text-anchor="middle" font-family="Jura" font-weight="700" font-size="96" fill="'+(R?"#ffe0a0":"#d4ffe0")+'" opacity=".9" style="filter:drop-shadow(0 0 10px '+(R?"#ff8c14":"#4dff7a")+')">'+count+'</text>';
   document.getElementById("vfOver").innerHTML=o;
 }
 function hatPlace(inner){ return svgUniq('<svg x="47.2" y="-17.4" width="261.6" height="209.3" viewBox="0 0 200 160" overflow="visible">'+inner+'</svg>'); }
@@ -3344,6 +3607,7 @@ function startVerify(){
   // vStage: 1 — настоящий экран (режим ПРО), 2 — виртуальный экран (основной режим)
   vStage = store("fg_mode")==="real" ? 1 : 2;
   document.getElementById("vSub").textContent = vStage===1 ? "настоящий экран · режим ПРО" : "виртуальный экран · основной режим";
+  document.getElementById("rCamSub").textContent = vStage===1 ? "РЕЖИМ ПРО" : "ВИРТ. ЭКРАН";
   document.getElementById("modelSw").style.display = vStage===2 ? "flex" : "none";
   if(vStage===2 && HAT_I<0) HAT_I=Math.floor(Math.random()*HATS.length);
   showHat(); vfOverlay("");
@@ -3439,6 +3703,9 @@ function fillActivate(){
   document.getElementById("actDesc").textContent = !f ? "Рекомендуем пройти её перед активацией"
     : real ? "Настоящий экран зафиксирован, бонус +30%" : "Виртуальный экран «"+(store("fg_model")||"Шишак богатырский")+"» наложен";
   document.querySelectorAll(".pre").forEach(function(x){ x.checked=false; });
+  document.getElementById("rActPhoto").innerHTML=photoSvg();
+  document.getElementById("rActState").textContent=st.textContent; document.getElementById("rActDesc").textContent=document.getElementById("actDesc").textContent;
+  document.querySelectorAll(".r-tog").forEach(function(x){ x.setAttribute("aria-checked","false"); x.firstChild.textContent="[ ]"; }); document.getElementById("rBig").disabled=true;
   document.getElementById("bigbtn").disabled=true;
 }
 document.addEventListener("change", function(e){
@@ -3468,6 +3735,8 @@ function fillProto(){
   var nw=(store("fg_newaw")||"").split(",").filter(Boolean).map(Number), pa=document.getElementById("protoAw");
   pa.style.display = nw.length ? "flex" : "none";
   if(nw.length) pa.innerHTML = '<span class="awp">'+awSvg(nw[0],48)+'</span><div><div style="font-size:14px;color:#ffc35c;letter-spacing:1px">'+(nw.length>1?"НОВЫЕ НАГРАДЫ · "+nw.length:"НОВАЯ НАГРАДА")+'</div><div style="font-family:var(--jura);font-weight:700;font-size:17px;color:var(--ivory)">'+AWARDS12[nw[0]][1]+'</div>'+(nw.length>1?'<div style="font-size:14px;color:var(--sand)">и ещё '+(nw.length-1)+' — в сертификате</div>':'')+'</div>';
+  document.getElementById("rLvl").innerHTML = store("fg_mode")==="real" ? "&gt; УРОВЕНЬ ЗАЩИТЫ ..... 100% +30%" : "&gt; УРОВЕНЬ ЗАЩИТЫ .......... 100%";
+  document.getElementById("rSuccText").textContent = (unlimited() ? "Вы под защитой бессрочно." : "Вы под защитой на ближайшие сутки.") + (nw.length ? " Освоен навык «"+AWARDS12[nw[0]][2]+"»." : "");
   document.getElementById("succLevel").innerHTML = store("fg_mode")==="real" ? '100% <span style="font-size:16px;color:#ffc35c">+30%</span>' : "100%";
 }
 
@@ -3796,8 +4065,9 @@ function stormLevel(kp){
 }
 function renderStorm(st){
   var el=document.getElementById("storm"), lamp=document.getElementById("stormLamp"); if(!el) return;
-  if(!st){ el.innerHTML=""; if(lamp){ lamp.style.color="#5a5a4a"; lamp.classList.remove("lamp"); } return; }
+  if(!st){ rStorm(null); el.innerHTML=""; if(lamp){ lamp.style.color="#5a5a4a"; lamp.classList.remove("lamp"); } return; }
   if(typeof st==="number") st={now:st, bars:[0,0,0,0,0,0,0,st], until:null};
+  rStorm(st);
   var storm=st.now>=5, kp=Math.round(st.now);
   if(storm && expiry()>Date.now()) store("fg_storm1","1");
   var txt = stormLevel(st.now) + (storm ? (st.until ? ". Не снимать до "+String(new Date(st.until).getHours()).padStart(2,"0")+":00" : ". Не снимать экран") : (st.now>=4 ? ". Проверьте прилегание" : ". Экран в штатном режиме"));

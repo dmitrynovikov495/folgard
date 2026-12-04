@@ -1077,9 +1077,9 @@ body.rs #chkMsg{color:#d9553a!important}
 <!-- ============ О ПРИЛОЖЕНИИ ============ -->
 <section class="screen" id="about">
  <div class="rvs">
-  <div style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px;border-radius:20px;background:linear-gradient(180deg,#fbfbf8,#b9bdc0 55%,#e9ecee);box-shadow:inset 0 1px 0 #fff,0 3px 6px rgba(0,0,0,.35)"><button class="r-logo r-neon" aria-label="На главную" onclick="go('home')" style="font-size:48px;padding:8px 22px 12px;border-radius:14px">Фольгард</button><span style="font-family:'Yanone Kaffeesatz',sans-serif;font-size:18px;letter-spacing:2px">ИЗДЕЛИЕ № 147 · ВЕРСИЯ 2.8</span></div>
+  <div style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px;border-radius:20px;background:linear-gradient(180deg,#fbfbf8,#b9bdc0 55%,#e9ecee);box-shadow:inset 0 1px 0 #fff,0 3px 6px rgba(0,0,0,.35)"><button class="r-logo r-neon" aria-label="На главную" onclick="go('home')" style="font-size:48px;padding:8px 22px 12px;border-radius:14px">Фольгард</button><span style="font-family:'Yanone Kaffeesatz',sans-serif;font-size:18px;letter-spacing:2px">ИЗДЕЛИЕ № 147 · ВЕРСИЯ 2.9</span></div>
   <div class="r-paper" style="font-size:16px">ФОЛЬГАРД — развлекательное приложение. Головной убор из металлического листа не защищает от радиоизлучения и не нужен для безопасности.</div>
-  <div class="r-small" style="text-align:left;line-height:1.45">Если вас всерьёз беспокоит излучение или ощущение слежки — поговорите с близкими или с врачом. Фотокарточки остаются только в этом приборе. Данные о магнитных бурях — открытые данные NOAA (США).</div>
+  <div class="r-small" style="text-align:left;line-height:1.45">Если вас всерьёз беспокоит излучение или ощущение слежки — поговорите с близкими или с врачом. Фотокарточки остаются только в этом приборе. Данные о магнитных бурях — открытые данные NOAA (США). Музыка радиоточки — «Funny 1920s foxtrot dance tune» (Moonpub) и «Retro Jazz» (AtlasAudio), pixabay.com.</div>
   <a class="r-btn" href="https://dmitrynovikov495.github.io/folgard/privacy.html" target="_blank" rel="noopener">Политика конфиденциальности</a>
   <a class="r-btn" href="https://dmitrynovikov495.github.io/folgard/terms.html" target="_blank" rel="noopener">Пользовательское соглашение</a>
   <button onclick="resetAll()" style="min-height:62px;border:2px solid #d9553a;border-radius:14px;background:none;color:#d9553a;font-family:'Kelly Slab',serif;font-size:18px;cursor:pointer">Обнулить показания прибора</button>
@@ -1088,7 +1088,7 @@ body.rs #chkMsg{color:#d9553a!important}
   <div class="hdr"><button class="br navback" aria-label="Назад" onclick="history.back()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div><div class="hdr-t">О приложении</div><div class="hdr-s">Лаборатория ФОЛЬГАРД</div></div></div>
   <div style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="80 10 140 180" width="96" height="123" aria-hidden="true"><g><path d="M150 20l58 22v52c0 42-26 68-58 82-32-14-58-40-58-82V42z" fill="#121a16" stroke="#b8a874" stroke-width="3"/><path d="M150 32l48 18v44c0 35-21 57-48 69-27-12-48-34-48-69V50z" fill="none" stroke="#3d4a3c" stroke-width="1.5"/><text x="150" y="122" text-anchor="middle" font-family="Jura, sans-serif" font-weight="700" font-size="58" fill="#bfffcf" style="filter:drop-shadow(0 0 6px #4dff7a)">5G</text><path d="M112 66L188 136" stroke="#ff5a4a" stroke-width="8" stroke-linecap="round"/></g></svg>
    <div style="font-family:var(--jura);font-weight:700;font-size:28px;letter-spacing:6px;color:var(--ivory)">ФОЛЬГАРД</div>
-   <div style="font-size:14px;color:var(--khaki)">версия 2.8</div>
+   <div style="font-size:14px;color:var(--khaki)">версия 2.9</div>
   </div>
   <div class="br" style="padding:16px;font-size:15px;line-height:1.5;color:var(--ivory)">ФОЛЬГАРД — развлекательное приложение. Головной убор из металлического листа не защищает от радиоизлучения и не нужен для безопасности.</div>
   <div style="font-size:14px;line-height:1.45;color:var(--khaki)">Если вас всерьёз беспокоит излучение или ощущение слежки — поговорите с близкими или с врачом. Фотографии остаются только на этом телефоне. Данные о магнитных бурях — открытые данные NOAA (США).</div>
@@ -3604,7 +3604,7 @@ function pickSkin(k){ SKIN_PICK=k; document.querySelectorAll(".th-opt").forEach(
   else b.classList.toggle("sel", on);
   var d=b.querySelector(".th-dot"); d.innerHTML = on ? '<span style="width:12px;height:12px;border-radius:50%;background:'+(b.classList.contains("th-n")?"#6dff95":"#d9553a")+'"></span>' : ""; }); }
 function fillTheme(){ pickSkin(SKIN); }
-function applySkinChoice(){ SKIN=SKIN_PICK; store("fg_skin", SKIN); go("home"); }
+function applySkinChoice(){ SKIN=SKIN_PICK; store("fg_skin", SKIN); if(SKIN!=="retro" && RADIO.on){ RADIO.el.pause(); radioSet(false); } go("home"); }
 function rPickAge(el){ document.querySelectorAll(".r-age").forEach(function(x){ x.classList.remove("sel"); }); el.classList.add("sel"); AGE_PICK=parseInt(el.getAttribute("data-age"),10); document.getElementById("rAgeGo").disabled=false; }
 function rTog(el){ var on=el.getAttribute("aria-checked")!=="true"; el.setAttribute("aria-checked", on); el.firstChild.textContent = on ? "[X]" : "[ ]";
   document.getElementById("rBig").disabled = !Array.prototype.every.call(document.querySelectorAll(".r-tog"), function(x){ return x.getAttribute("aria-checked")==="true"; }); }
@@ -3716,41 +3716,31 @@ function rTelegram(rec){
     '<div class="r-poster" style="background:'+P[0]+'"><img src="img/instructor.jpg" alt="Инструктор Фольгарда" style="width:84px;height:104px;object-position:45% 22%"><div><div class="r-pt '+(st==="exp"?"":"r-neon")+'" style="font-size:30px'+(st==="exp"?";color:#213a4f":"")+'">'+P[1]+'</div><div class="r-ps" style="font-size:16px;margin-top:4px'+(st==="exp"?";color:#213a4f":"")+'">'+P[2]+'</div></div></div>';
 }
 
-// ---------- радиоточка: своя мелодия, синтезатор в самом приложении ----------
-// Мелодия сочинена для ФОЛЬГАРДА: эстрадный фокстрот, до мажор, 8 тактов. [нота, длительность в долях]
-var RADIO = { ctx:null, on:false, timer:0, t:0, step:0 };
-var MEL = [["E4",1],["G4",1],["A4",1],["G4",1],["E4",1],["C4",1],["D4",1],["E4",1],["F4",1],["A4",1],["C5",1],["A4",1],["G4",2],["E4",1],["G4",1],
-           ["A4",1],["B4",1],["C5",1],["B4",1],["A4",1],["G4",1],["F4",1],["D4",1],["E4",1],["F4",1],["E4",2],["C4",2]];
-var BASS = ["C2","G2","C2","G2","F2","C3","C2","G2","C2","G2","A2","E2","F2","G2","C2","G2"];
-function nf(n){ var k={C:0,D:2,E:4,F:5,G:7,A:9,B:11}[n[0]], o=+n[n.length-1]; return 440*Math.pow(2,(k+12*(o+1)-69)/12); }
-function radioNote(f, t, d, type, vol){
-  var c=RADIO.ctx, o=c.createOscillator(), g=c.createGain(); o.type=type; o.frequency.value=f;
-  g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(vol,t+0.02); g.gain.exponentialRampToValueAtTime(0.001,t+d*0.95);
-  o.connect(g); g.connect(RADIO.out); o.start(t); o.stop(t+d);
-}
-function radioSchedule(){
-  var c=RADIO.ctx, beat=0.32;
-  while(RADIO.t < c.currentTime+1.2){
-    var total=0; MEL.forEach(function(m){ total+=m[1]; });
-    var pos=0, t0=RADIO.t;
-    MEL.forEach(function(m){ radioNote(nf(m[0]), t0+pos*beat, m[1]*beat, "triangle", 0.18); pos+=m[1]; });
-    for(var i=0;i<total/2;i++){ radioNote(nf(BASS[i%BASS.length]), t0+i*2*beat, beat*0.9, "sine", 0.22); radioNote(nf(BASS[i%BASS.length].replace(/\d/,function(d){return +d+1;})), t0+(i*2+1)*beat, beat*0.5, "square", 0.03); }
-    RADIO.t = t0+total*beat+beat*2;
-  }
+// ---------- радиоточка: две инструментальные записи с Pixabay (лицензия Pixabay, без указания автора) ----------
+// «Funny 1920s foxtrot dance tune» (Moonpub) и «Retro Jazz» (AtlasAudio). Файлы ужаты в моно, верха приглушены «под радиоточку».
+var RADIO = { el:null, on:false, i:0, list:["audio/foxtrot.mp3","audio/retro-jazz.mp3"] };
+function radioEl(){
+  if(RADIO.el) return RADIO.el;
+  var au=new Audio(); au.preload="none"; au.volume=0.8;
+  au.addEventListener("ended", function(){ RADIO.i=(RADIO.i+1)%RADIO.list.length; au.src=RADIO.list[RADIO.i]; au.play().catch(function(){}); });
+  RADIO.el=au; return au;
 }
 function radioToggle(){
-  var k=document.getElementById("rKnob"), p=document.getElementById("rPlay");
+  var k=document.getElementById("rKnob"), p=document.getElementById("rPlay"), au=radioEl();
   if(!RADIO.on){
-    try{ RADIO.ctx = RADIO.ctx || new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ return; }
-    var c=RADIO.ctx; c.resume && c.resume();
-    RADIO.out=c.createBiquadFilter(); RADIO.out.type="lowpass"; RADIO.out.frequency.value=2400;   // «радиоточка»: глухой тёплый звук
-    var g=c.createGain(); g.gain.value=0.7; RADIO.out.connect(g); g.connect(c.destination); RADIO.master=g;
-    RADIO.t=c.currentTime+0.1; radioSchedule(); RADIO.timer=setInterval(radioSchedule, 400); RADIO.on=true;
+    au.src=RADIO.list[RADIO.i];
+    au.play().then(function(){}).catch(function(){ radioSet(false); });
+    radioSet(true);
   } else {
-    clearInterval(RADIO.timer); try{ RADIO.master.disconnect(); }catch(e){} RADIO.on=false;
+    au.pause(); RADIO.i=(RADIO.i+1)%RADIO.list.length;   // при следующем включении — другая запись
+    radioSet(false);
   }
-  k.classList.toggle("on", RADIO.on); k.setAttribute("aria-pressed", RADIO.on); p.style.display = RADIO.on ? "flex" : "none";
 }
+function radioSet(on){
+  RADIO.on=on; var k=document.getElementById("rKnob"), p=document.getElementById("rPlay");
+  k.classList.toggle("on", on); k.setAttribute("aria-pressed", on); p.style.display = on ? "flex" : "none";
+}
+// уходя из ретро-шкуры, радиоточку выключаем
 
 // ---------- возраст ----------
 var AGE_PICK = 0;

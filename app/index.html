@@ -684,6 +684,7 @@ body.wv .wvonly{display:block}
    <div class="r-inv" style="font-weight:700" onclick="go('fork')">&gt; ФОТОКАРТОЧКА И ВКЛЮЧЕНИЕ</div>
    <div class="r-a" onclick="go('radar')">&nbsp; РЕПТИЛОИДНЫЙ РАДИОМЕТР</div>
    <div class="r-a" onclick="go('charge')">&nbsp; ЗАРЯДКА ПРЕДМЕТОВ</div>
+   <div class="r-a" onclick="go('theme')">&nbsp; ОФОРМЛЕНИЕ ПРИБОРА</div>
    <div class="r-a" onclick="go('qr')">&nbsp; ЗАЩИТНОЕ УДОСТОВЕРЕНИЕ</div>
    <div class="r-a" onclick="go('share')">&nbsp; РАССКАЗАТЬ СОСЕДЯМ</div>
    <div class="r-a" onclick="go('recipes')">&nbsp; ФАСОНЫ ЭКРАНОВ</div>
@@ -1149,14 +1150,14 @@ body.wv .wvonly{display:block}
    <div class="r-a r-tog" role="checkbox" aria-checked="false" tabindex="0" onclick="rTog(this)"><span>[ ]</span> ЭЛЕКТРОПЛИТКА ВЫКЛЮЧЕНА</div>
    <div class="r-a r-tog" role="checkbox" aria-checked="false" tabindex="0" onclick="rTog(this)"><span>[ ]</span> МЫСЛИ УПОРЯДОЧЕНЫ</div>
   </div>
-  <button id="rBig" disabled onclick="runActivation()" style="display:flex;align-items:center;justify-content:center;min-height:96px;padding:12px;border:3px solid #213a4f;border-radius:20px;background:radial-gradient(ellipse at 50% 30%,#ff8a6a,#d9553a 60%,#a83a22);box-shadow:0 0 0 6px #b9bdc0,0 0 0 8px #213a4f,0 8px 0 #213a4f;color:#fff8ea;font-family:'Kelly Slab',serif;font-size:22px;line-height:1.2;text-align:center;cursor:pointer;margin:8px 4px">Включить торсионное поле «Купол»</button>
+  <button id="rBig" disabled onclick="runActivation()" style="position:sticky;bottom:12px;z-index:5;display:flex;align-items:center;justify-content:center;min-height:96px;padding:12px;border:3px solid #213a4f;border-radius:20px;background:radial-gradient(ellipse at 50% 30%,#ff8a6a,#d9553a 60%,#a83a22);box-shadow:0 0 0 6px #b9bdc0,0 0 0 8px #213a4f,0 8px 0 #213a4f;color:#fff8ea;font-family:'Kelly Slab',serif;font-size:22px;line-height:1.2;text-align:center;cursor:pointer;margin:8px 4px">Включить торсионное поле «Купол»</button>
  </div>
  <div class="nb nvs" style="min-height:calc(100vh - 56px)">
   <div class="hdr"><button class="br navback" aria-label="Назад" onclick="history.back()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div><div class="hdr-t">Активация защиты</div><div class="hdr-s">шаг 3 из 3 · подтверждения</div></div></div>
   <div class="br" style="display:flex;align-items:center;gap:14px"><div style="padding:10px;flex:none;width:64px" id="actPhoto"></div><div style="font-size:14px;line-height:1.4"><div class="gl" style="font-weight:600;font-size:15px" id="actState">Фотофиксация пройдена</div><div style="color:var(--sand)" id="actDesc"></div></div></div>
   <div class="lbl">ПЕРЕД ВКЛЮЧЕНИЕМ ПОДТВЕРДИТЕ</div>
   <label class="br chk"><input type="checkbox" class="pre"><span><b>Голова в зоне действия прибора</b><span>Телефон держу на расстоянии вытянутой руки, экраном к себе</span></span></label><label class="br chk"><input type="checkbox" class="pre"><span><b>Рядом нет работающей микроволновки</b><span>Источники помех в радиусе 2 м выключены</span></span></label><label class="br chk"><input type="checkbox" class="pre"><span><b>Мысли упорядочены</b><span>Перед экранированием не думаю о паролях и кодах из СМС</span></span></label>
-  <button class="btnp" id="bigbtn" disabled onclick="runActivation()" style="min-height:84px;margin-top:auto;line-height:1.25">Активировать торсионное поле «Купол»</button>
+  <button class="btnp" id="bigbtn" disabled onclick="runActivation()" style="min-height:84px;margin-top:auto;line-height:1.25;position:sticky;bottom:12px;z-index:5;box-shadow:0 -10px 24px 8px #0b0f0d">Активировать торсионное поле «Купол»</button>
  </div>
 </section>
 
@@ -1263,7 +1264,7 @@ body.wv .wvonly{display:block}
 <!-- ============ О ПРИЛОЖЕНИИ ============ -->
 <section class="screen" id="about">
  <div class="rvs">
-  <div style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px;border-radius:20px;background:linear-gradient(180deg,#fbfbf8,#b9bdc0 55%,#e9ecee);box-shadow:inset 0 1px 0 #fff,0 3px 6px rgba(0,0,0,.35)"><button class="r-logo r-neon" aria-label="На главную" onclick="go('home')" style="font-size:48px;padding:8px 22px 12px;border-radius:14px">Фольгард</button><span style="font-family:'Yanone Kaffeesatz',sans-serif;font-size:18px;letter-spacing:2px">ИЗДЕЛИЕ № 147 · ВЕРСИЯ 3.0</span></div>
+  <div style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px;border-radius:20px;background:linear-gradient(180deg,#fbfbf8,#b9bdc0 55%,#e9ecee);box-shadow:inset 0 1px 0 #fff,0 3px 6px rgba(0,0,0,.35)"><button class="r-logo r-neon" aria-label="На главную" onclick="go('home')" style="font-size:48px;padding:8px 22px 12px;border-radius:14px">Фольгард</button><span style="font-family:'Yanone Kaffeesatz',sans-serif;font-size:18px;letter-spacing:2px">ИЗДЕЛИЕ № 147 · ВЕРСИЯ 3.1</span></div>
   <div class="r-paper" style="font-size:16px">ФОЛЬГАРД — развлекательное приложение. Головной убор из металлического листа не защищает от радиоизлучения и не нужен для безопасности.</div>
   <div class="r-small" style="text-align:left;line-height:1.45">Если вас всерьёз беспокоит излучение или ощущение слежки — поговорите с близкими или с врачом. Фотокарточки остаются только в этом приборе. Данные о магнитных бурях — открытые данные NOAA (США). Музыка радиоточки — «Funny 1920s foxtrot dance tune» (Moonpub) и «Retro Jazz» (AtlasAudio), pixabay.com.</div>
   <a class="r-btn" href="https://dmitrynovikov495.github.io/folgard/privacy.html" target="_blank" rel="noopener">Политика конфиденциальности</a>
@@ -1274,7 +1275,7 @@ body.wv .wvonly{display:block}
   <div class="hdr"><button class="br navback" aria-label="Назад" onclick="history.back()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div><div class="hdr-t">О приложении</div><div class="hdr-s">Лаборатория ФОЛЬГАРД</div></div></div>
   <div style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="80 10 140 180" width="96" height="123" aria-hidden="true"><g><path d="M150 20l58 22v52c0 42-26 68-58 82-32-14-58-40-58-82V42z" fill="#121a16" stroke="#b8a874" stroke-width="3"/><path d="M150 32l48 18v44c0 35-21 57-48 69-27-12-48-34-48-69V50z" fill="none" stroke="#3d4a3c" stroke-width="1.5"/><text x="150" y="122" text-anchor="middle" font-family="Jura, sans-serif" font-weight="700" font-size="58" fill="#bfffcf" style="filter:drop-shadow(0 0 6px #4dff7a)">5G</text><path d="M112 66L188 136" stroke="#ff5a4a" stroke-width="8" stroke-linecap="round"/></g></svg>
    <div style="font-family:var(--jura);font-weight:700;font-size:28px;letter-spacing:6px;color:var(--ivory)">ФОЛЬГАРД</div>
-   <div style="font-size:14px;color:var(--khaki)">версия 3.0</div>
+   <div style="font-size:14px;color:var(--khaki)">версия 3.1</div>
   </div>
   <div class="br" style="padding:16px;font-size:15px;line-height:1.5;color:var(--ivory)">ФОЛЬГАРД — развлекательное приложение. Головной убор из металлического листа не защищает от радиоизлучения и не нужен для безопасности.</div>
   <div style="font-size:14px;line-height:1.45;color:var(--khaki)">Если вас всерьёз беспокоит излучение или ощущение слежки — поговорите с близкими или с врачом. Фотографии остаются только на этом телефоне. Данные о магнитных бурях — открытые данные NOAA (США).</div>
@@ -3907,7 +3908,7 @@ function rRow(k,v){ return '<div style="display:flex;justify-content:space-betwe
 function fillRetroCert(){
   var ok=expiry()>Date.now(), m=certModel(), hi=parseInt(m,10), mask=awMask(), f=store("fg_face");
   document.getElementById("rqNo").textContent="№ ФЭ-"+certNo();
-  document.getElementById("rqFace").innerHTML = f ? '<div style="height:120px;background:url('+f+') center/cover;transform:scaleX(-1)"></div>' : '<div style="height:120px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:14px">НЕТ<br>КАРТОЧКИ</div>';
+  document.getElementById("rqFace").innerHTML = f ? (hatOn() ? '<div style="height:120px;background:url(&quot;'+faceSrc()+'&quot;) center/cover"></div>' : '<div style="height:120px;background:url('+f+') center/cover;transform:scaleX(-1)"></div>') : '<div style="height:120px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:14px">НЕТ<br>КАРТОЧКИ</div>';
   var until = unlimited() ? "бессрочно" : expiry()>0 ? regDate(expiry(),true).replace(/\.(\d\d)(\d\d) /, ".$2 ") : "—";
   document.getElementById("rqRows").innerHTML = rRow("Статус", ok?"ДЕЙСТВ.":'<span style="color:#d9553a">НЕ ДЕЙСТВ.</span>')+rRow("До", until)+rRow("Экран", m==="r" ? "свой" : hi>=1 ? HAT_META[hi-1][0].split(" ")[0] : "—")+rRow("Защита", m==="r"?"100% +30%":"100%");
   document.getElementById("rqQr").innerHTML = qrSvg(certUrl(), "QR-код удостоверения ФЭ-"+certNo(), "#213a4f", "#fbf6e8").replace("<svg ", '<svg width="200" height="200" ');
@@ -4292,9 +4293,14 @@ function qrDraw(x, text, X, Y, size, fg, bg){
   x.save(); x.translate(ox+M.c0*k, oy+M.c0*k); x.scale(k,k); x.fillStyle=fg; x.fill(new Path2D(QR_SHIELD)); x.restore();
 }
 function rrect(x,a,b,w,h,r){ x.beginPath(); x.moveTo(a+r,b); x.arcTo(a+w,b,a+w,b+h,r); x.arcTo(a+w,b+h,a,b+h,r); x.arcTo(a,b+h,a,b,r); x.arcTo(a,b,a+w,b,r); x.closePath(); }
+function hatOn(){ var h=parseInt(store("fg_hat"),10); return store("fg_virtual")==="1" && h>=0 && !!HATS[h]; }
+// Фото с надетым виртуальным экраном одной картинкой (для удостоверения и картинок «Истории»); уже отражено как в зеркале
+function faceSrc(){ var f=store("fg_face"); if(!f) return null; if(!hatOn()) return f;
+  return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(photoSvg().replace("<svg ",'<svg xmlns="http://www.w3.org/2000/svg" ').replace('width="100%"','width="356" height="470"')); }
 function certPhotoSvg(){
   var f=store("fg_face"), o='<svg viewBox="0 0 102 130" width="102" height="130" role="img" aria-label="Фото владельца" style="display:block"><rect width="102" height="130" fill="#1a2620"/>';
-  if(f) o+='<g transform="translate(102,0) scale(-1,1)"><image href="'+f+'" width="102" height="130" preserveAspectRatio="xMidYMid slice"/></g>';
+  if(f && hatOn()) o+='<image href="'+faceSrc()+'" width="102" height="130" preserveAspectRatio="xMidYMid slice"/>';
+  else if(f) o+='<g transform="translate(102,0) scale(-1,1)"><image href="'+f+'" width="102" height="130" preserveAspectRatio="xMidYMid slice"/></g>';
   else o+='<path d="M14 130c2-26 18-38 37-38s35 12 37 38z" fill="#3a4a40"/><ellipse cx="51" cy="64" rx="22" ry="27" fill="#5a6b60"/>';
   return o+'<rect x="0" y="112" width="102" height="18" fill="rgba(11,15,13,.8)"/><text x="51" y="126" text-anchor="middle" font-size="'+(f?14:11)+'" fill="'+(f?"#8ff0a8":"#ffc35c")+'" font-family="IBM Plex Mono">'+(f?"ФОТО ✓":"БЕЗ ФОТО")+'</text></svg>';
 }
@@ -4391,7 +4397,7 @@ function certImageRetro(){
   var W=1080, H=1920, c=document.createElement("canvas"); c.width=W; c.height=H; var x=c.getContext("2d");
   var ok=expiry()>Date.now(), f=store("fg_face");
   var fonts = document.fonts ? Promise.all(["400 34px 'Marck Script'","400 20px 'Kelly Slab'","500 14px Oswald"].map(function(q){ return document.fonts.load(q); })).catch(function(){}) : Promise.resolve();
-  return Promise.all([fonts, loadImg(f||"img/instructor.jpg")]).then(function(r){
+  return Promise.all([fonts, loadImg(faceSrc()||"img/instructor.jpg")]).then(function(r){
     var im=r[1]; x.scale(2,2);
     var g=x.createLinearGradient(0,0,0,960); g.addColorStop(0,"#f3ead3"); g.addColorStop(1,"#e4d8b8"); x.fillStyle=g; x.fillRect(0,0,540,960);
     // вывеска
@@ -4403,7 +4409,7 @@ function certImageRetro(){
     // фотокарточка
     x.save(); rrect(x,90,112,360,440,18); x.clip(); x.fillStyle="#d9cdb2"; x.fillRect(90,112,360,440);
     if(im){ var iw=im.naturalWidth||im.width, ih=im.naturalHeight||im.height, sc=Math.max(360/iw,440/ih), dw=iw*sc, dh=ih*sc;
-      if(f){ x.translate(270,0); x.scale(-1,1); x.drawImage(im,-dw/2,112+(440-dh)/2,dw,dh); } else x.drawImage(im,270-dw*0.45,112+(440-dh)*0.2,dw,dh); }
+      if(f && hatOn()) x.drawImage(im,270-dw/2,112+(440-dh)/2,dw,dh); else if(f){ x.translate(270,0); x.scale(-1,1); x.drawImage(im,-dw/2,112+(440-dh)/2,dw,dh); } else x.drawImage(im,270-dw*0.45,112+(440-dh)*0.2,dw,dh); }
     x.restore(); x.strokeStyle="#213a4f"; x.lineWidth=2; rrect(x,90,112,360,440,18); x.stroke();
     // «Я под защитой!»
     var title = ok ? "Я под защитой!" : "Защита кончилась";
@@ -4427,7 +4433,7 @@ function certImage(){
   var W=1080, H=1920, c=document.createElement("canvas"); c.width=W; c.height=H; var x=c.getContext("2d");
   var ok=expiry()>Date.now(), f=store("fg_face");
   var fonts = document.fonts ? Promise.all(["700 52px Jura","400 18px 'IBM Plex Mono'","600 18px 'IBM Plex Mono'"].map(function(q){ return document.fonts.load(q); })).catch(function(){}) : Promise.resolve();
-  return Promise.all([fonts, f?loadImg(f):Promise.resolve(null)]).then(function(r){
+  return Promise.all([fonts, f?loadImg(faceSrc()):Promise.resolve(null)]).then(function(r){
     var face=r[1]; x.scale(2,2); // дальше — координаты макета 540×960
     var g=x.createRadialGradient(270,336,0,270,336,421); g.addColorStop(0,"#1d3626"); g.addColorStop(1,"#0b0f0d");
     x.fillStyle="#0b0f0d"; x.fillRect(0,0,540,960); x.fillStyle=g; x.fillRect(0,0,540,960);
@@ -4440,7 +4446,7 @@ function certImage(){
     [[100,116,1,1],[440,116,-1,1],[100,516,1,-1],[440,516,-1,-1]].forEach(function(p){ x.beginPath(); x.moveTo(p[0],p[1]+30*p[3]); x.lineTo(p[0],p[1]); x.lineTo(p[0]+30*p[2],p[1]); x.stroke(); });
     x.save(); x.beginPath(); x.rect(110,126,320,380); x.clip(); x.fillStyle="#1a2620"; x.fillRect(110,126,320,380);
     if(face){ var iw=face.naturalWidth||face.width, ih=face.naturalHeight||face.height, sc=Math.max(320/iw,380/ih), dw=iw*sc, dh=ih*sc;
-      x.translate(270,0); x.scale(-1,1); x.drawImage(face,-dw/2,126+(380-dh)/2,dw,dh); }
+      if(hatOn()) x.drawImage(face,270-dw/2,126+(380-dh)/2,dw,dh); else { x.translate(270,0); x.scale(-1,1); x.drawImage(face,-dw/2,126+(380-dh)/2,dw,dh); } }
     else { x.fillStyle="#3a4a40"; x.beginPath(); x.ellipse(270,506,128,92,0,Math.PI,0); x.fill(); x.fillStyle="#5a6b60"; x.beginPath(); x.ellipse(270,321,69,85,0,0,Math.PI*2); x.fill(); }
     x.restore();
     x.save(); x.strokeStyle="#6dff95"; x.lineWidth=2.5; x.setLineDash([6,6]); x.beginPath(); x.ellipse(270,314,94,126,0,0,Math.PI*2); x.stroke(); x.restore();
